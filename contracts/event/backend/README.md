@@ -6,7 +6,7 @@ Owner: P3 (`p3-backend`). It covers the HTTP routes, the per-device scratch stor
 
 ```powershell
 node contracts/starter-server.cjs            # http://127.0.0.1:8080
-node --test "contracts/event/backend/test/*.test.cjs"
+node --test "contracts/event/backend/test/*.test.cjs"   # ports, HTTP, and end-to-end with the real chat.cjs (no live provider)
 node docs/competition/skillwar/check-event-api.cjs http://127.0.0.1:8080 --starter
 ```
 
@@ -18,6 +18,7 @@ node docs/competition/skillwar/check-event-api.cjs http://127.0.0.1:8080 --start
 | `BANGKOK_SERVICES_DB` | `docs/entities/database-script/demo/bangkok-services.db` | 25 curated reference rows, searched 27 Nov 2569 |
 | `EVENT_CHAT_MODULE` | `contracts/event/ai/chat.cjs` | P1 module. If it is missing, chat routes return 503 `AI_UNAVAILABLE` |
 | `GIT_COMMIT` | `git rev-parse --short HEAD` | Commit shown in `/v1/health` |
+| `EVENT_ENV_FILE` | `.env` at the repo root | Loaded at start if it exists. Holds `AI_*` provider settings (see `contracts/event/ai/README.md`). Values already set in the shell win. `/v1/health` shows `ai.provider` and `ai.model`, never the key |
 
 ## Seam for P1
 
@@ -33,11 +34,11 @@ Each call returns `{ status, body }`. The server adds `X-Request-Id`, and adds `
 | --- | --- |
 | `hasAiConsent(deviceId)` | `boolean`. Needs core and ai on the current notice |
 | `readJobContext(deviceId)` | `{ district?, districtSource?: 'profile' \| 'thaid', skills?, hoursPerWeek? }`. Never includes a name, ID or coordinates. Empty without core consent |
-| `searchJobs(filters)` | `{ items: Opportunity[], totalCount, excluded }`. Filters: `district`, `skills[]` (at least one exact match), `kitchenOnly` (replaces skills, so housekeeping is excluded), `shift` (`morning`/`afternoon`/`evening`/`night`), `workMode`, `excludeIds[]`, `limit` (default 20). Leave out `district` to widen the search. Only open listings are returned |
+| `searchJobs(filters)` | `{ items: Opportunity[], totalCount, excluded }`. Filters: `district`, `skills[]` (at least one exact match), `kitchenOnly` (replaces skills, so housekeeping is excluded), `shift` (`morning`/`afternoon`/`evening`/`night`), `workMode`, `excludeIds[]`, `limit` (no limit by default, so `items.length` is the full match count). A `shift` filter keeps listings that state no shift (spec S1). Leave out `district` to widen the search. Only open listings are returned |
 | `getOpportunity(id)` | Latest `Opportunity`, or `null` for an unknown ID. A closed or expired listing comes back with `status: 'closed' \| 'expired'`, which the caller maps to 409 |
 | `saveJobTask(deviceId, opportunityId)` | Same as `POST /v1/tasks`: 201 Task, 403 consent, 404, 409 closed. The same listing always returns the same task |
 | `readFacts(deviceId)` | `{ facts, version }`. Confirmed facts only. `false` is kept, unknown keys are absent |
-| `previewBenefits(deviceId, facts)` | `{ items: [{ moneyId, title, status, amount, dataStatus, reasons }], nextQuestion?, invalid, stored: false }`. Writes nothing. An unknown amount says `รอตรวจ` |
+| `previewBenefits(deviceId, facts)` | `{ items: MoneyItem[], nextQuestion?, invalid, stored: false }`. Each item has `id` (and the same value in `moneyId`), `title`, `status`, `amount`, `dataStatus`, `reasons` and `nextQuestion` when it has one. Only `likely`, `check` and `verified` items are listed. Writes nothing. An unknown amount says `รอตรวจ` |
 | `searchBangkokServices(deviceId, { query?, id? })` | `{ available, items, notice }`, the same set as HTTP. If the database is missing, `available: false` and `items` is empty |
 | `confirmFacts(deviceId, actionId, facts, expectedVersion)` | `{ status, body }`. 200 `{ facts, version, changed }`. The same `actionId` replays the first result. 403 when there is no core consent at write time. 409 `STALE_DATA` when an old version would overwrite a newer, different value. 422 for an invalid value |
 

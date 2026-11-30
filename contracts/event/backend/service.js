@@ -178,12 +178,15 @@ function createService(deps) {
     const facts = { ...(d ? resolve(d).facts : {}), ...clean };
     for (const [key, value] of Object.entries(facts)) if (value === undefined) delete facts[key];
     const listed = money.list(facts, d ? govData(d) : undefined);
+    // Items are MoneyItem (id, nextQuestion, ...) as P1 reads them; moneyId mirrors id for benefitLinks.
+    // Only items worth checking are listed. A "need" item would show as a card before its question is answered.
     const items = listed.items.filter(item => ['likely', 'check', 'verified'].includes(item.status)).map(item => ({
-      moneyId: item.id, title: item.title, status: item.status,
+      ...item, moneyId: item.id,
       amount: item.amount.basis === 'none' && !/รอตรวจ/.test(item.amount.note || '')
-        ? { ...item.amount, note: 'รอตรวจยอด · ' + (item.amount.note || '') } : item.amount,
-      dataStatus: item.dataStatus, reasons: item.reasons, alreadyReceiving: item.alreadyReceiving
+        ? { ...item.amount, note: 'รอตรวจยอด · ' + (item.amount.note || '') } : item.amount
     }));
+    for (const item of items) if (item.nextQuestion === undefined) delete item.nextQuestion;
+    for (const item of items) if (item.alreadyReceiving === undefined) delete item.alreadyReceiving;
     const next = listed.items.find(item => item.status === 'need' && item.nextQuestion);
     return { items, nextQuestion: next ? { ...next.nextQuestion, moneyId: next.id } : undefined, invalid: errors, stored: false };
   }
@@ -402,12 +405,14 @@ function createService(deps) {
     const exclude = new Set([].concat(filters.excludeIds || filters.shownIds || filters.excludedIds || []));
     const shift = filters.shift ? SHIFT_ALIAS[String(filters.shift).trim()] : undefined;
     if (filters.shift && !shift) return { items: [], totalCount: 0, excluded: 0, invalid: ['shift'] };
-    const limit = Math.min(100, Math.max(1, Number.parseInt(filters.limit, 10) || 20));
+    // No limit means every match: P1 reports items.length as jobSearch.resultCount, so a cap would understate it.
+    const limit = filters.limit === undefined ? Infinity : Math.min(100, Math.max(1, Number.parseInt(filters.limit, 10) || 20));
     const origin = getOrigin();
     const matched = catalogue.all().filter(item => item.mapGroup === 'job' && isOpen(item)
       && (!district || normalizeJobText(districtName(item.location.district)) === district)
       && (!filters.workMode || item.location.workMode === filters.workMode)
-      && (!shift || shiftOf(item) === shift)
+      // full-score-spec S1: a listing that does not state a shift stays in the result.
+      && (!shift || !shiftOf(item) || shiftOf(item) === shift)
       && (filters.kitchenOnly
         ? item.skills.some(kitchenSkill) && !item.skills.some(s => normalizeJobText(s) === normalizeJobText(HOUSEKEEPING_SKILL)) && !/แม่บ้าน/.test(item.title)
         : !skills.length || item.skills.some(s => skills.includes(normalizeJobText(s)))));

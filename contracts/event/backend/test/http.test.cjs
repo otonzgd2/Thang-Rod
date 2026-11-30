@@ -320,7 +320,8 @@ test('settings, memory, export and delete', async t => {
 });
 
 test('chat seam: 503 without chat.cjs, and parsed HTTP reaches createChat(ports) when it exists', async t => {
-  const none = await withServer(t);
+  // P1's chat.cjs is merged now, so point at a missing module to check the 503 path.
+  const none = await withServer(t, { env: { EVENT_CHAT_MODULE: join(__dirname, 'missing', 'chat.cjs') } });
   const early = client(none.origin);
   const unavailable = await early.post('/v1/ai/conversations', { mode: 'guided' });
   assert.equal(unavailable.status, 503);
@@ -356,5 +357,8 @@ test('chat seam: 503 without chat.cjs, and parsed HTTP reaches createChat(ports)
   const again = await api.post('/v1/ai/conversations/conv-1/actions/a1', { decision: 'confirm' });
   assert.equal(again.body.result.id, confirmed.body.result.id);
   assert.equal((await api.get('/v1/tasks')).body.items.length, 1);
-  assert.notEqual((await api.get('/v1/health')).body.ai.provider, 'unconfigured');
+  assert.deepEqual((await api.get('/v1/health')).body.ai, { provider: 'unconfigured', agent: 'createChat', fallback: 'rules' });
+  const live = await withServer(t, { env: { EVENT_CHAT_MODULE: join(__dirname, 'fake-chat.cjs'), AI_BASE_URL: 'https://provider.example/v1', AI_MODEL: 'test-model' } });
+  const health = (await client(live.origin).get('/v1/health')).body.ai;
+  assert.deepEqual(health, { provider: 'openai-responses', model: 'test-model', agent: 'createChat' }, 'health shows the configured provider and model, never the key');
 });

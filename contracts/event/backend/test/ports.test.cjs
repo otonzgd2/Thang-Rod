@@ -58,10 +58,13 @@ test('searchJobs: the caller can widen explicitly by leaving the district out', 
 
 test('searchJobs: shift, workMode and shown IDs', async t => {
   const { ports } = setup(t);
-  const morning = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'morning' })).items;
-  assert.ok(morning.length > 0 && morning.every(i => /เช้า/.test(i.title + i.conditions.join(' '))));
-  const evening = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'evening' })).items;
-  assert.ok(evening.every(i => !morning.some(m => m.id === i.id)));
+  const text = i => i.title + i.conditions.join(' ');
+  const morning = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'morning', limit: 100 })).items;
+  assert.ok(morning.some(i => /เช้า/.test(text(i))), 'morning listings are found');
+  assert.ok(morning.some(i => !/เช้า|บ่าย|เย็น|ดึก|กลางคืน|หลังเลิกงาน/.test(text(i))), 'listings without a stated shift stay (S1)');
+  assert.ok(!morning.some(i => /ช่วงเย็น|กะเย็น/.test(text(i)) && !/เช้า/.test(text(i))), 'a listing for another shift is dropped');
+  const evening = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'evening', limit: 100 })).items;
+  assert.ok(!evening.some(i => /ช่วงเช้า/.test(text(i)) && !/เย็น/.test(text(i))), 'evening drops morning-only listings');
   assert.deepEqual((await ports.searchJobs({ district: 'มีนบุรี', workMode: 'remote' })).items, []);
   const all = (await ports.searchJobs({ district: 'มีนบุรี', skills: ['ช่วยงานครัว'] })).items;
   const again = await ports.searchJobs({ district: 'มีนบุรี', skills: ['ช่วยงานครัว'], excludeIds: [all[0].id] });
@@ -71,8 +74,10 @@ test('searchJobs: shift, workMode and shown IDs', async t => {
 
 test('searchJobs: Bang Na returns the 60 mock jobs and each carries a source URL on the request origin', async t => {
   const { ports } = setup(t);
-  const { items, totalCount } = await ports.searchJobs({ district: 'บางนา', limit: 100 });
+  const { items, totalCount } = await ports.searchJobs({ district: 'บางนา' });
   assert.equal(totalCount, 60);
+  assert.equal(items.length, 60, 'without a limit every match is returned, so the chat count is right');
+  assert.equal((await ports.searchJobs({ district: 'บางนา', limit: 3 })).items.length, 3);
   assert.ok(items.every(i => i.provenance.sourceUrl.includes(i.id)));
 });
 
@@ -146,6 +151,8 @@ test('previewBenefits never writes, and answers follow the provisional facts', a
   const damaged = await ports.previewBenefits(device, { pitchFloodHomeDamaged: true });
   assert.ok(damaged.items.some(i => i.moneyId === 'demo_flood_household'));
   const household = damaged.items.find(i => i.moneyId === 'demo_flood_household');
+  assert.equal(household.id, 'demo_flood_household', 'MoneyItem id is what P1 maps to benefitLinks.moneyId');
+  for (const field of ['title', 'status', 'amount', 'dataStatus', 'kind', 'rulesVersion']) assert.ok(household[field] !== undefined, field);
   assert.equal(household.dataStatus, 'mock');
   assert.equal(household.amount.basis, 'none');
   assert.match(household.amount.note, /รอตรวจ/);

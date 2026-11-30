@@ -21,6 +21,7 @@ function scratchCatalogue(dir) {
   copyFileSync(baseCatalogue, file);
   return file;
 }
+const withoutProvider = env => Object.fromEntries(Object.entries(env).filter(([key]) => !/^AI_/.test(key)));
 function freePort() {
   return new Promise((resolve, reject) => {
     const probe = createServer();
@@ -36,7 +37,9 @@ async function startServer({ dir, env = {} } = {}) {
   const port = await freePort();
   const child = spawn(process.execPath, [join(root, 'contracts', 'starter-server.cjs')], {
     cwd: root,
-    env: { ...process.env, PORT: String(port), JOB_DB_FILE: join(dir, 'catalogue.db'), EVENT_STATE_FILE: join(dir, 'state.json'), ...env },
+    // Tests never call a live provider: no .env file and no provider settings from the shell.
+    env: { ...withoutProvider(process.env), PORT: String(port), JOB_DB_FILE: join(dir, 'catalogue.db'), EVENT_STATE_FILE: join(dir, 'state.json'),
+      EVENT_ENV_FILE: join(dir, 'no.env'), ...env },
     stdio: ['ignore', 'pipe', 'pipe']
   });
   let log = '';
