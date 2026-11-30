@@ -372,6 +372,27 @@ test('P3 preview shape: moneyId on items and a top-level nextQuestion', async ()
   assert.deepEqual(r.quickReplies.slice(0, 2), ['ต่ำกว่า 60', '60 ขึ้นไป']);
 });
 
+test('flood chat asks the house question before P3 general questions (QA MB-2/MB-3a)', async () => {
+  const { ports, state } = fakePorts({ facts: { work: 'ทำงานอิสระ' } });
+  const base = ports.previewBenefits;
+  // P3 shape: a general top-level nextQuestion is present alongside the flood items.
+  ports.previewBenefits = async (deviceId, facts) => ({
+    ...(await base(deviceId, facts)),
+    nextQuestion: { fact: 'kidUnder6', question: 'คุณเลี้ยงดูเด็กอายุไม่เกิน 6 ปีอยู่ไหม', type: 'bool', options: ['ใช่', 'ไม่ใช่'] }
+  });
+  const chat = createChat(ports, { provider: null, log: () => {} });
+  const { body: { conversationId } } = await chat.open({ deviceId: 'dev-a', body: {} });
+  const send = text => chat.send({ deviceId: 'dev-a', conversationId, body: { text } }).then(r => r.body);
+  const first = await send('น้ำท่วมร้านข้าวแกงที่มีนบุรีค่ะ อุปกรณ์เสียหาย อยากเช็กสิทธิและหางานไปด้วย');
+  assert.equal(first.step.fact, 'pitchFloodHomeDamaged');
+  const answer = await send('ได้รับผลกระทบ');
+  assert.ok(answer.benefitLinks.some(b => b.moneyId === 'demo_flood_household'));
+  const action = answer.pendingActions.find(a => a.tool === 'update_facts');
+  assert.match(action.label, /บ้านได้รับผลกระทบ/);
+  assert.equal(answer.step, undefined, 'no general follow-up question inside the flood flow');
+  assert.deepEqual(state.facts, { work: 'ทำงานอิสระ' }, 'nothing written before confirm');
+});
+
 test('provider timeout falls back to rules that still use the catalogue', async () => {
   const s = await setup({}, { fail: 'timeout' });
   const r = (await s.send('หางานแถวบางนา')).body;
