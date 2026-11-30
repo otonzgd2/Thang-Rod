@@ -1,0 +1,1742 @@
+{
+  "origin": "http://127.0.0.1:8081",
+  "results": [
+    {
+      "id": "MB-1a",
+      "title": "persona preview (GET) is mock and does not write",
+      "ok": true,
+      "input": "GET /v1/demo/personas/minburi-mother",
+      "evidence": {
+        "status": 200,
+        "dataStatus": "mock",
+        "identity": {
+          "age": 38,
+          "ageBand": "ต่ำกว่า 60",
+          "district": "มีนบุรี",
+          "displayName": "นางมาลี สมมติ"
+        }
+      }
+    },
+    {
+      "id": "MB-1b",
+      "title": "persona load (POST) sets Min Buri profile and mock facts",
+      "ok": true,
+      "input": "POST /v1/demo/personas/minburi-mother",
+      "evidence": {
+        "status": 200,
+        "district": "มีนบุรี",
+        "facts": {
+          "ageBand": "ต่ำกว่า 60",
+          "work": "ทำงานอิสระ",
+          "pitchFloodEquipmentDamaged": true
+        },
+        "factsBefore": {}
+      }
+    },
+    {
+      "id": "MB-2",
+      "title": "one message: benefit preview + job search, live AI, mock labels, house question",
+      "ok": true,
+      "input": "น้ำท่วมร้านข้าวแกงที่มีนบุรีค่ะ อุปกรณ์เสียหาย อยากเช็กสิทธิและหางานไปด้วย",
+      "evidence": {
+        "aiStatus": "ok",
+        "tools": [
+          "search_opportunities",
+          "preview_benefits",
+          "search_bangkok_services"
+        ],
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "skills": [
+            "ทำอาหาร",
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 7
+        },
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "dataStatus": "mock"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "id": "mock_bangkok_catalogue_d34-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+            "dataStatus": "mock"
+          },
+          {
+            "id": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock"
+          },
+          {
+            "id": "mock_bangkok_catalogue_d34-job_part-10",
+            "title": "พนักงานจัดโต๊ะชั่วคราว · เขตมีนบุรี",
+            "dataStatus": "mock"
+          }
+        ],
+        "pendingActions": [
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานจัดโต๊ะชั่วคราว · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: อุปกรณ์ประกอบอาชีพเสียหาย"
+          }
+        ],
+        "step": "pitchFloodHomeDamaged",
+        "reply": "พบงาน 7 รายการที่เขตมีนบุรีในทักษะทำอาหาร/ช่วยงานครัว/ทำความสะอาด ขอยกตัวอย่างงาน เช่น พนักงานเตรียมอาหาร และพนักงานเสิร์ฟกะเย็น โดยทุกงานเป็น DEMO / MOCK\n\nในส่วนของสิทธิที่ควรตรวจต่อ เป็นค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม ซึ่งยังรอตรวจยอดกับหน่วยงาน\n\nน้ำเข้าบ้านที่อยู่อาศัยประจำและทำให้เสียหายหรือไม่ครับ?"
+      }
+    },
+    {
+      "id": "MB-3a",
+      "title": "answer shows household card and does not write before confirm",
+      "ok": true,
+      "input": "ได้รับผลกระทบ",
+      "evidence": {
+        "turn": {
+          "aiStatus": "ok",
+          "tools": [
+            "preview_benefits"
+          ],
+          "benefitLinks": [
+            {
+              "moneyId": "demo_flood_equipment",
+              "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+              "status": "check",
+              "dataStatus": "mock"
+            },
+            {
+              "moneyId": "demo_flood_household",
+              "title": "เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK)",
+              "status": "check",
+              "dataStatus": "mock"
+            }
+          ],
+          "opportunityLinks": [],
+          "pendingActions": [
+            {
+              "tool": "update_facts",
+              "label": "บันทึกข้อมูล: บ้านได้รับผลกระทบจากน้ำท่วม"
+            }
+          ],
+          "reply": "สำหรับค่าเครื่องมือประกอบอาชีพหลังน้ำท่วมและเงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. รอตรวจยอดกับหน่วยงาน ทั้งสองรายการเป็น DEMO / MOCK\n\nท่านต้องการข้อมูลเพิ่มเติมเกี่ยวกับการหางานหรือมีคำถามอื่น ๆ ไหมครับ?"
+        },
+        "factsAfterPreview": {
+          "ageBand": "ต่ำกว่า 60",
+          "work": "ทำงานอิสระ",
+          "pitchFloodEquipmentDamaged": true
+        }
+      }
+    },
+    {
+      "id": "MB-3b",
+      "title": "reject writes nothing",
+      "ok": true,
+      "input": "decide reject บันทึกข้อมูล: บ้านได้รับผลกระทบจากน้ำท่วม",
+      "evidence": {
+        "decide": {
+          "status": 200,
+          "body": {
+            "status": "rejected"
+          }
+        },
+        "factsAfterReject": {
+          "ageBand": "ต่ำกว่า 60",
+          "work": "ทำงานอิสระ",
+          "pitchFloodEquipmentDamaged": true
+        }
+      }
+    },
+    {
+      "id": "MB-3c",
+      "title": "confirm writes once, retry returns the same result, Home (/v1/money) shows the household item",
+      "ok": true,
+      "input": "decide confirm twice: บันทึกข้อมูล: บ้านได้รับผลกระทบจากน้ำท่วม",
+      "evidence": {
+        "confirm": {
+          "status": "done",
+          "result": {
+            "facts": {
+              "ageBand": "ต่ำกว่า 60",
+              "work": "ทำงานอิสระ",
+              "pitchFloodEquipmentDamaged": true,
+              "pitchFloodHomeDamaged": true
+            },
+            "version": "v2",
+            "changed": [
+              "pitchFloodHomeDamaged"
+            ],
+            "dataStatus": "mock"
+          }
+        },
+        "retrySame": true,
+        "facts": {
+          "ageBand": "ต่ำกว่า 60",
+          "work": "ทำงานอิสระ",
+          "pitchFloodEquipmentDamaged": true,
+          "pitchFloodHomeDamaged": true
+        },
+        "moneyItems": [
+          {
+            "id": "old_age",
+            "status": "unlikely"
+          },
+          {
+            "id": "unemployment",
+            "status": "unlikely"
+          },
+          {
+            "id": "child_support",
+            "status": "need"
+          },
+          {
+            "id": "disability",
+            "status": "need"
+          },
+          {
+            "id": "tax_refund",
+            "status": "need"
+          },
+          {
+            "id": "unpaid_wages",
+            "status": "need"
+          },
+          {
+            "id": "demo_flood_equipment",
+            "status": "check"
+          },
+          {
+            "id": "demo_flood_household",
+            "status": "check"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MB-4a",
+      "title": "housekeeping and kitchen both shown",
+      "ok": true,
+      "input": "ขอดูงานแม่บ้านหรืองานครัวในมีนบุรี",
+      "evidence": {
+        "aiStatus": "ok",
+        "tools": [
+          "search_opportunities"
+        ],
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "skill": "ช่วยงานครัว",
+          "skills": [
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 6
+        },
+        "benefitLinks": [],
+        "opportunityLinks": [
+          {
+            "id": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock"
+          },
+          {
+            "id": "mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+            "title": "แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี",
+            "dataStatus": "mock"
+          },
+          {
+            "id": "mock_bangkok_catalogue_d34-job_part-06",
+            "title": "ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี",
+            "dataStatus": "mock"
+          }
+        ],
+        "pendingActions": [
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          }
+        ],
+        "reply": "พบงาน 6 รายการที่เขตมีนบุรีในทักษะช่วยงานครัวและทำความสะอาด โดยมีตัวอย่างงานดังนี้:\n\n1. พนักงานเสิร์ฟกะเย็น ค่าจ้างตามประกาศ 450–580 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n2. แม่บ้านทำความสะอาดสำนักงาน ค่าจ้างตามประกาศ 450–550 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n3. ผู้ช่วยครัวช่วงเย็น ค่าจ้างตามประกาศ 450–590 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n\nหากท่านสนใจงานไหนสามารถกดบันทึกแผนได้ หรือมีคำถามเพิ่มเติมเกี่ยวกับงานอื่น ๆ ครับ?"
+      }
+    },
+    {
+      "id": "MB-4b",
+      "title": "kitchen only: no housekeeping left",
+      "ok": true,
+      "input": "ทำครัวอย่างเดียวค่ะ",
+      "evidence": {
+        "aiStatus": "ok",
+        "tools": [
+          "search_opportunities"
+        ],
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "kitchenOnly": true,
+          "excluded": 0,
+          "resultCount": 4
+        },
+        "benefitLinks": [],
+        "opportunityLinks": [
+          {
+            "id": "mock_bangkok_catalogue_d34-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+            "dataStatus": "mock"
+          },
+          {
+            "id": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock"
+          },
+          {
+            "id": "mock_bangkok_catalogue_d34-job_part-06",
+            "title": "ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี",
+            "dataStatus": "mock"
+          }
+        ],
+        "pendingActions": [
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "tool": "create_task",
+            "label": "บันทึก \"ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          }
+        ],
+        "reply": "พบงาน 4 รายการที่เขตมีนบุรีในทักษะงานครัว โดยมีตัวอย่างงานดังนี้:\n\n1. พนักงานเตรียมอาหาร ค่าจ้างตามประกาศ 14,000–17,500 บาท/เดือน (สมมติ) เป็น DEMO / MOCK\n2. พนักงานเสิร์ฟกะเย็น ค่าจ้างตามประกาศ 450–580 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n3. ผู้ช่วยครัวช่วงเย็น ค่าจ้างตามประกาศ 450–590 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n\nหากท่านสนใจงานไหนสามารถกดบันทึกแผนได้ หรือมีคำถามเพิ่มเติมเกี่ยวกับงานอื่น ๆ ครับ?"
+      }
+    },
+    {
+      "id": "MB-4c",
+      "title": "save then repeat confirm: one task",
+      "ok": true,
+      "input": "decide confirm twice: พนักงานเตรียมอาหาร · เขตมีนบุรี",
+      "evidence": {
+        "first": "task_779b2855-723",
+        "second": "task_779b2855-723",
+        "tasks": [
+          {
+            "id": "task_779b2855-723",
+            "opportunityId": "mock_bangkok_catalogue_d34-job_full-07"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MB-5",
+      "title": "equipment damaged but house not flooded: no household card, action records house=false",
+      "ok": true,
+      "input": "ร้านที่มีนบุรีโดนน้ำท่วม อุปกรณ์เสียหาย แต่บ้านไม่ท่วมค่ะ อยากเช็กสิทธิ",
+      "evidence": {
+        "aiStatus": "ok",
+        "tools": [
+          "preview_benefits",
+          "search_bangkok_services"
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "dataStatus": "mock"
+          }
+        ],
+        "opportunityLinks": [],
+        "pendingActions": [
+          {
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: อุปกรณ์ประกอบอาชีพเสียหาย และ บ้านไม่ได้รับผลกระทบจากน้ำท่วม"
+          }
+        ],
+        "reply": "ตามข้อมูลที่เช็ก มีสิทธิเกี่ยวกับค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม ซึ่งรอตรวจยอดกับหน่วยงาน โดยสถานะเป็น DEMO / MOCK ค่ะ\n\nสำหรับบริการในกรุงเทพฯ ข้อมูลที่ค้นพบไม่แสดงรายละเอียด เพื่อความถูกต้องแนะนำให้ตรวจประกาศล่าสุดกับหน่วยงานที่เกี่ยวข้องค่ะ"
+      }
+    }
+  ],
+  "log": [
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/privacy/notice",
+      "status": 200,
+      "response": {
+        "version": "1.0-draft",
+        "note": "ร่างเพื่อสาธิต ต้องให้ผู้รู้กฎหมายตรวจก่อนใช้จริง",
+        "sections": [
+          {
+            "title": "ใครเก็บข้อมูล",
+            "text": "ทีม Money Anywhere (เวอร์ชันสาธิต) ช่องทางติดต่อ: ระบุก่อนเปิดใช้จริง"
+          },
+          {
+            "title": "เก็บอะไร",
+            "text": "พื้นที่ ทักษะ เวลาว่าง เป้ารายได้ ช่วงอายุ สถานะการทำงาน ความคืบหน้าที่คุณบันทึก บันทึกที่ AI จำไว้ (ถ้ายินยอม) ตำแหน่ง (ถ้ายินยอม) ไม่เก็บเลขบัตรประชาชน รหัสผ่าน OTP เลขบัญชี"
+          },
+          {
+            "title": "ใช้ทำอะไร",
+            "text": "หาโอกาสและเงินที่คุณอาจมีสิทธิ์ วางแผนรายได้ ติดตามความคืบหน้า แจ้งเตือน (ถ้ายินยอม) ไม่ขายหรือส่งต่อเพื่อการตลาด"
+          },
+          {
+            "title": "ส่งให้ใคร",
+            "text": "ผู้ให้บริการ AI (ถ้ายินยอม) ซึ่งอาจอยู่ต่างประเทศ ส่งเฉพาะข้อมูลที่จำเป็น ไม่ส่งชื่อ หน่วยงานรัฐผ่าน ThaID (ถ้าเปิดโหมดนี้และยินยอม)"
+          },
+          {
+            "title": "เก็บนานแค่ไหน",
+            "text": "จนกว่าคุณจะลบ หรือไม่ได้ใช้งานเกินระยะที่กำหนด (ต้องกำหนดก่อนใช้จริง) ประวัติแชทกับ AI ไม่เก็บถาวร เก็บเฉพาะบันทึกที่คุณเห็นและลบได้"
+          },
+          {
+            "title": "สิทธิ์ของคุณ",
+            "text": "ดู ขอสำเนา แก้ไข ลบ ถอนความยินยอม คัดค้านการใช้ และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล"
+          }
+        ],
+        "purposes": [
+          {
+            "id": "core",
+            "required": true,
+            "title": "ใช้ข้อมูลโปรไฟล์เพื่อหาโอกาสให้คุณ",
+            "description": "จำเป็นต่อการบันทึกโปรไฟล์ ข้อมูลสถานการณ์ และแผนของฉัน"
+          },
+          {
+            "id": "location",
+            "required": false,
+            "title": "ใช้ตำแหน่งปัจจุบัน",
+            "description": "หาโอกาสใกล้ตัว ไม่เก็บประวัติการเดินทาง"
+          },
+          {
+            "id": "ai",
+            "required": false,
+            "title": "ส่งข้อมูลให้ AI ช่วยวิเคราะห์และจำสิ่งที่คุณบอก",
+            "description": "ส่งเฉพาะทักษะ พื้นที่ เป้าหมาย สถานการณ์ ไม่ส่งชื่อ ผู้ให้บริการอาจอยู่ต่างประเทศ ถอนแล้วบันทึกที่ AI จำไว้จะถูกลบ"
+          },
+          {
+            "id": "reminders",
+            "required": false,
+            "title": "แจ้งเตือนงานค้าง",
+            "description": "เตือนเมื่อมีขั้นที่ควรทำต่อ"
+          },
+          {
+            "id": "gov",
+            "required": false,
+            "feature": "govConnected",
+            "title": "อ่านข้อมูลสิทธิ์จากหน่วยงานผ่าน ThaID",
+            "description": "อ่านสถานะสิทธิ์และยอดรอรับเท่านั้น ถอนแล้วลบข้อมูลจากหน่วยงาน"
+          }
+        ]
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/me/consents",
+      "body": {
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "purposes": {
+          "core": true,
+          "ai": true,
+          "gov": true
+        }
+      },
+      "status": 201,
+      "response": {
+        "id": "50b42705-ea2e-45a1-aa14-0ade0f55b285",
+        "purposes": {
+          "core": true,
+          "location": false,
+          "ai": true,
+          "reminders": false,
+          "gov": true
+        },
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "at": "2026-11-30T06:52:46.482Z"
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/demo/personas/minburi-mother",
+      "status": 200,
+      "response": {
+        "profile": {
+          "displayName": "แม่มีนบุรี (สมมติ)",
+          "district": "มีนบุรี",
+          "skills": [
+            "ทำอาหาร",
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "hoursPerWeek": "20-40",
+          "goals": [
+            "ตรวจเงินที่ควรได้",
+            "หางาน"
+          ],
+          "lat": 13.81282,
+          "lng": 100.74943,
+          "dataStatus": "mock"
+        },
+        "identity": {
+          "dataStatus": "mock",
+          "claimsVerified": false,
+          "scopes": [
+            "openid",
+            "pid",
+            "title",
+            "given_name",
+            "middle_name",
+            "family_name",
+            "name",
+            "title_en",
+            "given_name_en",
+            "middle_name_en",
+            "family_name_en",
+            "name_en",
+            "birthdate",
+            "gender",
+            "address",
+            "date_of_issuance",
+            "date_of_expiry",
+            "ial"
+          ],
+          "pidMasked": "X-XXXX-XXXXX-25-3",
+          "pidHash": "bd22437de026b33c",
+          "claims": {
+            "title": "นาง",
+            "given_name": "มาลี",
+            "middle_name": "",
+            "family_name": "สมมติ",
+            "name": "นางมาลี สมมติ",
+            "title_en": "Mrs.",
+            "given_name_en": "Malee",
+            "middle_name_en": "",
+            "family_name_en": "Sommut",
+            "name_en": "Mrs. Malee Sommut",
+            "birthdate": "1988-04-12",
+            "gender": "female",
+            "address": {
+              "formatted": "99/9 หมู่ 1 ซอยทดสอบ 5 เขตมีนบุรี กรุงเทพมหานคร 10000",
+              "street_address": "99/9 หมู่ 1 ซอยทดสอบ 5",
+              "locality": "มีนบุรี",
+              "region": "กรุงเทพมหานคร",
+              "postal_code": "10000",
+              "country": "TH"
+            },
+            "date_of_issuance": "2023-01-10",
+            "date_of_expiry": "2031-04-11",
+            "ial": "2.3"
+          },
+          "derived": {
+            "age": 38,
+            "ageBand": "ต่ำกว่า 60",
+            "district": "มีนบุรี",
+            "displayName": "นางมาลี สมมติ"
+          }
+        },
+        "sources": [
+          {
+            "field": "identity",
+            "label": "ThaID จำลอง (DEMO / MOCK)",
+            "value": "นางมาลี สมมติ · เขตมีนบุรี",
+            "checkedAt": "2026-11-29"
+          }
+        ],
+        "dataStatus": "mock"
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/me/facts",
+      "status": 200,
+      "response": {}
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/demo/personas/minburi-mother",
+      "body": {},
+      "status": 200,
+      "response": {
+        "persona": "minburi-mother",
+        "label": "แม่มีนบุรี ประสบอุทกภัย (DEMO / MOCK)",
+        "profile": {
+          "displayName": "แม่มีนบุรี (สมมติ)",
+          "district": "มีนบุรี",
+          "skills": [
+            "ทำอาหาร",
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "hoursPerWeek": "20-40",
+          "goals": [
+            "ตรวจเงินที่ควรได้",
+            "หางาน"
+          ],
+          "lat": 13.81282,
+          "lng": 100.74943,
+          "dataStatus": "mock",
+          "factProvenance": {
+            "ageBand": {
+              "value": "ต่ำกว่า 60",
+              "source": "demo_answers",
+              "checkedAt": "2026-11-30"
+            },
+            "work": {
+              "value": "ทำงานอิสระ",
+              "source": "demo_answers",
+              "checkedAt": "2026-11-30"
+            },
+            "pitchFloodEquipmentDamaged": {
+              "value": true,
+              "source": "demo_answers",
+              "checkedAt": "2026-11-30"
+            }
+          }
+        },
+        "facts": {
+          "ageBand": "ต่ำกว่า 60",
+          "work": "ทำงานอิสระ",
+          "pitchFloodEquipmentDamaged": true
+        },
+        "taskCount": 0,
+        "dataStatus": "mock",
+        "sources": [
+          {
+            "field": "identity",
+            "label": "ThaID จำลอง (DEMO / MOCK)",
+            "value": "นางมาลี สมมติ · เขตมีนบุรี",
+            "checkedAt": "2026-11-29"
+          }
+        ]
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "body": {
+        "mode": "free"
+      },
+      "status": 201,
+      "response": {
+        "conversationId": "2ee1ecc9-7f6a-4502-b04f-a580097d2184",
+        "greeting": "สวัสดีค่ะ เล่าให้ฟังได้เลยว่าอยากเช็กสิทธิที่ควรได้ หางาน หรือทั้งสองอย่าง",
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน",
+          "หางานแถวบางนา"
+        ]
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/messages",
+      "body": {
+        "text": "น้ำท่วมร้านข้าวแกงที่มีนบุรีค่ะ อุปกรณ์เสียหาย อยากเช็กสิทธิและหางานไปด้วย"
+      },
+      "status": 200,
+      "response": {
+        "aiStatus": "ok",
+        "aiInvocationId": "7d1a6c42-5834-4540-a32e-0cedba29ab87",
+        "reply": "พบงาน 7 รายการที่เขตมีนบุรีในทักษะทำอาหาร/ช่วยงานครัว/ทำความสะอาด ขอยกตัวอย่างงาน เช่น พนักงานเตรียมอาหาร และพนักงานเสิร์ฟกะเย็น โดยทุกงานเป็น DEMO / MOCK\n\nในส่วนของสิทธิที่ควรตรวจต่อ เป็นค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม ซึ่งยังรอตรวจยอดกับหน่วยงาน\n\nน้ำเข้าบ้านที่อยู่อาศัยประจำและทำให้เสียหายหรือไม่ครับ?",
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "skills": [
+            "ทำอาหาร",
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 7
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          },
+          {
+            "tool": "preview_benefits"
+          },
+          {
+            "tool": "search_bangkok_services"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "4538a12a-a71a-4ee5-a8e2-53cda30c27ca",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "fdc913fe-5e58-4776-bebe-1dfe9808def7",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "c0eacf19-3427-4d74-8b1a-1fc0f56ebac0",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานจัดโต๊ะชั่วคราว · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "cff614a8-8cc8-4578-884c-ae7e667e51b0",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: อุปกรณ์ประกอบอาชีพเสียหาย"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_full-07",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "4538a12a-a71a-4ee5-a8e2-53cda30c27ca"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 580,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-02",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "fdc913fe-5e58-4776-bebe-1dfe9808def7"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-10",
+            "title": "พนักงานจัดโต๊ะชั่วคราว · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 440,
+              "max": 570,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-10",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "c0eacf19-3427-4d74-8b1a-1fc0f56ebac0"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น",
+          "ได้รับผลกระทบ",
+          "ไม่ได้รับผลกระทบ"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        },
+        "step": {
+          "id": "fact:pitchFloodHomeDamaged",
+          "fact": "pitchFloodHomeDamaged",
+          "question": "น้ำเข้าบ้านที่อยู่อาศัยประจำและทำให้เสียหายหรือไม่",
+          "type": "bool",
+          "options": [
+            "ได้รับผลกระทบ",
+            "ไม่ได้รับผลกระทบ"
+          ]
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/messages",
+      "body": {
+        "text": "ได้รับผลกระทบ"
+      },
+      "status": 200,
+      "response": {
+        "aiStatus": "ok",
+        "aiInvocationId": "f3a2c9c4-532f-43b7-9a5d-8597fdd5b0a3",
+        "reply": "สำหรับค่าเครื่องมือประกอบอาชีพหลังน้ำท่วมและเงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. รอตรวจยอดกับหน่วยงาน ทั้งสองรายการเป็น DEMO / MOCK\n\nท่านต้องการข้อมูลเพิ่มเติมเกี่ยวกับการหางานหรือมีคำถามอื่น ๆ ไหมครับ?",
+        "toolCalls": [
+          {
+            "tool": "preview_benefits"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "77ff9c40-23e4-4d81-8d2e-2360263c4859",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: บ้านได้รับผลกระทบจากน้ำท่วม"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          },
+          {
+            "moneyId": "demo_flood_household",
+            "title": "เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/me/facts",
+      "status": 200,
+      "response": {
+        "ageBand": "ต่ำกว่า 60",
+        "work": "ทำงานอิสระ",
+        "pitchFloodEquipmentDamaged": true
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/actions/77ff9c40-23e4-4d81-8d2e-2360263c4859",
+      "body": {
+        "decision": "reject"
+      },
+      "status": 200,
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/me/facts",
+      "status": 200,
+      "response": {
+        "ageBand": "ต่ำกว่า 60",
+        "work": "ทำงานอิสระ",
+        "pitchFloodEquipmentDamaged": true
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/messages",
+      "body": {
+        "text": "บ้านโดนน้ำท่วมเสียหายจริงค่ะ"
+      },
+      "status": 200,
+      "response": {
+        "aiStatus": "ok",
+        "aiInvocationId": "02c3ea29-8146-4bf8-b2d8-9119b4e493b4",
+        "reply": "สำหรับค่าเครื่องมือประกอบอาชีพหลังน้ำท่วมและเงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. ทั้งสองรายการรอตรวจยอดกับหน่วยงาน เป็น DEMO / MOCK\n\nนอกจากนี้สามารถตรวจสอบบริการด้านการเงินกู้และบริษัทช่วยเหลือที่เกี่ยวข้อง เพื่อช่วยบรรเทาความเดือดร้อนหลังน้ำท่วม หากต้องการให้ค้นหาเพิ่มเติมเกี่ยวกับบริการที่กรุงเทพฯ แจ้งได้นะครับ",
+        "toolCalls": [
+          {
+            "tool": "preview_benefits"
+          },
+          {
+            "tool": "search_bangkok_services"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "c3ba5687-4063-4fd9-bcef-e83ab44a25f1",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: บ้านได้รับผลกระทบจากน้ำท่วม"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          },
+          {
+            "moneyId": "demo_flood_household",
+            "title": "เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/actions/c3ba5687-4063-4fd9-bcef-e83ab44a25f1",
+      "body": {
+        "decision": "confirm"
+      },
+      "status": 200,
+      "response": {
+        "status": "done",
+        "result": {
+          "facts": {
+            "ageBand": "ต่ำกว่า 60",
+            "work": "ทำงานอิสระ",
+            "pitchFloodEquipmentDamaged": true,
+            "pitchFloodHomeDamaged": true
+          },
+          "version": "v2",
+          "changed": [
+            "pitchFloodHomeDamaged"
+          ],
+          "dataStatus": "mock"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/actions/c3ba5687-4063-4fd9-bcef-e83ab44a25f1",
+      "body": {
+        "decision": "confirm"
+      },
+      "status": 200,
+      "response": {
+        "status": "done",
+        "result": {
+          "facts": {
+            "ageBand": "ต่ำกว่า 60",
+            "work": "ทำงานอิสระ",
+            "pitchFloodEquipmentDamaged": true,
+            "pitchFloodHomeDamaged": true
+          },
+          "version": "v2",
+          "changed": [
+            "pitchFloodHomeDamaged"
+          ],
+          "dataStatus": "mock"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/me/facts",
+      "status": 200,
+      "response": {
+        "ageBand": "ต่ำกว่า 60",
+        "work": "ทำงานอิสระ",
+        "pitchFloodEquipmentDamaged": true,
+        "pitchFloodHomeDamaged": true
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/money",
+      "status": 200,
+      "response": {
+        "summary": {
+          "monthly": 0,
+          "once": 0,
+          "allVerified": false,
+          "counted": 0,
+          "pending": 6
+        },
+        "items": [
+          {
+            "id": "old_age",
+            "title": "เบี้ยยังชีพผู้สูงอายุ",
+            "icon": "👵",
+            "kind": "monthly",
+            "payer": "องค์กรปกครองส่วนท้องถิ่นตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต)",
+            "status": "unlikely",
+            "amount": {
+              "basis": "none",
+              "note": "ตามข้อมูลที่ให้มา ไม่น่าจะมีสิทธิ์"
+            },
+            "reasons": [
+              {
+                "ok": false,
+                "text": "อายุ 60 ปีขึ้นไป"
+              }
+            ],
+            "rulesVersion": "2026-11-26",
+            "dataStatus": "curated"
+          },
+          {
+            "id": "unemployment",
+            "title": "เงินทดแทนกรณีว่างงาน (ประกันสังคม มาตรา 33)",
+            "icon": "🧾",
+            "kind": "monthly",
+            "payer": "สำนักงานประกันสังคม",
+            "status": "unlikely",
+            "amount": {
+              "basis": "none",
+              "note": "ตามข้อมูลที่ให้มา ไม่น่าจะมีสิทธิ์"
+            },
+            "reasons": [
+              {
+                "ok": false,
+                "text": "ออกจากงานแล้ว (ว่างงานอย่างน้อย 8 วัน)"
+              }
+            ],
+            "rulesVersion": "2026-11-26",
+            "dataStatus": "curated"
+          },
+          {
+            "id": "child_support",
+            "title": "เงินอุดหนุนเพื่อการเลี้ยงดูเด็ก",
+            "icon": "👶",
+            "kind": "monthly",
+            "payer": "กระทรวงการพัฒนาสังคมและความมั่นคงของมนุษย์",
+            "status": "need",
+            "amount": {
+              "basis": "rate",
+              "value": 600,
+              "unit": "บาท/เดือน ต่อเด็ก 1 คน",
+              "note": "อัตราตามที่ประกาศ เด็กแรกเกิดถึง 6 ปี"
+            },
+            "reasons": [],
+            "nextQuestion": {
+              "fact": "kidUnder6",
+              "question": "คุณเลี้ยงดูเด็กอายุไม่เกิน 6 ปีอยู่ไหม",
+              "type": "bool",
+              "options": [
+                "ใช่",
+                "ไม่ใช่"
+              ],
+              "help": "เช่น ลูกหรือหลานที่อยู่กับคุณ อายุแรกเกิดถึง 6 ปี ใช้ดูสิทธิ์เงินอุดหนุนเด็กเดือนละ 600 บาท"
+            },
+            "rulesVersion": "2026-11-26",
+            "dataStatus": "curated"
+          },
+          {
+            "id": "disability",
+            "title": "เบี้ยความพิการ",
+            "icon": "♿",
+            "kind": "monthly",
+            "payer": "ท้องถิ่นตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต)",
+            "status": "need",
+            "amount": {
+              "basis": "rate",
+              "value": 800,
+              "unit": "บาท/เดือน",
+              "note": "อายุ 18 ปีขึ้นไป 800 บาท (ต่ำกว่า 18 ปีได้ 1,000 บาท)"
+            },
+            "reasons": [],
+            "nextQuestion": {
+              "fact": "disabilityCard",
+              "question": "มีบัตรประจำตัวคนพิการไหม",
+              "type": "bool",
+              "options": [
+                "มี",
+                "ไม่มี"
+              ],
+              "help": "บัตรที่ออกโดยหน่วยงานรัฐหลังตรวจรับรองความพิการ ถ้ามีบัตรแล้ว ลงทะเบียนรับเบี้ยความพิการได้"
+            },
+            "rulesVersion": "2026-11-26",
+            "dataStatus": "curated"
+          },
+          {
+            "id": "tax_refund",
+            "title": "เงินคืนภาษี",
+            "icon": "🧮",
+            "kind": "once",
+            "payer": "กรมสรรพากร",
+            "status": "need",
+            "amount": {
+              "basis": "none",
+              "note": "ดูยอดที่ถูกหักในหนังสือรับรองการหักภาษี (50 ทวิ) แล้วยื่นแบบเพื่อรู้ยอดคืนจริง"
+            },
+            "reasons": [],
+            "nextQuestion": {
+              "fact": "taxWithheld",
+              "question": "ปีนี้ถูกหักภาษีจากค่าจ้างหรือค่าบริการไหม (ภาษี ณ ที่จ่าย)",
+              "type": "bool",
+              "options": [
+                "เคย",
+                "ไม่เคย"
+              ],
+              "help": "เช่น สลิปเงินเดือนมีรายการหักภาษี หรือได้ใบ 50 ทวิ ถ้าถูกหักไปเกินจริง ยื่นภาษีแล้วขอคืนได้"
+            },
+            "rulesVersion": "2026-11-26",
+            "dataStatus": "curated"
+          },
+          {
+            "id": "unpaid_wages",
+            "title": "ค่าจ้างค้างจ่าย",
+            "icon": "💼",
+            "kind": "once",
+            "payer": "นายจ้างเดิม",
+            "status": "need",
+            "amount": {
+              "basis": "none",
+              "note": "ใส่ข้อมูลเพื่อคำนวณ"
+            },
+            "reasons": [],
+            "nextQuestion": {
+              "fact": "hasUnpaid",
+              "question": "มีนายจ้างที่ยังค้างจ่ายค่าจ้างคุณอยู่ไหม",
+              "type": "bool",
+              "options": [
+                "มี",
+                "ไม่มี"
+              ],
+              "help": "หมายถึงทำงานไปแล้วแต่นายจ้างยังไม่จ่ายเงิน ทั้งงานประจำ รายวัน หรืองานที่เพิ่งออก ถ้าไม่มี ตอบ ไม่มี"
+            },
+            "rulesVersion": "2026-11-26",
+            "dataStatus": "curated"
+          },
+          {
+            "id": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "icon": "🧰",
+            "kind": "once",
+            "payer": "กรุงเทพมหานคร",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "reasons": [
+              {
+                "ok": true,
+                "text": "ผู้ใช้แจ้งว่าอุปกรณ์ประกอบอาชีพเสียหาย"
+              },
+              {
+                "ok": null,
+                "text": "ต้องตรวจพื้นที่ เหตุการณ์ หลักฐาน และผลประเมินกับสำนักงานเขต"
+              }
+            ],
+            "rulesVersion": "2026-11-29",
+            "dataStatus": "mock"
+          },
+          {
+            "id": "demo_flood_household",
+            "title": "เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK)",
+            "icon": "🏠",
+            "kind": "once",
+            "payer": "ภาครัฐ",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "reasons": [
+              {
+                "ok": true,
+                "text": "ผู้ใช้แจ้งว่าบ้านที่อยู่อาศัยประจำได้รับผลกระทบ"
+              },
+              {
+                "ok": null,
+                "text": "ต้องตรวจช่วงเหตุ พื้นที่ ระยะเวลาน้ำท่วม หลักฐาน และการรับเรื่อง"
+              }
+            ],
+            "rulesVersion": "2026-11-29",
+            "dataStatus": "mock"
+          }
+        ],
+        "govLink": "not_connected"
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/messages",
+      "body": {
+        "text": "ขอดูงานแม่บ้านหรืองานครัวในมีนบุรี"
+      },
+      "status": 200,
+      "response": {
+        "aiStatus": "ok",
+        "aiInvocationId": "b4ae6356-f715-4ea7-a295-f97909323fcf",
+        "reply": "พบงาน 6 รายการที่เขตมีนบุรีในทักษะช่วยงานครัวและทำความสะอาด โดยมีตัวอย่างงานดังนี้:\n\n1. พนักงานเสิร์ฟกะเย็น ค่าจ้างตามประกาศ 450–580 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n2. แม่บ้านทำความสะอาดสำนักงาน ค่าจ้างตามประกาศ 450–550 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n3. ผู้ช่วยครัวช่วงเย็น ค่าจ้างตามประกาศ 450–590 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n\nหากท่านสนใจงานไหนสามารถกดบันทึกแผนได้ หรือมีคำถามเพิ่มเติมเกี่ยวกับงานอื่น ๆ ครับ?",
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "skill": "ช่วยงานครัว",
+          "skills": [
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 6
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "fb715c2f-b956-43b1-8556-e3c3701518c8",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "54f59495-44eb-496d-84d3-36ef3f9faea7",
+            "tool": "create_task",
+            "label": "บันทึก \"แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "da490b89-2559-4c50-ba46-993c751c3570",
+            "tool": "create_task",
+            "label": "บันทึก \"ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 580,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-02",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "fb715c2f-b956-43b1-8556-e3c3701518c8"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+            "title": "แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 550,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-29T00:00:00.000Z",
+            "actionId": "54f59495-44eb-496d-84d3-36ef3f9faea7"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-06",
+            "title": "ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 590,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-06",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "da490b89-2559-4c50-ba46-993c751c3570"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/messages",
+      "body": {
+        "text": "ทำครัวอย่างเดียวค่ะ"
+      },
+      "status": 200,
+      "response": {
+        "aiStatus": "ok",
+        "aiInvocationId": "12cab033-0f91-4ccd-8351-f32ced907ef8",
+        "reply": "พบงาน 4 รายการที่เขตมีนบุรีในทักษะงานครัว โดยมีตัวอย่างงานดังนี้:\n\n1. พนักงานเตรียมอาหาร ค่าจ้างตามประกาศ 14,000–17,500 บาท/เดือน (สมมติ) เป็น DEMO / MOCK\n2. พนักงานเสิร์ฟกะเย็น ค่าจ้างตามประกาศ 450–580 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n3. ผู้ช่วยครัวช่วงเย็น ค่าจ้างตามประกาศ 450–590 บาท/วัน (สมมติ) เป็น DEMO / MOCK\n\nหากท่านสนใจงานไหนสามารถกดบันทึกแผนได้ หรือมีคำถามเพิ่มเติมเกี่ยวกับงานอื่น ๆ ครับ?",
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "kitchenOnly": true,
+          "excluded": 0,
+          "resultCount": 4
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "3f7aa69c-ce1a-43ed-8c23-0bed27b15f9e",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "94b36425-b708-47a5-bba0-7444a949ca52",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "f752655e-5929-4068-9712-e1bf5a82c79d",
+            "tool": "create_task",
+            "label": "บันทึก \"ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_full-07",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "3f7aa69c-ce1a-43ed-8c23-0bed27b15f9e"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 580,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-02",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "94b36425-b708-47a5-bba0-7444a949ca52"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-06",
+            "title": "ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 590,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://127.0.0.1:8081/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-06",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "f752655e-5929-4068-9712-e1bf5a82c79d"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/actions/3f7aa69c-ce1a-43ed-8c23-0bed27b15f9e",
+      "body": {
+        "decision": "confirm"
+      },
+      "status": 200,
+      "response": {
+        "status": "done",
+        "result": {
+          "id": "task_779b2855-723",
+          "opportunityId": "mock_bangkok_catalogue_d34-job_full-07",
+          "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+          "steps": [
+            "เตรียมเอกสาร",
+            "ติดต่อผู้ประกาศ",
+            "ไปสัมภาษณ์",
+            "เริ่มงาน"
+          ],
+          "doneCount": 0,
+          "status": "active",
+          "reportedBy": "user"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "POST",
+      "path": "/v1/ai/conversations/2ee1ecc9-7f6a-4502-b04f-a580097d2184/actions/3f7aa69c-ce1a-43ed-8c23-0bed27b15f9e",
+      "body": {
+        "decision": "confirm"
+      },
+      "status": 200,
+      "response": {
+        "status": "done",
+        "result": {
+          "id": "task_779b2855-723",
+          "opportunityId": "mock_bangkok_catalogue_d34-job_full-07",
+          "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+          "steps": [
+            "เตรียมเอกสาร",
+            "ติดต่อผู้ประกาศ",
+            "ไปสัมภาษณ์",
+            "เริ่มงาน"
+          ],
+          "doneCount": 0,
+          "status": "active",
+          "reportedBy": "user"
+        }
+      }
+    },
+    {
+      "device": "b5fd89",
+      "method": "GET",
+      "path": "/v1/tasks",
+      "status": 200,
+      "response": {
+        "items": [
+          {
+            "id": "task_779b2855-723",
+            "opportunityId": "mock_bangkok_catalogue_d34-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+            "steps": [
+              "เตรียมเอกสาร",
+              "ติดต่อผู้ประกาศ",
+              "ไปสัมภาษณ์",
+              "เริ่มงาน"
+            ],
+            "doneCount": 0,
+            "status": "active",
+            "reportedBy": "user",
+            "category": "job_full"
+          }
+        ]
+      }
+    },
+    {
+      "device": "c45e5a",
+      "method": "GET",
+      "path": "/v1/privacy/notice",
+      "status": 200,
+      "response": {
+        "version": "1.0-draft",
+        "note": "ร่างเพื่อสาธิต ต้องให้ผู้รู้กฎหมายตรวจก่อนใช้จริง",
+        "sections": [
+          {
+            "title": "ใครเก็บข้อมูล",
+            "text": "ทีม Money Anywhere (เวอร์ชันสาธิต) ช่องทางติดต่อ: ระบุก่อนเปิดใช้จริง"
+          },
+          {
+            "title": "เก็บอะไร",
+            "text": "พื้นที่ ทักษะ เวลาว่าง เป้ารายได้ ช่วงอายุ สถานะการทำงาน ความคืบหน้าที่คุณบันทึก บันทึกที่ AI จำไว้ (ถ้ายินยอม) ตำแหน่ง (ถ้ายินยอม) ไม่เก็บเลขบัตรประชาชน รหัสผ่าน OTP เลขบัญชี"
+          },
+          {
+            "title": "ใช้ทำอะไร",
+            "text": "หาโอกาสและเงินที่คุณอาจมีสิทธิ์ วางแผนรายได้ ติดตามความคืบหน้า แจ้งเตือน (ถ้ายินยอม) ไม่ขายหรือส่งต่อเพื่อการตลาด"
+          },
+          {
+            "title": "ส่งให้ใคร",
+            "text": "ผู้ให้บริการ AI (ถ้ายินยอม) ซึ่งอาจอยู่ต่างประเทศ ส่งเฉพาะข้อมูลที่จำเป็น ไม่ส่งชื่อ หน่วยงานรัฐผ่าน ThaID (ถ้าเปิดโหมดนี้และยินยอม)"
+          },
+          {
+            "title": "เก็บนานแค่ไหน",
+            "text": "จนกว่าคุณจะลบ หรือไม่ได้ใช้งานเกินระยะที่กำหนด (ต้องกำหนดก่อนใช้จริง) ประวัติแชทกับ AI ไม่เก็บถาวร เก็บเฉพาะบันทึกที่คุณเห็นและลบได้"
+          },
+          {
+            "title": "สิทธิ์ของคุณ",
+            "text": "ดู ขอสำเนา แก้ไข ลบ ถอนความยินยอม คัดค้านการใช้ และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล"
+          }
+        ],
+        "purposes": [
+          {
+            "id": "core",
+            "required": true,
+            "title": "ใช้ข้อมูลโปรไฟล์เพื่อหาโอกาสให้คุณ",
+            "description": "จำเป็นต่อการบันทึกโปรไฟล์ ข้อมูลสถานการณ์ และแผนของฉัน"
+          },
+          {
+            "id": "location",
+            "required": false,
+            "title": "ใช้ตำแหน่งปัจจุบัน",
+            "description": "หาโอกาสใกล้ตัว ไม่เก็บประวัติการเดินทาง"
+          },
+          {
+            "id": "ai",
+            "required": false,
+            "title": "ส่งข้อมูลให้ AI ช่วยวิเคราะห์และจำสิ่งที่คุณบอก",
+            "description": "ส่งเฉพาะทักษะ พื้นที่ เป้าหมาย สถานการณ์ ไม่ส่งชื่อ ผู้ให้บริการอาจอยู่ต่างประเทศ ถอนแล้วบันทึกที่ AI จำไว้จะถูกลบ"
+          },
+          {
+            "id": "reminders",
+            "required": false,
+            "title": "แจ้งเตือนงานค้าง",
+            "description": "เตือนเมื่อมีขั้นที่ควรทำต่อ"
+          },
+          {
+            "id": "gov",
+            "required": false,
+            "feature": "govConnected",
+            "title": "อ่านข้อมูลสิทธิ์จากหน่วยงานผ่าน ThaID",
+            "description": "อ่านสถานะสิทธิ์และยอดรอรับเท่านั้น ถอนแล้วลบข้อมูลจากหน่วยงาน"
+          }
+        ]
+      }
+    },
+    {
+      "device": "c45e5a",
+      "method": "POST",
+      "path": "/v1/me/consents",
+      "body": {
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "purposes": {
+          "core": true,
+          "ai": true,
+          "gov": true
+        }
+      },
+      "status": 201,
+      "response": {
+        "id": "dd5ad795-b06a-4b9b-9270-18a6397a1c07",
+        "purposes": {
+          "core": true,
+          "location": false,
+          "ai": true,
+          "reminders": false,
+          "gov": true
+        },
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "at": "2026-11-30T06:52:59.927Z"
+      }
+    },
+    {
+      "device": "c45e5a",
+      "method": "POST",
+      "path": "/v1/demo/personas/minburi-mother",
+      "body": {},
+      "status": 200,
+      "response": {
+        "persona": "minburi-mother",
+        "label": "แม่มีนบุรี ประสบอุทกภัย (DEMO / MOCK)",
+        "profile": {
+          "displayName": "แม่มีนบุรี (สมมติ)",
+          "district": "มีนบุรี",
+          "skills": [
+            "ทำอาหาร",
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "hoursPerWeek": "20-40",
+          "goals": [
+            "ตรวจเงินที่ควรได้",
+            "หางาน"
+          ],
+          "lat": 13.81282,
+          "lng": 100.74943,
+          "dataStatus": "mock",
+          "factProvenance": {
+            "ageBand": {
+              "value": "ต่ำกว่า 60",
+              "source": "demo_answers",
+              "checkedAt": "2026-11-30"
+            },
+            "work": {
+              "value": "ทำงานอิสระ",
+              "source": "demo_answers",
+              "checkedAt": "2026-11-30"
+            },
+            "pitchFloodEquipmentDamaged": {
+              "value": true,
+              "source": "demo_answers",
+              "checkedAt": "2026-11-30"
+            }
+          }
+        },
+        "facts": {
+          "ageBand": "ต่ำกว่า 60",
+          "work": "ทำงานอิสระ",
+          "pitchFloodEquipmentDamaged": true
+        },
+        "taskCount": 0,
+        "dataStatus": "mock",
+        "sources": [
+          {
+            "field": "identity",
+            "label": "ThaID จำลอง (DEMO / MOCK)",
+            "value": "นางมาลี สมมติ · เขตมีนบุรี",
+            "checkedAt": "2026-11-29"
+          }
+        ]
+      }
+    },
+    {
+      "device": "c45e5a",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "body": {
+        "mode": "free"
+      },
+      "status": 201,
+      "response": {
+        "conversationId": "b8d26f9d-59b3-44ba-8d28-a2399d6896ba",
+        "greeting": "สวัสดีค่ะ เล่าให้ฟังได้เลยว่าอยากเช็กสิทธิที่ควรได้ หางาน หรือทั้งสองอย่าง",
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน",
+          "หางานแถวบางนา"
+        ]
+      }
+    },
+    {
+      "device": "c45e5a",
+      "method": "POST",
+      "path": "/v1/ai/conversations/b8d26f9d-59b3-44ba-8d28-a2399d6896ba/messages",
+      "body": {
+        "text": "ร้านที่มีนบุรีโดนน้ำท่วม อุปกรณ์เสียหาย แต่บ้านไม่ท่วมค่ะ อยากเช็กสิทธิ"
+      },
+      "status": 200,
+      "response": {
+        "aiStatus": "ok",
+        "aiInvocationId": "97a9a122-8bfe-45c5-8793-abc6c11c4aeb",
+        "reply": "ตามข้อมูลที่เช็ก มีสิทธิเกี่ยวกับค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม ซึ่งรอตรวจยอดกับหน่วยงาน โดยสถานะเป็น DEMO / MOCK ค่ะ\n\nสำหรับบริการในกรุงเทพฯ ข้อมูลที่ค้นพบไม่แสดงรายละเอียด เพื่อความถูกต้องแนะนำให้ตรวจประกาศล่าสุดกับหน่วยงานที่เกี่ยวข้องค่ะ",
+        "toolCalls": [
+          {
+            "tool": "preview_benefits"
+          },
+          {
+            "tool": "search_bangkok_services"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "7885bed8-3df1-4cee-a496-a7991f590ef3",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: อุปกรณ์ประกอบอาชีพเสียหาย และ บ้านไม่ได้รับผลกระทบจากน้ำท่วม"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    }
+  ]
+}
