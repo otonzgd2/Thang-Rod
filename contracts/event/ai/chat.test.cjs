@@ -357,6 +357,21 @@ test('flood facts: preview does not write, reject keeps facts, confirm writes on
   assert.equal(s.state.version, versionAfter + 1);
 });
 
+test('P3 preview shape: moneyId on items and a top-level nextQuestion', async () => {
+  const { ports } = fakePorts();
+  ports.previewBenefits = async () => ({
+    items: [{ moneyId: 'demo_flood_equipment', title: 'ค่าเครื่องมือ (DEMO / MOCK)', status: 'check', amount: { basis: 'none', note: 'รอตรวจยอด' }, dataStatus: 'mock' }],
+    nextQuestion: { fact: 'ageBand', question: 'อายุช่วงไหนคะ', type: 'enum', options: ['ต่ำกว่า 60', '60 ขึ้นไป'], moneyId: 'old_age' },
+    stored: false
+  });
+  const chat = createChat(ports, { provider: null, log: () => {} });
+  const { body: { conversationId } } = await chat.open({ deviceId: 'dev-a', body: {} });
+  const r = (await chat.send({ deviceId: 'dev-a', conversationId, body: { text: 'อยากเช็กสิทธิที่ควรได้' } })).body;
+  assert.equal(r.benefitLinks[0].moneyId, 'demo_flood_equipment');
+  assert.equal(r.step.fact, 'ageBand');
+  assert.deepEqual(r.quickReplies.slice(0, 2), ['ต่ำกว่า 60', '60 ขึ้นไป']);
+});
+
 test('provider timeout falls back to rules that still use the catalogue', async () => {
   const s = await setup({}, { fail: 'timeout' });
   const r = (await s.send('หางานแถวบางนา')).body;

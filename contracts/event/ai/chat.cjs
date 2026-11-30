@@ -313,11 +313,13 @@ function createChat(ports, options = {}) {
     const facts = { ...(confirmed.facts || {}), ...c.provisional };
     const preview = await safe(() => ports.previewBenefits(deviceId, facts), null);
     const items = preview?.items || [];
+    // P3 returns items with moneyId and one top-level nextQuestion; MoneyItem uses id and item.nextQuestion. Accept both.
     turn.benefits = items.slice(0, 4).map(item => ({
-      moneyId: item.id, title: item.title, status: item.status,
+      moneyId: item.moneyId ?? item.id, title: item.title, status: item.status,
       amount: item.amount || { basis: 'none', note: 'รอตรวจยอด' }, dataStatus: item.dataStatus || 'mock'
     }));
-    let question = items.map(i => i.nextQuestion).find(q => q && q.fact && facts[q.fact] == null) || null;
+    let question = [preview?.nextQuestion, ...items.map(i => i.nextQuestion)]
+      .find(q => q && q.fact && facts[q.fact] == null) || null;
     const flood = PITCH.facts.pitchFloodHomeDamaged;
     if (!question && facts.pitchFloodHomeDamaged == null && (c.provisional.pitchFloodEquipmentDamaged != null
       || confirmed.facts?.pitchFloodEquipmentDamaged != null || c.floodTopic)) {
