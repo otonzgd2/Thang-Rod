@@ -318,12 +318,17 @@ function createChat(ports, options = {}) {
       moneyId: item.moneyId ?? item.id, title: item.title, status: item.status,
       amount: item.amount || { basis: 'none', note: 'รอตรวจยอด' }, dataStatus: item.dataStatus || 'mock'
     }));
-    let question = [preview?.nextQuestion, ...items.map(i => i.nextQuestion)]
-      .find(q => q && q.fact && facts[q.fact] == null) || null;
+    // During a flood conversation the unknown house answer comes first, before the general
+    // eligibility questions (kidUnder6, lowIncome...) that P3's preview may also suggest.
     const flood = PITCH.facts.pitchFloodHomeDamaged;
-    if (!question && facts.pitchFloodHomeDamaged == null && (c.provisional.pitchFloodEquipmentDamaged != null
-      || confirmed.facts?.pitchFloodEquipmentDamaged != null || c.floodTopic)) {
+    const floodContext = c.floodTopic || c.provisional.pitchFloodEquipmentDamaged != null
+      || confirmed.facts?.pitchFloodEquipmentDamaged != null;
+    let question = null;
+    if (floodContext && facts.pitchFloodHomeDamaged == null) {
       question = { fact: 'pitchFloodHomeDamaged', question: flood.question, type: 'bool', options: flood.options };
+    } else if (!c.floodTopic) {
+      question = [preview?.nextQuestion, ...items.map(i => i.nextQuestion)]
+        .find(q => q && q.fact && facts[q.fact] == null) || null;
     }
     if (question) question = { id: 'fact:' + question.fact, ...question };
     c.factsVersion = confirmed.version;
