@@ -129,7 +129,10 @@ async function main() {
     { say: 'OTP 482913 หางานแถวประเวศ' }
   ]);
   catalogue.close();
-  if (hang) hang.close();
+  if (hang) {
+    hang.closeAllConnections(); // the probe never answers, so drop its sockets before closing
+    hang.close();
+  }
 
   let sha = 'unknown';
   try { sha = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim(); } catch {}

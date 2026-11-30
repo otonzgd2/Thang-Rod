@@ -50,9 +50,11 @@ Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinu
   $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue
   if ($p.ProcessName -eq 'node') { Stop-Process -Id $p.Id }
 }
-$envFile = if (Test-Path '.env') { @('--env-file=.env') } else { @() }
+[string[]]$nodeArgs = @()
+if (Test-Path '.env') { $nodeArgs += '--env-file=.env' }
+$nodeArgs += 'contracts/starter-server.cjs'
 $env:PORT = "$Port"
-$server = Start-Process node -ArgumentList ($envFile + @('contracts/starter-server.cjs')) -PassThru -WindowStyle Hidden `
+$server = Start-Process node -ArgumentList $nodeArgs -PassThru -WindowStyle Hidden `
   -RedirectStandardOutput "$env:TEMP\p1-api.out" -RedirectStandardError "$env:TEMP\p1-api.err"
 $origin = "http://127.0.0.1:$Port"
 $up = $false
