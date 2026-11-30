@@ -194,6 +194,25 @@ test('job type follows the skills and is dropped when the user asks for other wo
   assert.equal(more.jobType, 'ธุรการ', 'follow-up keeps the job type');
 });
 
+test('flood facts are read per clause', () => {
+  assert.deepEqual(T.readFloodFacts('ร้านโดนน้ำท่วม อุปกรณ์เสียหาย แต่บ้านไม่ท่วมค่ะ'),
+    { pitchFloodEquipmentDamaged: true, pitchFloodHomeDamaged: false });
+  assert.deepEqual(T.readFloodFacts('บ้านโดนน้ำท่วมเสียหาย'), { pitchFloodHomeDamaged: true });
+  assert.deepEqual(T.readFloodFacts('ไม่ได้รับผลกระทบ', 'pitchFloodHomeDamaged'), { pitchFloodHomeDamaged: false });
+  assert.deepEqual(T.readFloodFacts('น้ำท่วมร้านข้าวแกง อุปกรณ์เสียหาย อยากเช็กสิทธิและหางานไปด้วย'), { pitchFloodEquipmentDamaged: true });
+  assert.deepEqual(T.findSkills('น้ำท่วมร้านข้าวแกง'), [], 'the shop type is not a job skill');
+});
+
+test('several requested skills each appear in the first rows', async () => {
+  const s = await setup({}, null);
+  // Put every kitchen row first so plain search order would hide housekeeping.
+  s.state.catalogue.sort((a, b) => Number(b.skills.includes('ช่วยงานครัว') || b.skills.includes('ทำอาหาร')) - Number(a.skills.includes('ช่วยงานครัว') || a.skills.includes('ทำอาหาร')));
+  const r = (await s.send('ขอดูงานแม่บ้านหรืองานครัวในมีนบุรี')).body;
+  const titles = r.opportunityLinks.map(l => l.title);
+  assert.ok(titles.some(t => /แม่บ้าน/.test(t)), 'housekeeping shown');
+  assert.ok(titles.some(t => /ครัว/.test(t)), 'kitchen shown');
+});
+
 test('model input carries the masked text and the backend filter line', async () => {
   const s = await setup();
   await s.send('ช่วยหางานขับรถแถวบางนาตอนเช้า');
