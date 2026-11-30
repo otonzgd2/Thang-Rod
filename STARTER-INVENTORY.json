@@ -1,0 +1,2144 @@
+{
+  "baseline": "8e2c8d6af2d6b6063b1ebed405b7e21ffd8c160f",
+  "groups": [
+    "blueprint",
+    "reference-data",
+    "mock-inputs",
+    "event-scaffold",
+    "kiro-aidlc"
+  ],
+  "files": [
+    {
+      "path": "docs/competition/skillwar/README.md",
+      "sha256": "086860a83bff41616c2f76d4d8003fd449f3a63046d900b1a66ab526182f5208"
+    },
+    {
+      "path": "docs/competition/skillwar/scorecard.md",
+      "sha256": "64a2d9b6c6eee59ea770a021ad1b57e3a7c61f9af3faa435bf293d3b8fa93f03"
+    },
+    {
+      "path": "docs/competition/skillwar/requirements.md",
+      "sha256": "9f6bc980967045bc632d9a888c1608d14023faec29017261bdb705862cf45811"
+    },
+    {
+      "path": "docs/competition/skillwar/dev-spec.md",
+      "sha256": "c42d48997bb3c448f899df2a5112daf44802f1439ab5d9aa4e0202ef1050a2a7"
+    },
+    {
+      "path": "docs/competition/skillwar/full-score-spec.md",
+      "sha256": "9d3d9362f9f0ca4fa637f881e2e432c6c0ed618880aa91c301392bc3af2192e6"
+    },
+    {
+      "path": "docs/competition/skillwar/event-runbook.md",
+      "sha256": "daea28096157eab1887afbdf21329065acdf4ea8a18b9f35f75ebb67152a0ed9"
+    },
+    {
+      "path": "docs/competition/skillwar/kiro-build.md",
+      "sha256": "3a4237ca03b5c5783df113a97c2233776e4a78b71cf0f01919090f697f1eeda1"
+    },
+    {
+      "path": "docs/competition/skillwar/data-dictionary.md",
+      "sha256": "451f0c5c935bd1ca0f232aa65aa5173a68f4610ec1da99b61afe86bf6e98b7b2"
+    },
+    {
+      "path": "docs/competition/skillwar/qa-scenarios.json",
+      "sha256": "a1fe43cae92591ca919b93d7c3f51aed221f9ed3bba76cea3e04fcba2b60f7cf"
+    },
+    {
+      "path": "docs/competition/skillwar/pitch-minburi-status.md",
+      "sha256": "0068ac3047eaffaff28eb11b6f5adac0ae62bd73f04f8c9af734b226824ca99a"
+    },
+    {
+      "path": "docs/competition/skillwar/api-examples.json",
+      "sha256": "fb96b73b083f738dd2142a4e186c2c6ba1b9dc03f0a048ee56e8d556b242f01c"
+    },
+    {
+      "path": "docs/competition/skillwar/starter-manifest.json",
+      "sha256": "59a52158a145d9fa6bbb5ec9e6c434d3f50c09c9f43b237246f7970d20763247"
+    },
+    {
+      "path": "contracts/openapi.yaml",
+      "sha256": "a47f36f17d4f21745f8348b0d0a3a090c368456becd2b0e9584c9d11e375274f"
+    },
+    {
+      "path": "contracts/app-config.schema.json",
+      "sha256": "0c940d4740c6a8007bf164d851b28acf6258dce3bf18ec1d499a29b8cc04eae4"
+    },
+    {
+      "path": "contracts/app-config.sample.json",
+      "sha256": "99dcf54b1967d3c279c4e08e1de5466555ee138e3f03d89bea9f45d11b0ee577"
+    },
+    {
+      "path": "contracts/fixtures/bangkok-district-map.json",
+      "sha256": "71122168d9fd0241392834be8d6e0c134ff8de334e4f792e2a12a70ed8d0fe45"
+    },
+    {
+      "path": "docs/entities/database-script/001_create_job_tables.sql",
+      "sha256": "a56ed797721606cb52338f0ba3abc297f1373d5efc2fc0c6a932fea320346945"
+    },
+    {
+      "path": "docs/entities/database-script/002_job_location_filters.sql",
+      "sha256": "a9362fe08f21c0c91f471b28139c3039695a0a53a531aaf584a49644466060f8"
+    },
+    {
+      "path": "docs/entities/database-script/select_job_catalogue.sql",
+      "sha256": "217d2e26bfca48372d9771831ac26ab39e9101a1c55fdf44d51c8d947d349e39"
+    },
+    {
+      "path": "docs/entities/database-script/demo/bangkok-services.db",
+      "sha256": "d2b4750b1e92d67d01ecd20ff3c2582188ed949312430c6674644caf55f2db0c"
+    },
+    {
+      "path": "docs/product/sources/bangkok-benefits-2026-11-27.md",
+      "sha256": "934fcb70a67dfda7c90abfc7591e7949d88b9838a9675b1f0ab39125216f367f"
+    },
+    {
+      "path": "docs/product/sources/bangkok-benefits-2026-11-27.html",
+      "sha256": "9f19deb2e7434604a1e671a7f434bef9f3ec8cc0689dc8411ee0d510aab857a6"
+    },
+    {
+      "path": "docs/product/sources/thai-senior-benefits-2026-11-27.md",
+      "sha256": "de5807a5f608e97fc31e5cd48bb91bb34764a2cb86550833628c0b17a6abcc1c"
+    },
+    {
+      "path": "docs/product/sources/thai-senior-benefits-2026-11-27.html",
+      "sha256": "affde18aebf46ebd30a7e9e482070540633d68e8164eeed467dd3d485be065fe"
+    },
+    {
+      "path": "app/assets/thang-rot/app-logo.png",
+      "sha256": "5c5e51c2023ebf90ffd10af394fbe5077ea5cbd1647d340b6c524cf98d0fa501"
+    },
+    {
+      "path": "app/assets/thang-rot/benefit-child.png",
+      "sha256": "f2e8ec33efd6f0395cd7e3156e557abf77555c99d755c615739f8b895294d1ba"
+    },
+    {
+      "path": "app/assets/thang-rot/benefit-disability.png",
+      "sha256": "4a9b7c56b71f4b42340707dce5c2c74c991e0b07816278ec67c1b2f15a365951"
+    },
+    {
+      "path": "app/assets/thang-rot/benefit-refund.png",
+      "sha256": "1fd4ffc3210b06b46ceaecd014f108cfa7196d25b9f88080953d981827cd1393"
+    },
+    {
+      "path": "app/assets/thang-rot/benefit-senior.png",
+      "sha256": "9aeaba3f890463c42444d2d0cc9551bc6d2645d56db940a5365684eb4ff4b154"
+    },
+    {
+      "path": "app/assets/thang-rot/benefit-unemployment.png",
+      "sha256": "39a4ecee0fc0a50f2888cdb16b54a00b69e390406ab66b8f6b18efb16e79c8fa"
+    },
+    {
+      "path": "app/assets/thang-rot/benefit-wages.png",
+      "sha256": "a756cd00c18ae9c0528e00c8815e6314237eaa1ea6c82fceb08784fc560fc3ec"
+    },
+    {
+      "path": "app/assets/thang-rot/d-mytax.png",
+      "sha256": "db04a7b1bbaf35dd6185b47ff58e8e3a3db0c7e71b5018bb61039e026bf0761f"
+    },
+    {
+      "path": "app/assets/thang-rot/sso-plus.png",
+      "sha256": "2760f1da8fe66d0ca5ebaf7a3c7c9f3333d417c490b689db21e5b1f9c4e5d0f9"
+    },
+    {
+      "path": "app/assets/thang-rot/thaid.png",
+      "sha256": "60cfdad6732df4104c34bdb77bb1815b8012871dbd2a149e017de690ea83c221"
+    },
+    {
+      "path": "app/assets/thang-rot/thang-rot-logo.png",
+      "sha256": "7c763c83254b77a8db5912c0acee09c85ec6d07174d4d1f4e225cf417fd388e4"
+    },
+    {
+      "path": "app/assets/thang-rot/thangrat.png",
+      "sha256": "2183f9a91e00505507900bd7980fcbde8b0952a74f6cc39cb4545a10508ac51a"
+    },
+    {
+      "path": "contracts/fixtures/assistant-policy.json",
+      "sha256": "1ea46a7a927108dfbf78e1164a7f8470ffaa4fa5ad6afb002e2112cdcba67711"
+    },
+    {
+      "path": "contracts/fixtures/gov-prefill-demo.json",
+      "sha256": "a36144239f7339481821211e8fe047e24afe2462532bebad5e4c234103ac52ba"
+    },
+    {
+      "path": "contracts/fixtures/minburi-pitch-demo.json",
+      "sha256": "cf502cad77b2d7540ebc5d1c50e04689bfa3cda8c81402e769d2cb0ddb407c5b"
+    },
+    {
+      "path": "contracts/fixtures/reference.json",
+      "sha256": "cfc81a97b402dd000e02491b145f5bc56ed2dc8bd7038dba56d6a839ae52754a"
+    },
+    {
+      "path": "contracts/fixtures/opportunities.json",
+      "sha256": "5d6ea28476ddb47fd87298b5496e9551115fa47e775fc933ab2a450d8e56b05c"
+    },
+    {
+      "path": "contracts/fixtures/opportunities-mock.json",
+      "sha256": "06f8afead1f9fe0e0da7369ca216bdeb58c212ac6679563ef908f7f83cf11808"
+    },
+    {
+      "path": "contracts/fixtures/job-feed.demo.json",
+      "sha256": "0e58a03dda1942b97cc581fa5f7dc9d3a4a9ec6df10b2e5efe9450ab9c61c7f9"
+    },
+    {
+      "path": "contracts/fixtures/job-feed.demo.csv",
+      "sha256": "590f939247a23a497eccbd65c21e05989a9c2320db131fae21649c0c33cd1e51"
+    },
+    {
+      "path": "contracts/fixtures/job-file-feeds.demo.json",
+      "sha256": "9611cae2d6dec912d1b30b9ca41b5718a6dc873a3fa41dd9af3004ec2ccef336"
+    },
+    {
+      "path": "docs/entities/database-script/demo/catalogue.db",
+      "sha256": "77d2beaf25a72270accabc654daeb4c3683ddb4cd70b8d0c0ffb015dcf1c6fbd"
+    },
+    {
+      "path": "docs/mockups/opportunity-info.html",
+      "sha256": "57d68da80b0f2a967d96c19df42f1c4fc9049611c94f5cb20d6b87ecc92ba7db"
+    },
+    {
+      "path": "docs/mockups/job-application.html",
+      "sha256": "d2a0561dc940dd574496d9d73dffc7264dc1b878e80d8697b0a898afa2c859cc"
+    },
+    {
+      "path": "docs/mockups/opportunity-map.html",
+      "sha256": "7621c6de1011ca4394f0ca3e23027ad06198fea70afd2429c94d07899cbcebb3"
+    },
+    {
+      "path": "docs/competition/skillwar/event-day-ai-brief.md",
+      "sha256": "aca5d8a047dc16438e01c636dcdc51734ea3f8cdc4608f9da4698ed289ee3382"
+    },
+    {
+      "path": "docs/competition/skillwar/check-event-api.cjs",
+      "sha256": "1811b28129f4f47824ae509136cc0d684c4f1a8b63d0d077a13a694edd58d426"
+    },
+    {
+      "path": "docs/competition/skillwar/stage-checklist.md",
+      "sha256": "1e9d652e4b53facfcb3c81067c43040f81e6ba448ad0312cba6658973cb30596"
+    },
+    {
+      "path": "contracts/adapters/job-catalogue.js",
+      "sha256": "62327bf3852fdd9b16ad07d68f33e4d8bdc8e6ac35c6f6073fbe35c0a6698cba"
+    },
+    {
+      "path": "contracts/fixtures/seed-minburi-pitch-jobs.js",
+      "sha256": "7b5be5972be3ef9966f297f183523dccd135e6c64be2c1f843a6cefbbd4bd2c1"
+    },
+    {
+      "path": "contracts/adapters/money.js",
+      "sha256": "748472f404333e4b9d6e675ce2e57ebdb9c2ffdb9016c0a1cfad4ca4646a7f9a"
+    },
+    {
+      "path": "contracts/adapters/bangkok-services.js",
+      "sha256": "cca612994e90c347e03d969443d0c72e13c4788797adae5c3ae63c2c6ad1f6be"
+    },
+    {
+      "path": "contracts/adapters/store.js",
+      "sha256": "ceb7ba5f7f4a7db0731328967b204269c9bd95781912c4caab6067ee21620e4f"
+    },
+    {
+      "path": "contracts/adapters/geocoder.js",
+      "sha256": "bb79ba937b61efba8bd2c087282bc73af7ce5d899fe4bff3435b9133072cd1bc"
+    },
+    {
+      "path": "contracts/adapters/profile-facts.js",
+      "sha256": "bf99bb2dd2a1ca114ad9a32600e059a90089f0ae4aee69b12dc5eab05af9d023"
+    },
+    {
+      "path": "contracts/adapters/gov.js",
+      "sha256": "72a5ba973a04a495e75b3c621b54223a24bf20102ad597d540510f94dd7e7f2e"
+    },
+    {
+      "path": "contracts/adapters/gov-prefill-demo.js",
+      "sha256": "43c8dfa078e765277889cdc4fb8255fb8068a6d9b3540c09bed894c56fdcbfcd"
+    },
+    {
+      "path": "contracts/adapters/demo-tax.js",
+      "sha256": "ded129d7a962690ff0359ad72dfdd57fac3dbaccb1cf86c3b40e51bf549a7424"
+    },
+    {
+      "path": "contracts/starter-server.cjs",
+      "source": "docs/competition/skillwar/starter/server.cjs",
+      "sha256": "8e9d8027710e66a14a5dceeb9eac2905ecb5d38f997e49b796cc237c1a555ee3"
+    },
+    {
+      "path": "START-HERE.md",
+      "source": "docs/competition/skillwar/starter/START-HERE.md",
+      "sha256": "1193789d53b1e43f500d89702cd90d49fd44775b41761796480e7abfcad3ac28"
+    },
+    {
+      "path": "event-brief.md",
+      "source": "docs/competition/skillwar/starter/event-brief.md",
+      "sha256": "7f500b141b79ab7da14671cecb5fb485c1de831479f065d537258448b4ae5b1f"
+    },
+    {
+      "path": ".kiro/steering/competition.md",
+      "source": "docs/competition/skillwar/starter/kiro-steering.md",
+      "sha256": "3cbc834fa832f7af566341a4e68d505d41e3c6ba42f8c88f2c5bba8a2a3b71bb"
+    },
+    {
+      "path": ".gitignore",
+      "source": "docs/competition/skillwar/starter/gitignore",
+      "sha256": "4412211ed166a34d437e5e296fbe727640c9bc3a5f640a0b90b3e845aad8966a"
+    },
+    {
+      "path": ".env.example",
+      "source": "docs/competition/skillwar/starter/env.example",
+      "sha256": "7a86a484364130428e20a64722ed8299634073ffe5c3b5b689017bc850047a19"
+    },
+    {
+      "path": "app/.gitattributes",
+      "source": "docs/competition/skillwar/starter/flutter/.gitattributes",
+      "sha256": "9f521bcb3a5f67e99ff791b4f841d0957770465894c8f0455ef0dc944d3b2e3d"
+    },
+    {
+      "path": "app/.gitignore",
+      "source": "docs/competition/skillwar/starter/flutter/.gitignore",
+      "sha256": "0581d23086f7283dc97d2d5bde4f60724f8115f67baa76949596790ab9800dd7"
+    },
+    {
+      "path": "app/.metadata",
+      "source": "docs/competition/skillwar/starter/flutter/.metadata",
+      "sha256": "963e6d40fe27bebc21da2f43c2a413038d63294e7dea7c5785d6450ee1c74f93"
+    },
+    {
+      "path": "app/README.md",
+      "source": "docs/competition/skillwar/starter/flutter/README.md",
+      "sha256": "38349371114aed5a2c1e1322267d9e31b7011a5d7e29195f6ac97a13a96b8af7"
+    },
+    {
+      "path": "app/analysis_options.yaml",
+      "source": "docs/competition/skillwar/starter/flutter/analysis_options.yaml",
+      "sha256": "81326dc8eb2ce39eb2e00ed1a5e44b692aae9ae9bcec15e6e131f0cac213e4cb"
+    },
+    {
+      "path": "app/android/.gitignore",
+      "source": "docs/competition/skillwar/starter/flutter/android/.gitignore",
+      "sha256": "d58604ad916536820490bd2a96a36efd69b0bbf7f25969c19ef3706ca571c89c"
+    },
+    {
+      "path": "app/android/app/build.gradle.kts",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/build.gradle.kts",
+      "sha256": "d33b41964acc28f302fc3badcee8f096f5bece542eb10a1674ddff7da10a88ed"
+    },
+    {
+      "path": "app/android/app/src/debug/AndroidManifest.xml",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/debug/AndroidManifest.xml",
+      "sha256": "a3e82131c14592d6ce98eb7eb7fdac23de6fb99e3bce5cb90edc5d4e64413b55"
+    },
+    {
+      "path": "app/android/app/src/main/AndroidManifest.xml",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/AndroidManifest.xml",
+      "sha256": "fe0f850cd7bdd432afa513cf9175469a9ad45a25ebee1f65f6cf16d67c16b358"
+    },
+    {
+      "path": "app/android/app/src/main/kotlin/com/moneyanywhere/money_anywhere/MainActivity.kt",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/kotlin/com/moneyanywhere/money_anywhere/MainActivity.kt",
+      "sha256": "9c4d792ca45a2b90b55d72e9aba5dc4015c8dc9926a590f83178c026042aa25d"
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "sha256": "dca312ec77de83e43ef70a825c299b51451247286c29167d62f19165750b8793"
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable/launch_background.xml",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/drawable/launch_background.xml",
+      "sha256": "2df60e2cfbee873ce2858088cf003e6b93498f2f568476da437610467ea1a9d7"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
+    },
+    {
+      "path": "app/android/app/src/main/res/values-night/styles.xml",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/values-night/styles.xml",
+      "sha256": "ea763597dc1a84c8034251caee98d7753e0fbf57340ffc94677427de4b537516"
+    },
+    {
+      "path": "app/android/app/src/main/res/values/styles.xml",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/values/styles.xml",
+      "sha256": "cca15a99b59380a548bf6a890f7ca5380ee509b1f9bbb2f5f9ec3589fa25c2f7"
+    },
+    {
+      "path": "app/android/app/src/profile/AndroidManifest.xml",
+      "source": "docs/competition/skillwar/starter/flutter/android/app/src/profile/AndroidManifest.xml",
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+    },
+    {
+      "path": "app/android/build.gradle.kts",
+      "source": "docs/competition/skillwar/starter/flutter/android/build.gradle.kts",
+      "sha256": "218f400e3fff31c9c986a2535dfb974560e1b4d33cc27b7c1fee96a2b7e44454"
+    },
+    {
+      "path": "app/android/gradle.properties",
+      "source": "docs/competition/skillwar/starter/flutter/android/gradle.properties",
+      "sha256": "7714698de712a7872e371f0dbae626c255fc83ac1c15e52e7cd9fcaa241b5092"
+    },
+    {
+      "path": "app/android/gradle/wrapper/gradle-wrapper.jar",
+      "source": "docs/competition/skillwar/starter/flutter/android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da"
+    },
+    {
+      "path": "app/android/gradle/wrapper/gradle-wrapper.properties",
+      "source": "docs/competition/skillwar/starter/flutter/android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "5d14f39df41f95407e301a9cead60945018841b166c5f88195da3fa338e8c90e"
+    },
+    {
+      "path": "app/android/gradlew",
+      "source": "docs/competition/skillwar/starter/flutter/android/gradlew",
+      "sha256": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b"
+    },
+    {
+      "path": "app/android/gradlew.bat",
+      "source": "docs/competition/skillwar/starter/flutter/android/gradlew.bat",
+      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
+    },
+    {
+      "path": "app/android/settings.gradle.kts",
+      "source": "docs/competition/skillwar/starter/flutter/android/settings.gradle.kts",
+      "sha256": "bc330988028dba005238fe908c25bc37c6d9b3577eb2d26859ec2bc45eaaf8ea"
+    },
+    {
+      "path": "app/lib/api.dart",
+      "source": "docs/competition/skillwar/starter/flutter/lib/api.dart",
+      "sha256": "f20dbee0cf15cf55e494870fe01960b8be3166ddfc44b94ddbb991de39415b6c"
+    },
+    {
+      "path": "app/lib/main.dart",
+      "source": "docs/competition/skillwar/starter/flutter/lib/main.dart",
+      "sha256": "99630114cc5b8dd1f4b6f53636773a62d0fe3f94ff72795ffb6d4547ce9309cc"
+    },
+    {
+      "path": "app/pubspec.lock",
+      "source": "docs/competition/skillwar/starter/flutter/pubspec.lock",
+      "sha256": "0c11e6b71c29e1d14f3196e413be5f1db2dd5a69e8de684bcdddaa443f19d4ba"
+    },
+    {
+      "path": "app/pubspec.yaml",
+      "source": "docs/competition/skillwar/starter/flutter/pubspec.yaml",
+      "sha256": "976094aafcc410656f47dcad868682edd91a9884239c0485b20c844a6d6fc14e"
+    },
+    {
+      "path": "app/test/api_test.dart",
+      "source": "docs/competition/skillwar/starter/flutter/test/api_test.dart",
+      "sha256": "03503bd528872b69a9fd26dd7d14ba9a0691b94161780dcc6b3b479e140cf298"
+    },
+    {
+      "path": "app/test/widget_test.dart",
+      "source": "docs/competition/skillwar/starter/flutter/test/widget_test.dart",
+      "sha256": "a0b452983afe90c7ce38b06225b7f02b865b505282dcede10ae6004d38107c4f"
+    },
+    {
+      "path": "Money-Anywhere-Event-Prompts.md",
+      "source": "docs/competition/skillwar/starter/Money-Anywhere-Event-Prompts.md",
+      "sha256": "ce88e6284b0cc5639609cb473e4d25a36af1280a9377cb2302dc13de6c67b085"
+    },
+    {
+      "path": "Money-Anywhere-Competition-Playbook.html",
+      "source": "docs/competition/skillwar/starter/Money-Anywhere-Competition-Playbook.html",
+      "sha256": "c5cfe5e388eb1fa31b707bd2e008c98a33407fae2d25fbf024d296461d3de288"
+    },
+    {
+      "path": "preflight-event.cjs",
+      "source": "docs/competition/skillwar/starter/preflight-event.cjs",
+      "sha256": "5969a8273dea3ee4b844e8d9be282554b2e1cefd3dadbfe847102077594695e0"
+    },
+    {
+      "path": "AGENTS.md",
+      "source": "docs/competition/skillwar/starter/AGENTS.md",
+      "sha256": "2645c38162b313e40ff1874d8f2347f3db01ed64133ae4d8018521f7df7f8c74"
+    },
+    {
+      "path": ".kiro/tools/data/aidlc-manifest.json",
+      "sha256": "3e02920cbfd2e5b8305a8a259c73fc64e743d8decd79299076c2eba0ef071c01"
+    },
+    {
+      "path": ".kiro/tools/data/harness.json",
+      "sha256": "3550e38dc438b468691eafffbbf67c9fd2276946eb1426b95820e2375c4efa62"
+    },
+    {
+      "path": ".kiro/tools/data/scope-grid.json",
+      "sha256": "112fdd1134c0c0b824703cd7bac1c0d86cb8ce01f70e5de36aecaff0063d872c"
+    },
+    {
+      "path": ".kiro/tools/data/stage-graph.json",
+      "sha256": "2ff5dd31c9273f7baf445776f8e256761ad7f0e0ea60580b6ad783df1052c40f"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/org.md",
+      "source": ".kiro/tools/data/memory-seed/org.md",
+      "sha256": "d66f9b06562c4104f0916158dd300268d275bf40f67fdfece987d5643e0f63c3"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/phases/construction.md",
+      "source": ".kiro/tools/data/memory-seed/phases/construction.md",
+      "sha256": "5c8644388e2595fadb92b79f7b48197b7f977e9205a8042cc0d5661aee910645"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/phases/ideation.md",
+      "source": ".kiro/tools/data/memory-seed/phases/ideation.md",
+      "sha256": "5103d911dce6b2b932909037423d658c1f78b1c11908eaa3c9fd63b5296e410d"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/phases/inception.md",
+      "source": ".kiro/tools/data/memory-seed/phases/inception.md",
+      "sha256": "bc52f95d1c2468846b2362076a41af2d463aa6c5f90638fde6cfda1254053c92"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/phases/operation.md",
+      "source": ".kiro/tools/data/memory-seed/phases/operation.md",
+      "sha256": "350d601461ce50ac7e91f916b546273ce2050cf71c1315b46021b67ae043de92"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/project.md",
+      "source": ".kiro/tools/data/memory-seed/project.md",
+      "sha256": "a5d6949e92a4f9c31c469a747455f1f9b1112a9784d4f807785ce06ab35fd63a"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/team.md",
+      "source": ".kiro/tools/data/memory-seed/team.md",
+      "sha256": "75b25c01bd9348dbcfedc7364b77a45778e3ad647ffff45c612734574f022725"
+    },
+    {
+      "path": "aidlc/spaces/default/memory/templates/.gitkeep",
+      "source": ".kiro/tools/data/memory-seed/templates/.gitkeep",
+      "sha256": "60504672e9b441b12e98db8d65f0dafd09fa4625d8d86ac9cfdd0d9e3b7d50e8"
+    },
+    {
+      "path": ".kiro/agents/aidlc-aidlc.md",
+      "sha256": "1318c545b5fb1674980d63770e2a8a93a7dc431406f4b4130b2b805b6372f2ce"
+    },
+    {
+      "path": ".kiro/agents/aidlc-architect-agent.md",
+      "sha256": "b1f0f1e31b6930fdf57b770d5c325d768c0578957a59acaaea21fe1439f795ca"
+    },
+    {
+      "path": ".kiro/agents/aidlc-architecture-reviewer-agent.md",
+      "sha256": "6b054c569505aacdfd828064144e7cf876db787e5acbe9135168c838fdf42674"
+    },
+    {
+      "path": ".kiro/agents/aidlc-aws-platform-agent.md",
+      "sha256": "b0a38658ff38ce221653e8ba91c261111d3ac1c4fd888e2eff36294c25888b27"
+    },
+    {
+      "path": ".kiro/agents/aidlc-compliance-agent.md",
+      "sha256": "d5b91147cbc0eed3c08a037a73b22f059531810ed480f0fc6a1d152bde962730"
+    },
+    {
+      "path": ".kiro/agents/aidlc-composer-agent.md",
+      "sha256": "c24d7a8645f6a8322a2e320508560cab7a6f376ed214862c266b4d329aefebdc"
+    },
+    {
+      "path": ".kiro/agents/aidlc-delivery-agent.md",
+      "sha256": "60c44582707241da13e250ff3f0eb85835f021489836a52aa19de087c8527c2a"
+    },
+    {
+      "path": ".kiro/agents/aidlc-design-agent.md",
+      "sha256": "dc75440d133a7c006103ac022dab195030318c9a72664c626fd60e0484376233"
+    },
+    {
+      "path": ".kiro/agents/aidlc-developer-agent.md",
+      "sha256": "f423a028a06a97a4039b739f9a598a73be6784393bd6a766ba6d7e993c7d8c46"
+    },
+    {
+      "path": ".kiro/agents/aidlc-devsecops-agent.md",
+      "sha256": "5f36271b87030f8f2f57b8e0bc21a6592d106d7369060e7b873722cb910dd685"
+    },
+    {
+      "path": ".kiro/agents/aidlc-operations-agent.md",
+      "sha256": "4182a33f8cea72ed6c106d81ddaf9a7d5795131b3b4910388a46c64d59368c4c"
+    },
+    {
+      "path": ".kiro/agents/aidlc-pipeline-deploy-agent.md",
+      "sha256": "8bbdaf91eebac36b31d99b6e1cbc5dd17a315ad6d06f6fa0e3b454006759c5fa"
+    },
+    {
+      "path": ".kiro/agents/aidlc-product-agent.md",
+      "sha256": "2d4f033be6c8996e04d29b0d1bf71dcaa961dfbae01fafc843cd9455ac74213b"
+    },
+    {
+      "path": ".kiro/agents/aidlc-product-lead-agent.md",
+      "sha256": "01f45df5ae8c257373b862ccddf6afc8e231b34c4f105aec7bc4a875eac0b8dd"
+    },
+    {
+      "path": ".kiro/agents/aidlc-quality-agent.md",
+      "sha256": "ee958bfc12afe8ec912d2450b906e83686fe9e1f9f4a858e1da0b169ddc89188"
+    },
+    {
+      "path": ".kiro/aidlc-common/conductor.md",
+      "sha256": "4d04f9e75a809d0c26a17b24184a2d7ca3a9c0c85030b25168cb9bf2abddc9c5"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-architect-agent.md",
+      "sha256": "6d88e8fe1024e69db471e65e9bdcdfe96cf76ac052369c4d038f04270c1a86d4"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-aws-platform-agent.md",
+      "sha256": "6b01f90cbd2404a262f0bcad26bca7eaee20161402bcab4c33e6507be31b13ce"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-compliance-agent.md",
+      "sha256": "2f82e5de491cf807838e06b166d22f161ff4bd59941aad2ed45ad0fdf3223c34"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-delivery-agent.md",
+      "sha256": "6cfba9f32e8f7f5b2f598e7117aa15bf10af850fe5ce1e5a783181d713c8f309"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-design-agent.md",
+      "sha256": "79a294e792376014d77ae3cbb07ae8bd372468c4f44a850f808aeb44ae1a1ba5"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-developer-agent.md",
+      "sha256": "c1bc5fe7ea3d7634a2bcb4ca5abd330af97a6f62e5b807a495322567dd0cece7"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-devsecops-agent.md",
+      "sha256": "1f6e7304246e2926976e31403b7092d24b3536c12fd56d89719633458e9f996e"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-operations-agent.md",
+      "sha256": "84d8d8d5f2132ae2873afa066a87b1a39c51c0154f631006a318c7342b76a17e"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-pipeline-deploy-agent.md",
+      "sha256": "b49611e99c1223f359a83a946dc1650cc430fea2b1d4ba1e4554f60bdb7747e1"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-product-agent.md",
+      "sha256": "8b2557cdb01c27e209cfd6adcad92f8c58bdf3827132afab4a0071b897bc5f1a"
+    },
+    {
+      "path": ".kiro/aidlc-common/personas/aidlc-quality-agent.md",
+      "sha256": "5278040c4fc510465313f522c9af27f65a19a15642b93dda4e3767f10b37d7e4"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-definition.md",
+      "sha256": "66c22ba57020d7f9df46e44185a4bf8178c219b7a9af1ff7bb4085e055f0b11e"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-checkpoint.md",
+      "sha256": "8774d98e6a19b0df6d3c2977e07b9c9b80e19048bdee726259ee5c235252f96f"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-collaborators.md",
+      "sha256": "4f0a16cee711146ba4674d13ecf2a042cfcc9f025265ad5a95952595ead95829"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-construction.md",
+      "sha256": "e1dc5bf788b0a5fb0c92383b7be792be06604b2aea649f1db4cc4551476862e2"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-ensemble.md",
+      "sha256": "a2dcd889d128d9a31abf4e83e85a6d053de1d4826bd87240414da8b0fe28e49c"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-governance.md",
+      "sha256": "4b7beae9912ed73f60bc7b4d25797d127e74642610520e5b602270f7804d207c"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-learnings.md",
+      "sha256": "ce06acdb025ccbb306bff29457ecbf14a3757ee2449f7e3f5cc8cb6ccf2d9fed"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-loopback.md",
+      "sha256": "bcae5371b9b9812ff2c7f6d7f3f3ebde72cc1bb95ee3e9620cdb82ff9f79e1d6"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-recovery.md",
+      "sha256": "4d2966d6442c1a8b89a47dc519a41393f193b933ba6ef48d07237e96d78ba66c"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-reviewer-repair.md",
+      "sha256": "1e2f7926b5f5722cf9e9b764b8817425429bf304c37e676bb335003ae0588047"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-reviewer-unit.md",
+      "sha256": "fa2c95a4348b19e70f56b3fcef0e3acf349f20db8b97765e35d59d59c92cc646"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-reviewer.md",
+      "sha256": "eeb0a57fa17dfdc2eef19a8fc646005748450472f9d888ca033b1d5adcde10e6"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-sensors.md",
+      "sha256": "81350d57233026283f3e981c05fcebb8df9e9bc342206e89691db95d4a2f7d8e"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-summary.md",
+      "sha256": "9f13d8c4132fc030df490d24fb5b70f1b628c423da0a30e24ccd5218e64dd2a5"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-swarm.md",
+      "sha256": "207c833fa6636fe6eba26a8cc6756c414305445a975e7c0815b39d9db83e34f7"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol-wave.md",
+      "sha256": "1d67577666038cdcba50133d54be07f693945df4ff99613e803ed82cf398fdfe"
+    },
+    {
+      "path": ".kiro/aidlc-common/protocols/stage-protocol.md",
+      "sha256": "ef70eeb248b63944f297fd4180c8071588dcbbf45d782081c5ec902d2e6525c0"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/construction/build-and-test.md",
+      "sha256": "2b2e794b98d54579b38f2da5d8468ca54f3f2e018632383c9e70a43cc18361f8"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/construction/ci-pipeline.md",
+      "sha256": "c68403e8b0c26bfa588396a982b97e381b5d63dda83ab5dab9a6d82de694c4dd"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/construction/code-generation.md",
+      "sha256": "fa679e6d51359d4dee905d2cf048ee22cee26ced1285b54b2879db7b3d71f1ba"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/construction/functional-design.md",
+      "sha256": "4d1494427c019522d0b8d297584f070bd0615935165ae45326f72eacef37a02d"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/construction/infrastructure-design.md",
+      "sha256": "5ba36b6fba2971683f076b26b3f6b2559004c7d8f48cf69a8263cc9c3b561fc3"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/construction/nfr-design.md",
+      "sha256": "ac25eb9d84e95e544919cd4b5fd59bf039fac7174e7926dea1337d76ba2541d6"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/construction/nfr-requirements.md",
+      "sha256": "3f6953f325eee34067e4e4dd81f40b2c2fa325a1242e299d052b4235d105c3a7"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/ideation/approval-handoff.md",
+      "sha256": "b1c6ba942ce908be6c1720ec4db2e43d9f5c59d56676ec2a26283c96ed6161c5"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/ideation/feasibility.md",
+      "sha256": "047cd6a9027c40df2506d6801a51724d1f3550c3ecc2892250b035c942510e04"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/ideation/intent-capture.md",
+      "sha256": "1156fecf8f98b45e8211a457047a07f9a0f8b82f0c8dbb9632007e49430f7813"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/ideation/market-research.md",
+      "sha256": "53286b52806029fccd532a6e225483b71e762a146caf22c3e1134975c1e85b3a"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/ideation/rough-mockups.md",
+      "sha256": "fde50eee70a1a9b6f1e4f3ec2b9448a391572c30d8a329e8f1a945acb37cf2bd"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/ideation/scope-definition.md",
+      "sha256": "0815525a8621e116f31b15b1c112ee213fbc5fc27139eafd15c73d79ad298dfd"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/ideation/team-formation.md",
+      "sha256": "0e45eb7b8f09c670d67350130b6241cc6175e154d7643b2e6e56b08b6461aebb"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/contract-design.md",
+      "sha256": "cbba4d9113394bda9462153110db9fc6220a64fc7b340ca219f9f7fade6fdf42"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/delivery-planning.md",
+      "sha256": "54bbe26a89f86a29792e58da70c27cea119dc6cb2dad974fc1e125358e9d24cc"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/domain-design.md",
+      "sha256": "e96d189eec34c29516ba17b9ded71214504b0c55a4c548a7ba76c9adbf354b63"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/practices-discovery.md",
+      "sha256": "7945fdd8f2fe5da1cc443acd0d6560a62eab923d49c3ab2ecb28a69457edbe37"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/refined-mockups.md",
+      "sha256": "ea7e624a8fdc432c8246b600f9ffe49732d77327443968b19a0694cc7a8c29a0"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/requirements-analysis.md",
+      "sha256": "e494633c92b5f22d699fe1d3cfe9ab3e48eb2e7e577d3bed8804f5ad7f4348bf"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/reverse-engineering.md",
+      "sha256": "83af629960465f7c165a570a0faee2c981697d2f99fcf5655190a6830fcad582"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/units-generation.md",
+      "sha256": "63b1a13fb930d7fd53e196ef4554ee7f9024e567ea6d9f04f7622137f3014717"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/inception/user-stories.md",
+      "sha256": "4f126791e254f671c1c82843076aa487a259d874ea42aee3e914c569599140f2"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/initialization/state-init.md",
+      "sha256": "e25014864652514de099f31cf2ed335806c514b5f96b4bceae0c12a18a10d4f3"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/initialization/workspace-detection.md",
+      "sha256": "42de8b58cacdb1248b2fb3ca943b41355ef17720179610c292e6f2f62ceb4cd7"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/initialization/workspace-scaffold.md",
+      "sha256": "196a73add3ce45344652008109d84c8d69e88eb9dbec52280ddd3645b0a90a92"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/operation/deployment-execution.md",
+      "sha256": "bf2650149d5bb5c19c91f03a67959b55402efe70a98ad0ca9d8043f73b41491a"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/operation/deployment-pipeline.md",
+      "sha256": "71570b5f0b25ff8b2a2ab652e47e3fce5b4a4960d93000f022101df245c47543"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/operation/environment-provisioning.md",
+      "sha256": "3afadc6c029fc3758805cedb2b6a78354f901bdc0bb369a566e14dccc2f71ae1"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/operation/feedback-optimization.md",
+      "sha256": "2185bccbb38441e4bb048fad9fbf278a3c5b35e0f893d9279b2eb8ee50966514"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/operation/incident-response.md",
+      "sha256": "89297c29ecd314e1c46c9a6686f28b64b00cb01743c4331cf81fb27b4ffc6395"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/operation/observability-setup.md",
+      "sha256": "7f40e7bbfb69e4262f8c49258ea0f90f9e0aa073d30600c46957205598e31c02"
+    },
+    {
+      "path": ".kiro/aidlc-common/stages/operation/performance-validation.md",
+      "sha256": "62656427014741f0226b521748c07ad47836197815adea04d18649b9adf5ae23"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-continue-workflow.json",
+      "sha256": "d189ff883df23b1d67ee71ccc15d63e3cca501c63d031db0867395b74d06480e"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-continue-workflow.ts",
+      "sha256": "e2989337de641d5197fb5817937ab84cc1871bf2c685c8a9d20b7d1b2a8cf83a"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-deliver-stage-rules.ts",
+      "sha256": "734f23a891ea53ee321b847c3ce2683041791e0a1c22f48b857363fd5e02ed67"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-fold-usage.ts",
+      "sha256": "cbaa64839d48ad89e57c98b915b6243105b87acd5bda110622ef200dc57c7c99"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-guard-tool-call.json",
+      "sha256": "c4326ad4421020c7712d556a5d3966f2195d4e1862bf4f8a51fbba79aeb44acc"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-kiro-adapter.ts",
+      "sha256": "f8a1c50a241be55423418e0096c915a8295422ae4207be87d5aa7d314842f42f"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-kiro-tool-names.ts",
+      "sha256": "e591f43db880fb2611ce527a7d77c9219f9a0fa1e1570a6c1d0976f027aba5b3"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-log-subagent.json",
+      "sha256": "04e195a5ea645a41b7463af2f23cf8a6b5c427a71165589d3f0bd6eeb89ad3d7"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-log-subagent.ts",
+      "sha256": "182ff34a6107338262f29f14665f5d4737e62d4ee9356c3cf4273fb22c6ad208"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-plan-approval-guard.ts",
+      "sha256": "172f4f43efd88128edf5b12724cec5cff1572f262249e6c8721c0e85834d38ac"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-rebuild-stage-graph.ts",
+      "sha256": "2f5a87c35a40bc70142b52d652265f72c145f0d22cd0a272bc281d29cec41b2f"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-record-human-turn.json",
+      "sha256": "96b9e4c13229a5587be81f266c4bf6486029e1501ec6cf46338e39026ec13041"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-record-human-turn.ts",
+      "sha256": "00bed13c4dc5f2593b19b80843554d0668ffff028a154e4730b7b457094eaeba"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-review-freeze.ts",
+      "sha256": "b511f8cc378c5ceda033e08353e0c7f7bdc5d9fb5dbb467e9fd0c4722746a6ef"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-reviewer-scope.ts",
+      "sha256": "ebbdfb19226faeea5b6f761f14da8c3ee1f9599aadd8a6d37fc17e9846a1f124"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-run-sensors.ts",
+      "sha256": "78fdf19d3065f0f1566a7bda4930ae1d6fe02d40e3aee0455a2d710b270747fe"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-session-end.ts",
+      "sha256": "4bb316723b63d93c555fe7634333ce528f484af9e755e68a873b3b028e8c7390"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-session-start.json",
+      "sha256": "465eee9612ba490d9a8612ce88dce81af097ab01f5e04ae3d31dc3c1410b7478"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-session-start.ts",
+      "sha256": "d8e6d724672a303e3f063caebe42c194bb162059373d21a11515c2edb9535cfe"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-state-transition-guard.ts",
+      "sha256": "f145ff6b16d34156093faf4d43b04a6aa080d30467775cd239376b028fbbf2de"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-statusline.ts",
+      "sha256": "ac5750483c1da80380ba2cc61d9b658b4561fb7ecbca82394b0902be2cc97075"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-sync-workflow-state.ts",
+      "sha256": "e08e9696a29aed4e7dd4abba1f2697bb66e1e25b82e6ae714b71badac574c706"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-validate-state.ts",
+      "sha256": "6560f3744747fd98d45b13c908f2efee2ba2dde02eeac0e53901f0de6b5fa996"
+    },
+    {
+      "path": ".kiro/hooks/aidlc-write-audit-log.ts",
+      "sha256": "699dd394972d1e87e902dfd98a20f7510f21c3feb1d1496d9fdbf019a5af3694"
+    },
+    {
+      "path": ".kiro/hooks/review-freeze-command.ts",
+      "sha256": "2c13862cd0517c494e5c741cf7a39059960a54918c0a798f86730a3d4e434d25"
+    },
+    {
+      "path": ".kiro/hooks/runtime-integrity.ts",
+      "sha256": "d65035740c8bf8bc0bfeadb400fe3161bba1f23bb10670a407903e92d3b0c6fc"
+    },
+    {
+      "path": ".kiro/hooks/system-install.ts",
+      "sha256": "8a86a062edffcd1df95157466d3a01b6da4c2570df46490e8d7fb28c678980c9"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-architect-agent/adr-template.md",
+      "sha256": "fb212769ee27a33af9d1e8280620a0659ed6058d215e52047018341dc0e712db"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-architect-agent/architecture-guide.md",
+      "sha256": "ba6d2606deae611db6ac366dc6140ee5eb151cdc6d61abf1b0975ce951d11582"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-architect-agent/architecture-patterns.md",
+      "sha256": "0ec074378155506d7d00705ac810e5143730b0a24705abc242edcbf595321a82"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-architect-agent/ddd-patterns.md",
+      "sha256": "7c7ccf90057afe06a553f678f4a4c4d4970a2b7d068efdf36c6578d99f2ba648"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-architect-agent/nfr-design-guide.md",
+      "sha256": "dce3879ca6d667e5c238f44834bd9d7fcbe24b0282b3b39139ac9fef56f96c68"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-architect-agent/nfr-design-patterns.md",
+      "sha256": "3ad4fb6cfce80eeadda52d82ac07ced83169e46328877ac5d3130cc3b73a34ec"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-architecture-reviewer-agent/reviewing.md",
+      "sha256": "2bbb265fbe6c6c473f9586121ec4edaa7232af8ce9cf4e9d9b3b0a156121ea54"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-aws-platform-agent/cdk-best-practices.md",
+      "sha256": "956b5481b4aa54f377c3e15899e464f8138739865970efe2953da7e1c712dbbc"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-aws-platform-agent/cost-optimization-patterns.md",
+      "sha256": "07598eebf97765c677ade281509a3f420908969527d1f0e0fe5c4f6f5de4e034"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-aws-platform-agent/infrastructure-guide.md",
+      "sha256": "6855948052514026a06e8abef3958c60932c43ba5d74733feb3dd8c95308dacf"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-aws-platform-agent/well-architected-framework.md",
+      "sha256": "f432c4c9399bcc81664ca86889871fe1eab36d60d71f75ba3757b151c95b4248"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-compliance-agent/regulatory-frameworks.md",
+      "sha256": "8483d33dc9bd5bcf7ab5326669728436f7dcda33856816be23bd18cb03e09017"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-composer-agent/composing.md",
+      "sha256": "0f9f7afcc00d35beb992a0bf718d9003719f7facbfe775c267e35047d489f118"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-delivery-agent/mob-programming-guide.md",
+      "sha256": "ac5e0eaef518d8d6a0cdbd7b80c05d78d6159f51ce3909d9b1529ef85c6d0e55"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-delivery-agent/team-topologies.md",
+      "sha256": "28ecfbc4e4cf3abf645ffa1d2588a8fb8e53f4f4c8e408b9edc8b6bcda2e92de"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-delivery-agent/workflow-planning-guide.md",
+      "sha256": "196fb3611e32778d90421759cdfe28abf754957f713efd6633ecc227c3e226a0"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-design-agent/accessibility-wcag.md",
+      "sha256": "2c4429347efcc583f2f1ab21de18679e6f8d1c4194042b260e88235514994e95"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-design-agent/component-spec-template.md",
+      "sha256": "247a5717e4ead6b5a345486acdafd37e81ee3998270bf86fe21b9752c6e74b51"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-design-agent/interaction-design-patterns.md",
+      "sha256": "421dcd419246be4e700a6d2ab615932ba8ac00e5a1df8c28c7257867bc68277b"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-design-agent/ux-guide.md",
+      "sha256": "bbec9f139fa43351a14c75b5b8d7e80a3d8de90f9687911e8f37cc677ddffaee"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-design-agent/wireframing-guide.md",
+      "sha256": "ed5c5054d25ca26a43d1657d750d35bfc1b298c4b83e9eef18fe176ca212513b"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-developer-agent/api-design-guide.md",
+      "sha256": "f73c582080fa505cf46185c996c8a3364e3a032c4f4e2da751dfda1be10d16b7"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-developer-agent/code-analysis-guide.md",
+      "sha256": "f56c6da00bc059c466e435ea076d21d1cb6b2dfb432311f8f732dce06d446d00"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-developer-agent/code-generation-guide.md",
+      "sha256": "0286ccca6d83f441aa0295ef7f256894792f01d0bc69ba9890b8086fed6cb2c6"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-developer-agent/code-generation-patterns.md",
+      "sha256": "e6d5baea99e2b83ba76f9c9c0db8b68b91dcbdeed1fbbe567de9ceb4fc87d111"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-developer-agent/data-modelling-patterns.md",
+      "sha256": "100da55742a600e1773d55f4d44670e7932d8489926190146367b7f47ee042a8"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-developer-agent/re-artifacts.md",
+      "sha256": "ffae4aff94b228e1d8f4b1e980f23e922f5e83d6359ab24d6e2bf798633cc080"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-devsecops-agent/devsecops-pipeline-patterns.md",
+      "sha256": "a0658583586dad8c640c68cca04e5da8dae983bc7556f0c0d9dba366970de5f0"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-devsecops-agent/nfr-requirements-guide.md",
+      "sha256": "2126a8d9eaa7b3b1f0060ecc1a1d3edba5d4ec2c867ac0cf68d8dfb7fbb15c44"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-devsecops-agent/security-guide.md",
+      "sha256": "1069c156ce260f325dcaee1a4fa4f94dd5b9efef8ee05b9e2cd6afcf39bb1c56"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-devsecops-agent/threat-modelling-stride.md",
+      "sha256": "3b089de98533c65424a681dff2b762ea8ad609405e1440d423cb1c98fde72c62"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-operations-agent/incident-response-guide.md",
+      "sha256": "2c933bcd2a4b7b139bd9090fe99fc7c5213b890e4f9f181517f4de9cf5cd92f3"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-operations-agent/nfr-performance-guide.md",
+      "sha256": "686ac3f6b11ef42c3334a314efd719fae3f17f46263a5a748c9a1b269b875c02"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-operations-agent/observability-patterns.md",
+      "sha256": "040f9fb1fd6f551ce0a39e88464868e76b581fa2e21b593bb52a0c0027348ccc"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-operations-agent/slo-sli-patterns.md",
+      "sha256": "c7062839cf927ff12234bfa1c0481f7b75d62b4d4c5b6f3a344cb2134d1d7124"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-pipeline-deploy-agent/branching-strategies.md",
+      "sha256": "653e92574c8337f8b41b6569956c9655ed1ae039d34fc0233b3611f20ec05d21"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-pipeline-deploy-agent/cicd-patterns.md",
+      "sha256": "0af6d52cfda2d6308f4a495ca9b313923f2be61ac59e4fa9338763ec2467d4a0"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-pipeline-deploy-agent/deployment-strategies.md",
+      "sha256": "d9301dfc1417fabca2f9056fd20b30a9fb4529f0118844999be7c98cb83c047b"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/corner-checklist.md",
+      "sha256": "28c53a74399fd0624d4b78ac787f0d1af5d8b509b6d495cb6374aa6135aa969e"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/functional-design-guide.md",
+      "sha256": "ab91628b68d4bd71c4c0181c4c692da2fa8b412cb39477692ada70f0fe1ffa59"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/market-research-methods.md",
+      "sha256": "7c5d987e213b5e0626dfa52e06d6114ca2c52898da9f8097dd8432492dbc03a0"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/prioritization-frameworks.md",
+      "sha256": "ccc22f3fe397dc3893639c14ea3d595669942d088982164810dafacef5108322"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/product-guide.md",
+      "sha256": "cdaa4b8b920c59501635ea4202a9918e7dc4076e11eeb7b774952367ab83abe9"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/requirements-elicitation.md",
+      "sha256": "b659362b3ca61d908ab4e52ebd41f51103924e86bcaa74afd7f911d62e1ce052"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/requirements-guide.md",
+      "sha256": "12757e7190c91bbc9c520346efa7655dd708854c564de1c45833e2102ddb21c1"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-agent/user-story-patterns.md",
+      "sha256": "b7e37d84c7fffb05251dd5faf01a341b15c1453ba58b1d2b92deae0e64053b65"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-product-lead-agent/reviewing.md",
+      "sha256": "0be265d037701b83d125169d34197159344b76fbad82549451d4d7bc9e03a0b0"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-quality-agent/nfr-reliability-guide.md",
+      "sha256": "89caaed2bd71e0e89270bead3a8a45b0c10a86513da924dadb2a7bbebf730787"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-quality-agent/nfr-validation-methods.md",
+      "sha256": "e7c966ad46eafe0cf0f4f1c0fb3f9a4b98a55a791d9140f61644f1a4ce25b5cc"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-quality-agent/test-strategy-patterns.md",
+      "sha256": "bac4c148665605f8acfd1dc7da22edbb8e1e6b7205c4c5c2a682ece4362552ce"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-quality-agent/testing-guide.md",
+      "sha256": "bd14c64ee6707b0b9b5c488563f3e1d81c4f506ee442d737fe6aed47307592b2"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/adding-a-repo.md",
+      "sha256": "b9c667c31c57b5851da326c468ba75ebff994540b0be53e81c7254c90f0da1a1"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/ai-dlc-principles.md",
+      "sha256": "14b754c9d576d884afd16966455cab38d51b41fa5fc3297749ae1259f2d04392"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/audit-format.md",
+      "sha256": "53063489b437fe76316a424aa4334d9339058a974ed9802c11b1170471ab2ac6"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/brownfield.md",
+      "sha256": "89f100d2b6fd305016a023268a42cf42b5af260c73711278352c91d56dd533a2"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/knowledge-readme-template.md",
+      "sha256": "ac9953578465869c94d5ddfdfca86e40a9d1f6f8cdcc3fed5595aad255b219a0"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/memory-template.md",
+      "sha256": "9375cf5cf7c7e8fe8c76945cfd6faab863454dbca645e2b3b748b35e931e0701"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/rules-reading.md",
+      "sha256": "f6c9668291d5e33b10904bebd6b9b7a7b5166b51b397aea748d030b3de55b17c"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/state-template.md",
+      "sha256": "a1798f0ec5532c6d75689f799d721af8f0ecbc6014d16780464d3886e15c9e11"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/verification.md",
+      "sha256": "93e09336fa4d40e05fbe1861c6e4903beb2e0f777b3fc0cfded88ab8d8c2e47c"
+    },
+    {
+      "path": ".kiro/knowledge/aidlc-shared/worktree-info-schema.md",
+      "sha256": "238944d62cb630611ff5872de63bc8fc016356161e7d3aa2f94bcbfa34d5f181"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-bugfix.md",
+      "sha256": "22e8d10b788cb62a7a1891f48c7eff28a5794e6ded0f3a3627fefc1dd91fda81"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-classic.md",
+      "sha256": "6b06cacc2e8ae7aab47d8f471ce9444c8582175370cbc6d2d281e421293b4e48"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-enterprise.md",
+      "sha256": "5af54fb66fdf69c95d158e7d650d94412c81972b98c6390f85d07460a793a5f1"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-express.md",
+      "sha256": "86a21fa10721d5985dc54a8574a196c20fe31580b29d16c3029101eaa89e3bb2"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-feature.md",
+      "sha256": "762b6f4158fe96dadc27c114db7d7760ebfdb06ae025b8c3c52b44b1b07c1e65"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-infra.md",
+      "sha256": "16679bb1bfe7b901b6060cc75e65a2cce2a935f20033e9f62e1e8dcbb9e5d4a7"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-mvp.md",
+      "sha256": "3329af75a5a0b32344d37e97eb678702f308a3c30e7e77877067a645579ce897"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-poc.md",
+      "sha256": "fe94b6e0d2ae731ac32efca852377205fdbd5349f220271593f14d2f23ef7108"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-refactor.md",
+      "sha256": "9213bcbf05cc7d828c28c0e9c74e3bb230c092027359d370840ec627b6065e86"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-security-patch.md",
+      "sha256": "55f338a26038e5f6bd36071d0a73ea2fad612758e183d07f5488d2abd974a03a"
+    },
+    {
+      "path": ".kiro/scopes/aidlc-workshop.md",
+      "sha256": "ef358e489e8d07aa05cc0c5034c32e132d806ddb977e53cfe3198eab933fa720"
+    },
+    {
+      "path": ".kiro/sensors/aidlc-claim-sources.md",
+      "sha256": "e52f6447802a3a5cea00fa321f02015da1d12c84dd1f111bd69f9b8fbd9b76eb"
+    },
+    {
+      "path": ".kiro/sensors/aidlc-linter.md",
+      "sha256": "69a1a2e50483d8b030f0e6364c55685b5db11682168eaae6a6a464806e3341ae"
+    },
+    {
+      "path": ".kiro/sensors/aidlc-required-sections.md",
+      "sha256": "ff13dfdf8b7722ec1fa04c3542030e3d3f4be3e9f06c1c430456e9e9409d9cb3"
+    },
+    {
+      "path": ".kiro/sensors/aidlc-traceability.md",
+      "sha256": "92c798222265fc85154513f70b3e2fb24d7f96026086b4d7638d5594902df9f2"
+    },
+    {
+      "path": ".kiro/sensors/aidlc-type-check.md",
+      "sha256": "76ba0ccd9067e5cf845ac33f42c64f355c8f9723ebf816211665ec49b505759b"
+    },
+    {
+      "path": ".kiro/sensors/aidlc-upstream-coverage.md",
+      "sha256": "3dadb45f56e7b5978f05625edf85d8879eae8558266cf2ec930e3e6e45532d47"
+    },
+    {
+      "path": ".kiro/settings/cli.json",
+      "sha256": "20c2c6b7fcdc9c7c7018b004e06d5a5bd7996296a71d5968b37ab7a25c57648f"
+    },
+    {
+      "path": ".kiro/skills/aidlc/SKILL.md",
+      "sha256": "62772ac5755e7c75c307456d18ff0bf46a648890958184a36663dc53958a9c2d"
+    },
+    {
+      "path": ".kiro/skills/aidlc/composer.md",
+      "sha256": "3b750f0b0caa72613a4abc29e337bc947dfcbb23d9afe6ede9d0256532ca8d0b"
+    },
+    {
+      "path": ".kiro/skills/aidlc/question-rendering.md",
+      "sha256": "2cd987521b81f6a0c121ab68d2b0c8de14547bff6b5ec0d00ebb72b869f866a4"
+    },
+    {
+      "path": ".kiro/skills/aidlc/tables.md",
+      "sha256": "d06d4d73b7d2d021fbfd59549bf964de1a8902343c10dfea563be08a9c2c557e"
+    },
+    {
+      "path": ".kiro/skills/aidlc/workflow.md",
+      "sha256": "e6420068fc5e11df97a3472128a867aadb7897ad1580a03d28ef8e37aa54eb11"
+    },
+    {
+      "path": ".kiro/skills/aidlc-approval-handoff/SKILL.md",
+      "sha256": "d587c057d1050d85ab20ebb3c670a4c6ba71fa1096dce8fe241b93ee3ab841fe"
+    },
+    {
+      "path": ".kiro/skills/aidlc-bugfix/SKILL.md",
+      "sha256": "25c46a109c3b936b0a05d20a317f822fadf3fcdee8622f3f22e180de3d06779f"
+    },
+    {
+      "path": ".kiro/skills/aidlc-build-and-test/SKILL.md",
+      "sha256": "58e013f1c06d5c6c4dad8d1fb2375245290ffb6a5181aedbe0f6fdc7006d1312"
+    },
+    {
+      "path": ".kiro/skills/aidlc-ci-pipeline/SKILL.md",
+      "sha256": "ceaa6cefc9d65c0905d12157f33fa05f75006b4a136a0fea3d1905dfa251d817"
+    },
+    {
+      "path": ".kiro/skills/aidlc-code-generation/SKILL.md",
+      "sha256": "4a4be19d8c658ac190ee6946f405298f21a6870b62626d4ccea4eb9e44ca4ba6"
+    },
+    {
+      "path": ".kiro/skills/aidlc-compose/SKILL.md",
+      "sha256": "8ebdbae02bd4a831604d1b3f259f170c6dcccc406c1c454658447547d93eb9ea"
+    },
+    {
+      "path": ".kiro/skills/aidlc-contract-design/SKILL.md",
+      "sha256": "6b64507c53e7fe7bf251442866e5919b652925d74f04af701bc456986692bf41"
+    },
+    {
+      "path": ".kiro/skills/aidlc-delivery-planning/SKILL.md",
+      "sha256": "90df00e15f67596f2191dd37f10a0e77202e1f763fd8e7c9a493dd7c6b43e865"
+    },
+    {
+      "path": ".kiro/skills/aidlc-deployment-execution/SKILL.md",
+      "sha256": "e2b1cd2915348df5152fc90aed7f616eae4c5ed88a158ddcd5fefdc8e8b505d5"
+    },
+    {
+      "path": ".kiro/skills/aidlc-deployment-pipeline/SKILL.md",
+      "sha256": "f1dd4112024ddeb85fda1abafa2879b26af4fc94d6f8e3f2861386cc73ff58f8"
+    },
+    {
+      "path": ".kiro/skills/aidlc-domain-design/SKILL.md",
+      "sha256": "72611eb4a8af239f4220dd66d3121e980b8e37304ee69724ae1246ba2c02f7f4"
+    },
+    {
+      "path": ".kiro/skills/aidlc-environment-provisioning/SKILL.md",
+      "sha256": "c5c34cac6deff3c91038c4112091e11e578e8ba39f32790dfd366f921981b083"
+    },
+    {
+      "path": ".kiro/skills/aidlc-express/SKILL.md",
+      "sha256": "dacba9603ac8b89060b01ea9d411499f0a0612f9e897ecca687857718df9593a"
+    },
+    {
+      "path": ".kiro/skills/aidlc-feasibility/SKILL.md",
+      "sha256": "8593f6432768c2bca899dbe2d4d3a997df68c4ec538cdddf0f305f3b287ba5c8"
+    },
+    {
+      "path": ".kiro/skills/aidlc-feature/SKILL.md",
+      "sha256": "964604bf6c52d5600ef71ab8bd98000bba36542263711b1bfbff19c7998b995e"
+    },
+    {
+      "path": ".kiro/skills/aidlc-feedback-optimization/SKILL.md",
+      "sha256": "d46750646738d3c907c68eed0ab7cb015d52274ad8668a52be002e7c957897cb"
+    },
+    {
+      "path": ".kiro/skills/aidlc-functional-design/SKILL.md",
+      "sha256": "0072e52e125e2797e9188cc58b76ee070e07f0340122ce1d70c199e9b74aad6e"
+    },
+    {
+      "path": ".kiro/skills/aidlc-incident-response/SKILL.md",
+      "sha256": "96405acb8af9d9f42c62065669341c6740fdec4c137ed749cb49c1ac76ad304a"
+    },
+    {
+      "path": ".kiro/skills/aidlc-infrastructure-design/SKILL.md",
+      "sha256": "fcbc3b77e4b95f8598cf17d2316f809114d02e281bcf7a3cbd7baefee6d1b19e"
+    },
+    {
+      "path": ".kiro/skills/aidlc-init/SKILL.md",
+      "sha256": "38d5806a26818a9060e00c7a10ab9be4d999e7b18548f4625a226976b4d9e45b"
+    },
+    {
+      "path": ".kiro/skills/aidlc-intent-capture/SKILL.md",
+      "sha256": "930f27d309b0af2fc7f6f555bd45651ba2481a440293f0375ae47a91bcab6ec0"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/SKILL.md",
+      "sha256": "9a34c60d7ada068269222bbe5b144f1c016ddde0459457d83a74c82b49878778"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/references/data.md",
+      "sha256": "401262cd0f20edd5065b4b3b9b2ab38067084ce2dfdfe209cb5aa08ba629f421"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/check.ts",
+      "sha256": "cb15bfceda041437e87ba6d00e557e048e9a1cb3e90df308042cb226dd3aab6a"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/collect.ts",
+      "sha256": "33c34b4d333b1b6ad996b6dafc5c49bb72677015bb41951034030ac723d1f66e"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/cover.ts",
+      "sha256": "0c835cf5023cb3be9f93ad715f8b7f69a80be2dd020c6811340f0a6eb4ad9e2d"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/finish.ts",
+      "sha256": "a1b8c512026eb426a95734e020b379cf5a26799793422ea2e4699f4f39605354"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/hide.ts",
+      "sha256": "864e3ea1f905c41373257b4378b1b86cd06a9f00d6933bc6fdb1c1e7a9d72c69"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-archive.ts",
+      "sha256": "cac1c71725f6fccf16cd08851833bea25de7d98b85bc270de3af6d49225090d2"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-audit.ts",
+      "sha256": "a3be364486bb58a916b1b3812326eda8aac663247e36569c6bfd6686f6d4d498"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-check.ts",
+      "sha256": "fd2cc050784f1005995138dc952b8825dd7596925e0dfd41b24118ed07fbcc2a"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-cli.ts",
+      "sha256": "190b66f2d0b472ca7bb54ec079c0e339303126fba53eb03381a632d14f82772c"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-gate.ts",
+      "sha256": "586742aa2f75fdd06dc60831db586c0bdbbaee60865686deadbee509c2a9be9f"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-project.ts",
+      "sha256": "970a89c3bb59e1b8599707abb63c29b3776fb9825e645fbf5db5e7cc21f56251"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-rows.ts",
+      "sha256": "1460cc2a97c258c4436cb80dbf127e2c19390326ad61ebcdd0a060b4bc1c1c97"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-shape.ts",
+      "sha256": "bc56b27628cef2d8e8a3e25432faf238d6e468f270a89bf31fa6a3eeee446d1a"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-tools.ts",
+      "sha256": "e3a32cebdd4ae210164eba153d43b3a5b619683035201f6ac1b36902086c60c9"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-transcripts.ts",
+      "sha256": "e8de3510b3d6428d1f394947c7c03cdd547ce11eebc3533ea557ef9e9de2940d"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/lib-vocab.ts",
+      "sha256": "fc6f15384e0a1d1072f5e48d3d1a3f2b07535571d975863f22957d47f41e186d"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/redact.ts",
+      "sha256": "3a73b3f972f2b1e5b72738c9b895153b4d18b768801d222c943f485a1b72e928"
+    },
+    {
+      "path": ".kiro/skills/aidlc-issue-report/scripts/set-version.ts",
+      "sha256": "c4375e97934893699aa6bdde0d8b6297664b6e23b7790d5420c874fdda80f272"
+    },
+    {
+      "path": ".kiro/skills/aidlc-knowledge/SKILL.md",
+      "sha256": "8b95a1324b49d567a495579060bb83cdc27202476f82d283caf966dc9d8ba130"
+    },
+    {
+      "path": ".kiro/skills/aidlc-market-research/SKILL.md",
+      "sha256": "9930c18717026d2d00552bfb47e5c7b3358858fe39d5183b34614b163b2c5f32"
+    },
+    {
+      "path": ".kiro/skills/aidlc-mvp/SKILL.md",
+      "sha256": "92a4352b420e670017a8eaf02b6d9f775984ae967e3f872b4de1acdeddf93280"
+    },
+    {
+      "path": ".kiro/skills/aidlc-nfr-design/SKILL.md",
+      "sha256": "79b09aa2baeb359e2d0810fb6b33c160465a177c3d99a34b2815a1c375909e25"
+    },
+    {
+      "path": ".kiro/skills/aidlc-nfr-requirements/SKILL.md",
+      "sha256": "54da78a858a13381b75a149e0a12e371b1ea6ddbb07f2492619b903edec8bbbe"
+    },
+    {
+      "path": ".kiro/skills/aidlc-observability-setup/SKILL.md",
+      "sha256": "73d5103ae4666708484b70c9600ab480f8f94c45e6cd9ddda00f862934288aec"
+    },
+    {
+      "path": ".kiro/skills/aidlc-outcomes-pack/SKILL.md",
+      "sha256": "c8897c3c2b53e0609250e7197828dd4e79fb66863614573d4ffb6a4a985df7b0"
+    },
+    {
+      "path": ".kiro/skills/aidlc-performance-validation/SKILL.md",
+      "sha256": "db64eca2fc39b7b8691821df35e350c3bb75d1f3f53d7f7621bf901c6d88cbd3"
+    },
+    {
+      "path": ".kiro/skills/aidlc-practices-discovery/SKILL.md",
+      "sha256": "344c8bf60a93acd500262e722bb78e54cc14aa06d68991a6099a89e5f33b42d7"
+    },
+    {
+      "path": ".kiro/skills/aidlc-refined-mockups/SKILL.md",
+      "sha256": "9eabf76a6af4280b88b5132c381927c97715c25e5026c7744de9888cf9e1cae9"
+    },
+    {
+      "path": ".kiro/skills/aidlc-replay/SKILL.md",
+      "sha256": "1ae69282c89eb46d4fbec3222de996bf57be47699c86bccc5f162fe603fd164f"
+    },
+    {
+      "path": ".kiro/skills/aidlc-requirements-analysis/SKILL.md",
+      "sha256": "989d64332aa23ce0a9fc50033c1155401f69916c2d98f22fec0170eb010a9688"
+    },
+    {
+      "path": ".kiro/skills/aidlc-reverse-engineering/SKILL.md",
+      "sha256": "07f345fb02e37c5f983b6ce05a1d39c4dd2b634ab8b457efa002792a7bdf7234"
+    },
+    {
+      "path": ".kiro/skills/aidlc-rough-mockups/SKILL.md",
+      "sha256": "7efe8de756b71f8fbb69dd50fc87685bfe8472b65e24ed802d11c9e4c29ce262"
+    },
+    {
+      "path": ".kiro/skills/aidlc-scope-definition/SKILL.md",
+      "sha256": "d2b4cc44244a41c7068572716afa207323843c9f1b4126e89c653d8a16e57bb6"
+    },
+    {
+      "path": ".kiro/skills/aidlc-security-patch/SKILL.md",
+      "sha256": "da39c0a24f0fdaa4a6a0490a71253e7df644f89d56735b10eefa554b0ffae49c"
+    },
+    {
+      "path": ".kiro/skills/aidlc-session-cost/SKILL.md",
+      "sha256": "028e581e9696cf397110e3cfa7628ff29b7308c61082538e72ebc7381eebad91"
+    },
+    {
+      "path": ".kiro/skills/aidlc-team-formation/SKILL.md",
+      "sha256": "0cba2e81909c606153cbce1f9a512001986267cdc50b0a984d2f0c83f36f40bf"
+    },
+    {
+      "path": ".kiro/skills/aidlc-units-generation/SKILL.md",
+      "sha256": "0cd93416ea9ed2e1a9a5f9978aecaec235e322c2f9a52b3aad6eac4a79873baa"
+    },
+    {
+      "path": ".kiro/skills/aidlc-user-stories/SKILL.md",
+      "sha256": "2785510436185522cefbf5f074ab6f607246f7d19b193074f95fc2484be44587"
+    },
+    {
+      "path": ".kiro/steering/aidlc-onboarding.md",
+      "sha256": "9a86cf2b3207b05df18137218da83569bb514aded7edbd2c96d8b28c49856a7f"
+    },
+    {
+      "path": ".kiro/tools/aidlc-archive.ts",
+      "sha256": "a520f99bf1b1c55c413d7d8451a3874345c41b26a6b81e8cc990cef999c756ed"
+    },
+    {
+      "path": ".kiro/tools/aidlc-artifact-resolution.ts",
+      "sha256": "8ea1713e34b3a463cbd3d65d19945242f038a8411ad92f19e763b2b79de8c857"
+    },
+    {
+      "path": ".kiro/tools/aidlc-artifact-vocabulary.ts",
+      "sha256": "f4ac11f4f9749d6cff477f015c1e27e7d05f5a7fcad8f696e45f4ab57b4fabe8"
+    },
+    {
+      "path": ".kiro/tools/aidlc-attest.ts",
+      "sha256": "133136736d54f26dd605f5c0dac03033cb21d38a553f1c530322c0bcabe041d0"
+    },
+    {
+      "path": ".kiro/tools/aidlc-audit.ts",
+      "sha256": "9ca664bdbee5c4acee35504a924a273113e30ef93c38991d7ac79699d869deae"
+    },
+    {
+      "path": ".kiro/tools/aidlc-before-pick.ts",
+      "sha256": "ea897f311ef7807fc978ac82fd4587c617bd2e390a5c7849a260fd7ee958c63e"
+    },
+    {
+      "path": ".kiro/tools/aidlc-bolt.ts",
+      "sha256": "389a277d0462f27898c9f622c3ae57f03dbc1053e4e7d288d698b22d094ff030"
+    },
+    {
+      "path": ".kiro/tools/aidlc-brought-files.ts",
+      "sha256": "4ed5054de416073898326e0d1204ece099c58aef2a93af699f8e8611fa7981a1"
+    },
+    {
+      "path": ".kiro/tools/aidlc-channel.ts",
+      "sha256": "3ecd5b944ac034a9cf486bd447f4755f393b13ee5a4c43b935949c90eca01fdd"
+    },
+    {
+      "path": ".kiro/tools/aidlc-claude-own-command.ts",
+      "sha256": "686b5b0462ecd36094c47274def6812214dd547bbbeeabf58e16cb178318d942"
+    },
+    {
+      "path": ".kiro/tools/aidlc-claude-turn-origin.ts",
+      "sha256": "5de9ab9d7326afa05b410bebcc36ec3a515834a273e15da930b57ca2f132b650"
+    },
+    {
+      "path": ".kiro/tools/aidlc-claude-turn-pending.ts",
+      "sha256": "06d57c28decf9bf1bc29703b791832e6cee78760c2202ce4ecdbd973db790e17"
+    },
+    {
+      "path": ".kiro/tools/aidlc-color.ts",
+      "sha256": "dcb4cacf26cddb0ad018cc2949802357018ef11fc0b4a8de490cacea42837b73"
+    },
+    {
+      "path": ".kiro/tools/aidlc-command.ts",
+      "sha256": "54d24b2c1912d10a5038d8fa713e935aefc1d2413d1498302b8f7892f5193dec"
+    },
+    {
+      "path": ".kiro/tools/aidlc-completions.ts",
+      "sha256": "1661cb1e0c0e9ea3ea22adee10d909b1446a401bd57b7368fd030ca32c38cba6"
+    },
+    {
+      "path": ".kiro/tools/aidlc-config-diagnostics.ts",
+      "sha256": "07f7594249879e2493a988263698ed8a6fc64338823593d8f71344f31316e5cf"
+    },
+    {
+      "path": ".kiro/tools/aidlc-construction-checkpoints.ts",
+      "sha256": "34dae368a347a5495fb40535e71febd0b3b699c115c54a756b0baced4d23e0a3"
+    },
+    {
+      "path": ".kiro/tools/aidlc-directive.ts",
+      "sha256": "7410af124b2a1038c1f9a3bdc21e66e69c022e936552d44a3931273d68dba486"
+    },
+    {
+      "path": ".kiro/tools/aidlc-distribution.ts",
+      "sha256": "ad4f0b4dcb0ebef33903f2b4c2b3c96d66e5d4275ed34164ef9c4eeb5a7bd3c3"
+    },
+    {
+      "path": ".kiro/tools/aidlc-doctor-bundle.ts",
+      "sha256": "fe2b01f2a530eee34b352e39ff443fea92c36869ecfa7f57f4429fdc70b0f93c"
+    },
+    {
+      "path": ".kiro/tools/aidlc-doctor.ts",
+      "sha256": "d2bd63ec0f5a5a9bf963d82425a50a54b109efe178c6eb56748ccaaa4100d3a6"
+    },
+    {
+      "path": ".kiro/tools/aidlc-documentkb-schema.ts",
+      "sha256": "5fc16ffd084cc6e09285554405ea770cf5f85da41a0433bc2368abdbad9635c8"
+    },
+    {
+      "path": ".kiro/tools/aidlc-executable-path.ts",
+      "sha256": "45186f1072ac08f02c72e62ee0d989dbdee7f931d4affae274ce4700c874347a"
+    },
+    {
+      "path": ".kiro/tools/aidlc-folder-depth.ts",
+      "sha256": "7cafce62aaaff6f98ead0807c8b34a29f511a447b53a36d9ad6d9caec073cbb0"
+    },
+    {
+      "path": ".kiro/tools/aidlc-git-name.ts",
+      "sha256": "b01814e5a0e8e8f866d8f94efcf1b4466f95679e13cb4d48f09c1d685d50f493"
+    },
+    {
+      "path": ".kiro/tools/aidlc-git.ts",
+      "sha256": "521242573be6324a88877dd1e32f744f8d77b638584cc52cf8199e3b3119ef88"
+    },
+    {
+      "path": ".kiro/tools/aidlc-gitignore.ts",
+      "sha256": "7cab6c60c901b0c15db55c0d19f7a0e9e40848ea07a58f82e00386f18bfe7c7e"
+    },
+    {
+      "path": ".kiro/tools/aidlc-graph.ts",
+      "sha256": "b1b0f97561e75c174901fae89f3e13277a62716492ab55de6416267d486c0b06"
+    },
+    {
+      "path": ".kiro/tools/aidlc-guard-fences.ts",
+      "sha256": "ae6dfb2e8f0f9c5c0175a109e7d566f4c461f98366ba6941920d5797ace1d371"
+    },
+    {
+      "path": ".kiro/tools/aidlc-guard-operation.ts",
+      "sha256": "2dc10d7c6ad414185e155bccde09cb76e603f1113ec391f34a63fab0df8583af"
+    },
+    {
+      "path": ".kiro/tools/aidlc-guard-switch.ts",
+      "sha256": "a5e19f08df2d5119057f6edb0562f8b3cdba25667ce98027869b1bea01486ff8"
+    },
+    {
+      "path": ".kiro/tools/aidlc-hook-front-gate.ts",
+      "sha256": "ab61a5ae8be36bc57c2abb389715874520fb64d17b75e7a4524103d7cbcdb553"
+    },
+    {
+      "path": ".kiro/tools/aidlc-hook-trace.ts",
+      "sha256": "1039d7e7135f93ea26d54b74e3742790efa3b7792d11b1ccc4c6d1efcdd04f63"
+    },
+    {
+      "path": ".kiro/tools/aidlc-includes.ts",
+      "sha256": "bc9d2b8022d03ca437ea91dee04f02c0aca6e7c35879f100de96c6fecba865fc"
+    },
+    {
+      "path": ".kiro/tools/aidlc-init.ts",
+      "sha256": "f5fa8d2f8aeb5b3694f2d4688b118179bf42bcb1b3a25c6ab40ad89becbea954"
+    },
+    {
+      "path": ".kiro/tools/aidlc-inline-context.ts",
+      "sha256": "f3dc1455faeb843bdf0e6f8d547383a2a236d1ffcac9b54e01f7c38559c33fb2"
+    },
+    {
+      "path": ".kiro/tools/aidlc-install-paths.ts",
+      "sha256": "7f266f256e1ce93c489179dc13704d1c608418a936e2569f5b3a6c31b12cb450"
+    },
+    {
+      "path": ".kiro/tools/aidlc-jump.ts",
+      "sha256": "0e614d1b5aa4c577ac7b589c27b938fd808f512108883ed17899d71cfeae7a4a"
+    },
+    {
+      "path": ".kiro/tools/aidlc-kiro-chat-record.ts",
+      "sha256": "cabd772393273f4ecb65d6afbe6f118a184f040fb295ad93f73c38d8a331f81b"
+    },
+    {
+      "path": ".kiro/tools/aidlc-kiro-hooks-off.ts",
+      "sha256": "af505452059d46919605c68b98056272a318c1e4aa615e42a6ab2d7169d289c6"
+    },
+    {
+      "path": ".kiro/tools/aidlc-kiro-ide-terminal.ts",
+      "sha256": "0e7c555e49725cfe1888a7d95bdc11940b473bc44a25c0c2082dbbe0ab089c8d"
+    },
+    {
+      "path": ".kiro/tools/aidlc-kiro-ide-workflows.ts",
+      "sha256": "43324801a486b5540be9f4aeb794968a39814da79cab299d558526749a809d57"
+    },
+    {
+      "path": ".kiro/tools/aidlc-kiro-review-copy.ts",
+      "sha256": "eae7a15200501d09caed8d26d56dac289e61ac1d316592107ee9ec4340fac968"
+    },
+    {
+      "path": ".kiro/tools/aidlc-kiro-session.ts",
+      "sha256": "379ada6cd47fb11183de39fb04c740613c40c435c9f599bd8f86f8d7228908c7"
+    },
+    {
+      "path": ".kiro/tools/aidlc-knowledge.ts",
+      "sha256": "1c7845808b1f867cfac721ca064f971520b8f14952b4a699a2eec9e694b59a5d"
+    },
+    {
+      "path": ".kiro/tools/aidlc-launcher-voucher.ts",
+      "sha256": "395b7dad81d20439c77a1187cc3e871d10be2fa7b9f0d56ce865b0d9b78dcf46"
+    },
+    {
+      "path": ".kiro/tools/aidlc-learned-date.ts",
+      "sha256": "49102bf7781f734398fbd2f8a938f77924291549edf63a85af336edc50e12725"
+    },
+    {
+      "path": ".kiro/tools/aidlc-learnings.ts",
+      "sha256": "2ab823461d21875c49c80f94b70ea7ddef4f11caa6e09f86a7de20ba5b4bc4de"
+    },
+    {
+      "path": ".kiro/tools/aidlc-lib.ts",
+      "sha256": "5f302354dcb65e18e6a1aaa6f382ad1ec51f45270f3f825b935ad3f9f23dc011"
+    },
+    {
+      "path": ".kiro/tools/aidlc-lifecycle.ts",
+      "sha256": "eea09b792c6e6952303ce597518388945ac76481361c51efa0baf48a8740e860"
+    },
+    {
+      "path": ".kiro/tools/aidlc-lock-line.ts",
+      "sha256": "448319cd2aad4f752acd948303f55e329c923080f36af2680fcc9735438ae196"
+    },
+    {
+      "path": ".kiro/tools/aidlc-locks.ts",
+      "sha256": "45ccb4772250b2ab377b283cbd7a84a5f5edaa0070f1a69f0f31dacb7bea2dbc"
+    },
+    {
+      "path": ".kiro/tools/aidlc-log.ts",
+      "sha256": "efe013dbfbb38c0b22411875b40f554b259b0f92f341110f01da0739c914b370"
+    },
+    {
+      "path": ".kiro/tools/aidlc-machine-config.ts",
+      "sha256": "9ed445504989148b513dbf51b02ccb8f3789dd990626e0589bfca852a62c56c4"
+    },
+    {
+      "path": ".kiro/tools/aidlc-markdown.ts",
+      "sha256": "1ad5da6198012ec6c2c0484fc9ca3cb542965cd5ba78194050471f0bf646dd3c"
+    },
+    {
+      "path": ".kiro/tools/aidlc-message-store.ts",
+      "sha256": "39191233eb50349fb885fccfb1ece16996dd9e1ef7323c44b756fb6f82b928ea"
+    },
+    {
+      "path": ".kiro/tools/aidlc-metrics.ts",
+      "sha256": "ea299fc72b647dd9e1c5ed1f32962a8f8b880fa248ddd313efc165ed253dd2be"
+    },
+    {
+      "path": ".kiro/tools/aidlc-model-policy.ts",
+      "sha256": "2e3ce4f8313b5170971c038d0a524fefd4174dc0dff0ae13f14cf42c4495ebec"
+    },
+    {
+      "path": ".kiro/tools/aidlc-native-launcher.ts",
+      "sha256": "e3aa3600cbd7ba5dde0a1b0df686dd04fe1c0128ac333efebd6d929530885921"
+    },
+    {
+      "path": ".kiro/tools/aidlc-new-chat.ts",
+      "sha256": "53583ea6ae9fe662a1f6f398f998c1481fd60e2602575b38586d360a3e4166e8"
+    },
+    {
+      "path": ".kiro/tools/aidlc-ooxml.ts",
+      "sha256": "5163b7bee5576a652a0b6239548fa6162b710d6728ca17d3aad50619220619ca"
+    },
+    {
+      "path": ".kiro/tools/aidlc-orchestrate.ts",
+      "sha256": "82ba79a9e6fd335aa4480068ef3102f8fc3ff16f7aed727db2fced4191f61ced"
+    },
+    {
+      "path": ".kiro/tools/aidlc-pdf.ts",
+      "sha256": "57d5c5d52c7e0e4701cd8faba852dfc4127ec55993679bc8edf224a588bab640"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plan-approval-ask.ts",
+      "sha256": "161a5d5a4fc3388d574a4d25e114fb177fc0cbb1b9f58c4096953ca1932bfbff"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-build.ts",
+      "sha256": "b1a0f5c81357f7e7a3c0aa8d538bcd11cab4988f5886408947e628d82d73cccd"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-commands.ts",
+      "sha256": "71cf02387dd1444b671ef1d74caec1042a62ee33b389f61fbd546826f0522d8b"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-create.ts",
+      "sha256": "4e29db683fb6995ce7799cea282f0603964ccba89e665ba1b94ca3ec0ae5967b"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-emit.ts",
+      "sha256": "ef4b53be148f8a3bd32e1a46b344c613f6b1ca720d00e7a97e3546e06f3d1d06"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-produces-kinds.ts",
+      "sha256": "441d08d632f51f60dcef6f12a7371da64ec0141e78c2cf9d1b226db1ba338527"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-rules.ts",
+      "sha256": "f34a40edd2bc6965fa0ad8c0465c036e7b04ebac50c29cfd69941a4c12f5f291"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-script-preload.ts",
+      "sha256": "ad2ed8e6b3bdad81f250c6a47ce041c3b62fe4f63b8c61c568be7480227c5ed6"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-script.ts",
+      "sha256": "f8dc6819208ffd2db37f74651dd8e24a53f58330c930c387d38714daccb1e01a"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-test.ts",
+      "sha256": "728cf490b8821c048bb05678fab223504db735d9f7de31f281492c5f72904120"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin-validate.ts",
+      "sha256": "f5ae3d30f51b7f933f0ff187fd7b04b4ec8152cb18e59c4971f3a5d9194a9808"
+    },
+    {
+      "path": ".kiro/tools/aidlc-plugin.ts",
+      "sha256": "5e3f652143cb387a0b7564c9f2563d64175f559296f09bb7194ff628e0a843dc"
+    },
+    {
+      "path": ".kiro/tools/aidlc-question-store.ts",
+      "sha256": "710b92454cbeec32f39238b941a57ca2d8f4dd3fd8c886d11981b157a6ad1f62"
+    },
+    {
+      "path": ".kiro/tools/aidlc-questions.ts",
+      "sha256": "f363096bf99ae157081038da1ae48e6d9456d11a60db0a362865e1522c1bb6f5"
+    },
+    {
+      "path": ".kiro/tools/aidlc-record-core.ts",
+      "sha256": "0bff7602a1556c9b3459f5deea38ca4e474e98935c9d1a0414eaed2100b5a3c0"
+    },
+    {
+      "path": ".kiro/tools/aidlc-recorded-switches.ts",
+      "sha256": "8c684d92aeb70796d3b5cfc800891a9b65ee80026f8efa26cf9d32a44449ecb4"
+    },
+    {
+      "path": ".kiro/tools/aidlc-release.ts",
+      "sha256": "6e7187af417980951f99e13ee58c4ef81d0fcb7e2e5dccdba92f2a5f5dda5f71"
+    },
+    {
+      "path": ".kiro/tools/aidlc-reply-reader.ts",
+      "sha256": "e0369444b5064510ab155ed8c7fdcd97522dbd4f2a81384bc0429196f62cb7c5"
+    },
+    {
+      "path": ".kiro/tools/aidlc-review-brief.ts",
+      "sha256": "044db322e4be04be4c4795df194dd01ba2850e40939160a17c5faabd1a17811f"
+    },
+    {
+      "path": ".kiro/tools/aidlc-review-manifest.ts",
+      "sha256": "6f44b48254bc7c57c0297cd7b9cd71bae2222141b0ef5f3764c673e93d4d2852"
+    },
+    {
+      "path": ".kiro/tools/aidlc-review-records.ts",
+      "sha256": "836ed0939fbc90e0fb3243ff41559e5cf74c0c9060624c85bb21b556d10931ed"
+    },
+    {
+      "path": ".kiro/tools/aidlc-rule-schema.ts",
+      "sha256": "ea2de7737b3e76b0660f8d431f4034fb49af635ba360a82fea5c4d2e16790ac4"
+    },
+    {
+      "path": ".kiro/tools/aidlc-rules-held.ts",
+      "sha256": "40d19fd2357eaa6822fba65a9cff4bc9e75a9fb5d2309fba3b073adebf665c9a"
+    },
+    {
+      "path": ".kiro/tools/aidlc-runner-gen.ts",
+      "sha256": "68a62f649235a2b77572fef74ce28910506cf492fa18995b7c21156cded6b150"
+    },
+    {
+      "path": ".kiro/tools/aidlc-runtime-budget.ts",
+      "sha256": "be71a1f38aea82ec61b74469c7241991b8988ea480a292c89617009abe1d6a69"
+    },
+    {
+      "path": ".kiro/tools/aidlc-runtime-paths.ts",
+      "sha256": "701facd640df62c4003b8f4fd14173a3701da0560974b8158e921eda3f31cc77"
+    },
+    {
+      "path": ".kiro/tools/aidlc-runtime.ts",
+      "sha256": "16acaf6b97b3f4500f302bd75e917d8b018ddc97fcaf3bb8f04727474bdcc1c2"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-claim-sources.ts",
+      "sha256": "132b3493a341eab0cf0ce893ca96a559f1b61854ff852b8667b66b526b098eeb"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-linter.ts",
+      "sha256": "7c9e9d30107d411087c8252533ee9d7af664f36f062ecf46920943bc7295e421"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-record.ts",
+      "sha256": "662e0c604b1195934b5e132cefcae9399bd2e5d16b6202ab7f43e19877664f10"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-required-sections.ts",
+      "sha256": "17865a76928be78e9a4c1d25006c983ba4b3293b7474edcf0b4d7fa57242ac4f"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-schema.ts",
+      "sha256": "13384286995ac862d22b8f2d92b3be42b6d256321d6960e98491070305c74305"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-traceability.ts",
+      "sha256": "32902586e10bd0a5556110981ddbca26f0a43ff9436a46c51ff2f59c21abc7c1"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-type-check.ts",
+      "sha256": "c668092989754e939c78166a73799707fd8c28f5e266488c4237d9fd5af53457"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor-upstream-coverage.ts",
+      "sha256": "da02cbde222ff5c82bc01749c22a304c53810cdd2963fcc6730bb534582c8777"
+    },
+    {
+      "path": ".kiro/tools/aidlc-sensor.ts",
+      "sha256": "f6a88c82343fd77d261c3227cb19db62fb09dedb62690e7636e49dcaa14d4f52"
+    },
+    {
+      "path": ".kiro/tools/aidlc-settings.ts",
+      "sha256": "8f0d6fb3362910f7e38cd3b9e241d7e3d22b2e4d68ab43f04fe74ed57dfd16d9"
+    },
+    {
+      "path": ".kiro/tools/aidlc-stage-diary.ts",
+      "sha256": "4f903cf014eb10297cfbdb0de5d17371f2ae2210ffcb205124bd5ba7f7bad197"
+    },
+    {
+      "path": ".kiro/tools/aidlc-stage-schema.ts",
+      "sha256": "6ab44c8ecb3e64a1d4b7fb45d6b21d5b5a5d96380298883600d6f0fc85c8f295"
+    },
+    {
+      "path": ".kiro/tools/aidlc-state-upgrade.ts",
+      "sha256": "bfe178e482a631800ea27d7cca6e370b8d474b77674602d10602df8d184f8773"
+    },
+    {
+      "path": ".kiro/tools/aidlc-state.ts",
+      "sha256": "e82baa4c31d5c68a2a88e7b3eb62be6b16c18e357dfd6a664a31dab9d0fb6563"
+    },
+    {
+      "path": ".kiro/tools/aidlc-statusline-choice.ts",
+      "sha256": "d7df1c323c7293990755f1d03582d827d2cb44a9a1235855c1a79062d9d89675"
+    },
+    {
+      "path": ".kiro/tools/aidlc-steering.ts",
+      "sha256": "b32c7c9a1cf1a11533f71d873bed4c1719a05f1a4ec60023fd9a604e24344b91"
+    },
+    {
+      "path": ".kiro/tools/aidlc-subagent-inflight.ts",
+      "sha256": "3459b94937d75a7e050008ea7388b1cf6124227da0785fdaba5187b17fb48467"
+    },
+    {
+      "path": ".kiro/tools/aidlc-swarm-checkpoints.ts",
+      "sha256": "11ca5b93e27298fb2f6103921a06829717166ea2fdd4fc94044b85e5a6c948f8"
+    },
+    {
+      "path": ".kiro/tools/aidlc-swarm-source.ts",
+      "sha256": "fce25b65f07f1954210dd987de8ba8c34eb36016882bf5698cd2c0424c26948b"
+    },
+    {
+      "path": ".kiro/tools/aidlc-swarm.ts",
+      "sha256": "bc5626a52d961c26654a88dc6ae33cc59b0b3ca8a6183ca9c308707de6378982"
+    },
+    {
+      "path": ".kiro/tools/aidlc-testing-posture.ts",
+      "sha256": "46d6125c425dadd3727de8cfbf9ba2349b5b68e681e396fc7afc2a5224fc95ac"
+    },
+    {
+      "path": ".kiro/tools/aidlc-tiers.ts",
+      "sha256": "883e81bdecc8aa2f9f7e160a632f1078595436d7d5d76cc7329788c37997cefa"
+    },
+    {
+      "path": ".kiro/tools/aidlc-transaction.ts",
+      "sha256": "af100e5394fcacf56550a52ea3cfdaabd6114c8b1ac5845dae9704ff37609324"
+    },
+    {
+      "path": ".kiro/tools/aidlc-uninstall-plan.ts",
+      "sha256": "26e3c2b5eb12ae38fef8d8ffcff8d3f498aa0d4266a98e3e4718d9feccbc485e"
+    },
+    {
+      "path": ".kiro/tools/aidlc-unit-dag.ts",
+      "sha256": "e867f579644b770743365039e56ee95c2556b56ddf36541bcdc6055f451f1cae"
+    },
+    {
+      "path": ".kiro/tools/aidlc-unit-holders.ts",
+      "sha256": "3180fc9ef559ef6a3e8e50d68fe20b76e716847b2db97fafa501decb42c1a814"
+    },
+    {
+      "path": ".kiro/tools/aidlc-unit-landing.ts",
+      "sha256": "bfc1ade37b7079f2fff5f6e251a5a36ab5ebd679bb3fdb47f6a94c9cc7099c82"
+    },
+    {
+      "path": ".kiro/tools/aidlc-unit-walk-view.ts",
+      "sha256": "225e5e615c1d039851eaa9574f6604cdb686d7df1abbd89d703c85b48931f12d"
+    },
+    {
+      "path": ".kiro/tools/aidlc-unit.ts",
+      "sha256": "a168d86be4adccd61b41747d1cc89d9b17cc83dd50dc34da18458bcb65731a36"
+    },
+    {
+      "path": ".kiro/tools/aidlc-update.ts",
+      "sha256": "689a87b4b8b23c9e9305c047b2d14146f4079900563568a1b17dcc2a5316c56e"
+    },
+    {
+      "path": ".kiro/tools/aidlc-usage.ts",
+      "sha256": "93f55d65e6a09846f5a355dbf8e8ed2150a770788ed5840d378a12c4cf6f1684"
+    },
+    {
+      "path": ".kiro/tools/aidlc-utility.ts",
+      "sha256": "8bf8228dd24a912e8fcae4d46ae98f3a3e0d413988ab38a09079b1b139814b6d"
+    },
+    {
+      "path": ".kiro/tools/aidlc-validate.ts",
+      "sha256": "328e2bb358b1906b566f94a086945f3433cc7d6f353bf64f8246074b576b0dcd"
+    },
+    {
+      "path": ".kiro/tools/aidlc-validity.ts",
+      "sha256": "ca6b1e5838e3eb73ad20cba61c66c0a3b6965246c042786ae3498e88a1c2aae2"
+    },
+    {
+      "path": ".kiro/tools/aidlc-version.ts",
+      "sha256": "15b15557f71bf407b765dc1d5cd87517989108d49699fbfeae79f4aae3952ba0"
+    },
+    {
+      "path": ".kiro/tools/aidlc-windows-uninstall.ts",
+      "sha256": "0572df6d332e4fe15c95bfca94d872fe3e35edd2a1ac2edee8031f9939f4be10"
+    },
+    {
+      "path": ".kiro/tools/aidlc-workspace-doctor.ts",
+      "sha256": "dea768535cbc810f555ad2af2da31961afbc4855c7ae4c8acdfdc7d0dc0519a3"
+    },
+    {
+      "path": ".kiro/tools/aidlc-workspace-manifest.ts",
+      "sha256": "3632de9e74533bf2cb50aab7f8b743c11cbe4d65f18d3513e47559291887a438"
+    },
+    {
+      "path": ".kiro/tools/aidlc-workspace-sync.ts",
+      "sha256": "181b908c30153812a058372138b475b2a9429db980ba6f0bdf95b8d66477ee9a"
+    },
+    {
+      "path": ".kiro/tools/aidlc-worktree.ts",
+      "sha256": "4389b00c6f4b703979fd8e61c6b455b7348926352a781bf45abc9826fd48398e"
+    },
+    {
+      "path": ".kiro/tools/aidlc.ts",
+      "sha256": "b331e92e799348618d175b82361b995ef50071ba8b2ad08ccf9fa221cdb98651"
+    },
+    {
+      "path": ".kiro/tools/data/agent-tiers.json",
+      "sha256": "6244930b7e27ef9121b2f560cbdadf87af99c4ece7e98255174a9a6c51c3c3bc"
+    },
+    {
+      "path": ".kiro/tools/data/aidlc-projection.json",
+      "sha256": "ca5ecfa74817f4ff33e055c5aed6512dc4efd60c1ebf63be4cec5f1e701c9f8b"
+    },
+    {
+      "path": ".kiro/tools/data/aidlc-settings.schema.json",
+      "sha256": "cd9ff60a125fba3f44cf42de3a6c843692af00f8fb1dc5085d5361320b530326"
+    },
+    {
+      "path": ".kiro/tools/data/aidlc-stamp.json",
+      "sha256": "52da11cb6a5e17496a6ef33a68c0ad77f6451f57ca01eec73963316906a5ef75"
+    },
+    {
+      "path": ".kiro/tools/data/ars-priors.json",
+      "sha256": "456f6367d120e4ad109874d6a783120cabb34d8367eaad7f297ef15650fabcf4"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/org.md",
+      "sha256": "d66f9b06562c4104f0916158dd300268d275bf40f67fdfece987d5643e0f63c3"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/phases/construction.md",
+      "sha256": "5c8644388e2595fadb92b79f7b48197b7f977e9205a8042cc0d5661aee910645"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/phases/ideation.md",
+      "sha256": "5103d911dce6b2b932909037423d658c1f78b1c11908eaa3c9fd63b5296e410d"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/phases/inception.md",
+      "sha256": "bc52f95d1c2468846b2362076a41af2d463aa6c5f90638fde6cfda1254053c92"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/phases/operation.md",
+      "sha256": "350d601461ce50ac7e91f916b546273ce2050cf71c1315b46021b67ae043de92"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/project.md",
+      "sha256": "a5d6949e92a4f9c31c469a747455f1f9b1112a9784d4f807785ce06ab35fd63a"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/team.md",
+      "sha256": "75b25c01bd9348dbcfedc7364b77a45778e3ad647ffff45c612734574f022725"
+    },
+    {
+      "path": ".kiro/tools/data/memory-seed/templates/.gitkeep",
+      "sha256": "60504672e9b441b12e98db8d65f0dafd09fa4625d8d86ac9cfdd0d9e3b7d50e8"
+    },
+    {
+      "path": ".kiro/tools/data/model-rates.json",
+      "sha256": "cb1ccdabb2085d0c1ae4f579b7399b77b059ed5c17f1ed2c880b57f7faa0338e"
+    },
+    {
+      "path": ".kiro/tools/data/plugin-agent.md",
+      "sha256": "50f433323e3c4aa1a3f5c3cba1672b1f17266b83cab8a3c9c37b3ad82d9f0e75"
+    },
+    {
+      "path": ".kiro/tools/data/plugin-authoring-context.json",
+      "sha256": "26485396cc3c929207275198054ffd00323e601144a0c302553f0b604c60448c"
+    },
+    {
+      "path": ".kiro/tools/data/plugin-hooks-template/aidlc-plugin-compose.ts",
+      "sha256": "9a7478fada003908397525e7169cc47c9358cad84507cf7ae7805fca1a6dc8c9"
+    },
+    {
+      "path": ".kiro/tools/data/plugin-hooks-template/compose.ts",
+      "sha256": "4a1608fb7fd3caf50b18470c60cd8baa72c525056167652e32ebbed902ded172"
+    },
+    {
+      "path": ".kiro/tools/data/plugin-targets.json",
+      "sha256": "c1d15397234c19651b6e291745038d22ec7a273637fd0998e933845a04ccfb2c"
+    },
+    {
+      "path": ".kiro/tools/data/root-blocks/agents",
+      "sha256": "6d8165b5692f128b57ee3949f602e09b16aeb181c5ec76f9c71d1eb8f8b77af7"
+    },
+    {
+      "path": ".kiro/tools/data/root-blocks/gitignore",
+      "sha256": "edfbd9b214ae850a3ca15b108a540214ddece2d330f4dc0f6cff0ef3f9f4660d"
+    },
+    {
+      "path": ".kiro/tools/data/templates/.gitkeep",
+      "sha256": "c6b7f3a24f8f758b2a6f72840aacf826da1b2d972af95810d9360b5d9038ebae"
+    }
+  ],
+  "sourceCommit": "3636adbd8bf8b574de577302305368e7d904a8ed"
+}
