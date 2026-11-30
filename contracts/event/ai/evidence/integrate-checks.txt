@@ -1,13 +1,14 @@
-﻿P1 integration 2026-11-30T11:20:01
+﻿P1 integration 2026-11-30T12:21:27
 
-HEAD 1205939 on p1-ai
+HEAD 503aace on main
 
 == preflight
 node : FAIL Starter files changed or missing: 
-START-HERE.md, event-brief.md, 
-Money-Anywhere-Event-Prompts.md
+contracts/fixtures/minburi-pitch-demo.json, 
+contracts/starter-server.cjs, START-HERE.md, 
+event-brief.md, Money-Anywhere-Event-Prompts.md
 At D:\Kiro\Thang-Rod\contracts\event\ai\integrat
-e.ps1:40 char:19
+e.ps1:41 char:19
 + Run 'preflight' { node preflight-event.cjs } 
 | Out-Null
 +                   ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -33,17 +34,17 @@ PASS aidlc doctor --offline --quiet
 64 passed, 3 warnings, 0 failed
 PASS adb devices
 List of devices attached
-R5GL106JSXM	device
+CHECK Attach a USB device or start an emulator and retry before rehearsal.
 exit=1
 
 == AI unit tests
 
-# tests 27
-# pass 27
+# tests 28
+# pass 28
 # fail 0
 exit=0
 
-API http://127.0.0.1:8080 up=True pid=44924
+API http://127.0.0.1:8080 up=True pid=54896
 
 == checker --starter
 PASS Health and core consent
@@ -55,66 +56,30 @@ exit=0
 == checker post-build
 PASS Health and core consent
 PASS P06 HTTP catalogue, mock label and source
-node : FAIL P04/P05 HTTP grounded search and 
-changed district: Set synthetic job profile 
-expected HTTP 200, received 404.
-At D:\Kiro\Thang-Rod\contracts\event\ai\integrat
-e.ps1:68 char:30
-+ ... st-build' { node 
-docs/competition/skillwar/check-event-api.cjs 
-$origi ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (FA 
-   IL P04/P05 HT..., received 404.:String) [],  
-   RemoteException
-    + FullyQualifiedErrorId : NativeCommandErro 
-   r
- 
-FAIL P07 HTTP consent, duplicate save and 
-idempotent task event: Reject plan save without 
-consent expected HTTP 403, received 404.
-FAIL P12 HTTP soft guard, client redaction and 
-no writes: Read facts before soft-guard probes 
-expected HTTP 200, received 404.
-FAIL P13 HTTP reject and confirmed-action 
-replay: Start guided chat expected HTTP 201, 
-received 404.
-HTTP checks: 2/6 (post-build).
+  AI statuses: ok, ok, ok
+PASS P04/P05 HTTP grounded search and changed district
+PASS P07 HTTP consent, duplicate save and idempotent task event
+  AI statuses: ok, ok, ok
+PASS P12 HTTP soft guard, client redaction and no writes
+  AI status: ok
+PASS P13 HTTP reject and confirmed-action replay
+HTTP checks: 6/6 (post-build).
 Still verify separately: Android, actual provider requests and logs, provider timeout, API restart, closed-listing HTTP 409, and lost-response injection.
 For the live demo gate, rerun with --require-live after configuring the event provider.
-exit=1
+exit=0
 
 == checker --require-live
 PASS Health and core consent
 PASS P06 HTTP catalogue, mock label and source
-node : FAIL P04/P05 HTTP grounded search and 
-changed district: Set synthetic job profile 
-expected HTTP 200, received 404.
-At D:\Kiro\Thang-Rod\contracts\event\ai\integrat
-e.ps1:69 char:34
-+ ... ire-live' { node 
-docs/competition/skillwar/check-event-api.cjs 
-$origi ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (FA 
-   IL P04/P05 HT..., received 404.:String) [],  
-   RemoteException
-    + FullyQualifiedErrorId : NativeCommandErro 
-   r
- 
-FAIL P07 HTTP consent, duplicate save and 
-idempotent task event: Reject plan save without 
-consent expected HTTP 403, received 404.
-FAIL P12 HTTP soft guard, client redaction and 
-no writes: Read facts before soft-guard probes 
-expected HTTP 200, received 404.
-FAIL P13 HTTP reject and confirmed-action 
-replay: Start guided chat expected HTTP 201, 
-received 404.
-HTTP checks: 2/6 (require live AI status).
+  AI statuses: ok, ok, ok
+PASS P04/P05 HTTP grounded search and changed district
+PASS P07 HTTP consent, duplicate save and idempotent task event
+  AI statuses: ok, ok, ok
+PASS P12 HTTP soft guard, client redaction and no writes
+  AI status: ok
+PASS P13 HTTP reject and confirmed-action replay
+HTTP checks: 6/6 (require live AI status).
 Still verify separately: Android, actual provider requests and logs, provider timeout, API restart, closed-listing HTTP 409, and lost-response injection.
-exit=1
+exit=0
 
 Not pushed. Review the report, then push main yourself or ask P1's Kiro to push.
