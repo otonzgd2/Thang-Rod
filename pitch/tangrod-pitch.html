@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทางรอด · Pitch Deck</title>
+<link rel="icon" type="image/png" href="assets/app-logo-sm.png">
+
+<!-- Fonts: same pair as the Tangrod app (index-edited.html) -->
+<!-- Fonts load from assets/fonts so the deck works offline (Google Sans, IBM Plex Sans Thai) -->
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+
+<!--
+  Content source: tangrod-pitch-deck.md (on-screen text is copied word for word).
+  Speaker script (บทพูด) for each slide sits in an HTML comment at the top of that slide.
+  8 slides: cover + 6 content pages (one slide per markdown page) + thank-you.
+  SkillWar rule: at most 8 content pages, cover and thank-you not counted.
+  Placeholders the team fills before 14:00 are marked .ph (dashed underline) or .img-ph (hatched box).
+-->
+
+<style>
+/* ===========================================
+   THEME TOKENS
+   Colours + fonts come from the Tangrod app.
+   Layout grammar: hairline frame + pixel-glitch.
+   =========================================== */
+:root {
+  --p:    #0b4fd6;   /* primary blue = the "ink" */
+  --pd:   #0a3a9e;   /* deep blue */
+  --pl:   #e8f0ff;   /* light tint surface */
+  --sky:  #6fd0fb;   /* cyan accent (cyan panel in the logo): highlights, marks */
+  --yellow: #ffc72c; /* second accent (gold coin in the logo): money, key numbers, section markers */
+  --cta:  #0a2a6b;   /* navy */
+  --mut:  #64748b;
+  --bg:   #f4f7fc;   /* paper */
+
+  --faint:  rgba(11, 79, 214, 0.20);
+  --stage-bg: #071a45;
+  --slide-bg: var(--bg);
+
+  --font-display: "IBM Plex Sans Thai", "Google Sans", sans-serif;
+  --font-body:    "Google Sans", "IBM Plex Sans Thai", sans-serif;
+
+  /* 1920×1080 stage measurements */
+  --edge: 72px;
+  --pad-top: 120px;
+  --pad-bottom: 124px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE — viewport-base.css (verbatim)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls { display: none !important; }
+  /* PDF export: one 1920×1080 page per slide, every slide in its final, fully revealed state */
+  @page { size: 1920px 1080px; margin: 0; }
+  .reveal, .pop { opacity: 1 !important; transform: none !important; }
+  .glitch .gstep { transform: scaleX(1) !important; }
+  .progress, .edit-toggle, .edit-hotzone, .toast, .live-open { display: none !important; }
+  /* blurred shadows turn into grey blocks in some PDF viewers; use hairlines instead */
+  *, *::before, *::after { box-shadow: none !important; }
+  .fbub, .pic, .live-frame { outline: 1.5px solid rgba(10,42,107,.14); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   BASE TYPE
+   Thai never gets uppercase or wide tracking.
+   =========================================== */
+body { font-family: var(--font-body); color: var(--p); -webkit-font-smoothing: antialiased; }
+.slide { transition: opacity 280ms ease, visibility 0s linear 280ms; }
+.slide.active { transition: opacity 280ms ease; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 0.2em; }
+
+.display  { font-family: var(--font-display); font-weight: 600; color: var(--p); letter-spacing: -0.01em; }
+.hero     { font-size: 220px; line-height: 1.05; }
+.chapter  { font-size: 96px; line-height: 1.2; }
+.headline { font-size: 60px; line-height: 1.22; }
+.callout  { font-family: var(--font-display); font-weight: 500; font-size: 52px; line-height: 1.4; color: var(--cta); }
+.row-head { font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 1.3; color: var(--p); }
+.body     { font-size: 30px; line-height: 1.55; color: var(--cta); }
+.body-sm  { font-size: 24px; line-height: 1.5; color: var(--cta); }
+.kicker   { font-family: var(--font-display); font-weight: 600; font-size: 26px; color: var(--p); }
+.colhead  { font-family: var(--font-display); font-weight: 500; font-size: 26px; color: var(--p); opacity: 0.7; }
+.num      { font-family: var(--font-body); font-weight: 500; font-size: 22px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--p); }
+b, strong { font-weight: 600; color: var(--p); }
+
+/* Cyan highlighter under a key phrase. Once per slide, max. */
+.mark { background: linear-gradient(transparent 68%, rgba(111, 208, 251, 0.6) 68%, rgba(111, 208, 251, 0.6) 92%, transparent 92%); }
+
+/* Placeholder: dashed underline = "the team still fills this in" */
+.ph { text-decoration: underline dashed rgba(11, 79, 214, 0.45); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+
+/* Square status chip */
+.chip { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.3; padding: 4px 12px; border: 1.5px solid var(--p); color: var(--p); white-space: nowrap; }
+.chip.solid { background: var(--p); color: #fff; }
+.chip.sky { background: var(--sky); border-color: var(--sky); color: var(--cta); }
+.chip.yellow { background: var(--yellow); border-color: var(--yellow); color: var(--cta); }
+
+/* ===========================================
+   PERMANENT CHROME (injected by JS on every slide)
+   =========================================== */
+.slide > * { position: relative; z-index: 2; }
+.chrome { position: absolute !important; inset: 0; z-index: 1 !important; pointer-events: none; }
+.chrome .rule { position: absolute; left: var(--edge); right: var(--edge); height: 1.5px; background: var(--p); }
+.chrome .rule.top { top: 30px; }
+.chrome .rule.bot { bottom: 26px; }
+.chrome .head { position: absolute; top: 44px; left: var(--edge); right: var(--edge); display: flex; align-items: center; }
+.chrome .head .brand { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-weight: 700; font-size: 32px; color: var(--p); }
+.chrome .head .brand img { width: 52px; height: 52px; border-radius: 13px; }
+.chrome .foot { position: absolute; bottom: 48px; left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; align-items: baseline; }
+.chrome .foot .section { font-family: var(--font-display); font-weight: 500; font-size: 22px; color: var(--p); opacity: 0.55; }
+
+.frame { position: absolute !important; inset: var(--pad-top) var(--edge) var(--pad-bottom); }
+
+/* Topbar: kicker + headline left, optional aside right, rule beneath */
+.topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; border-bottom: 1.5px solid var(--p); padding-bottom: 22px; }
+.topbar .left { display: flex; flex-direction: column; gap: 10px; }
+.topbar .aside { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-bottom: 8px; text-align: right; }
+
+/* Generic N-column table built from the markdown tables */
+.mdtable { display: grid; }
+.mdtable > div { padding: 28px 48px 0 0; border-top: 1.5px solid var(--p); display: flex; flex-direction: column; gap: 16px; }
+.mdtable > div + div { padding-left: 48px; border-left: 1px solid var(--faint); }
+
+/* ===========================================
+   DECORATION: pixel-glitch column (built by JS)
+   =========================================== */
+.glitch { position: absolute !important; top: 100px; bottom: 96px; z-index: 1 !important; pointer-events: none; }
+.glitch.right { right: var(--edge); }
+.glitch.left  { left: var(--edge); }
+.glitch svg { display: block; width: 100%; height: 100%; max-height: none; }
+.glitch .gstep { transform-box: fill-box; transform: scaleX(0); transition: transform 900ms var(--ease); }
+.glitch.right .gstep { transform-origin: right center; }
+.glitch.left  .gstep { transform-origin: left center; }
+.slide.visible .glitch .gstep { transform: scaleX(1); }
+
+/* Hatched placeholder (replace with real screenshot/logo later) */
+.img-ph {
+  border: 1.5px solid var(--p);
+  background: repeating-linear-gradient(-45deg, rgba(11,79,214,.07) 0 2px, transparent 2px 14px), var(--bg);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--p);
+}
+
+/* ===========================================
+   REVEAL ANIMATION (staggered by JS via --d)
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); transition-delay: calc(var(--d, 0) * 90ms + 120ms); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+
+/* ===========================================
+   COVER + CLOSING
+   =========================================== */
+.cover .block { position: absolute !important; left: var(--edge); top: 122px; width: 1100px; }
+.cover .logo { width: 264px; height: 264px; display: block; margin-bottom: 24px; }
+.cover .hero { margin: 0 0 24px -6px; }
+
+.closing .block { position: absolute !important; right: var(--edge); top: 230px; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.closing .logo { width: 112px; height: 112px; border-radius: 26px; margin-bottom: 40px; }
+.closing .hero { font-size: 200px; margin-bottom: 24px; }
+.cover .theme { margin-top: 44px; display: flex; gap: 12px; }
+.cover .theme .chip { font-size: 24px; padding: 6px 16px; }
+
+/* ===========================================
+   หน้า 02 · PROBLEM
+   =========================================== */
+.problem .frame { display: flex; flex-direction: column; justify-content: center; }
+.problem .mdtable { margin-top: 80px; grid-template-columns: 1fr 1fr; }
+
+/* Scene 1: full-bleed navy, covers the chrome; fades out when .scene2 is set */
+.problem .scene1 { position: absolute !important; inset: 0; z-index: 5 !important; padding: 220px 240px 0;
+  display: flex; flex-direction: column; gap: 40px;
+  background: radial-gradient(1200px 700px at 85% 15%, rgba(111,208,251,.22), transparent 60%), radial-gradient(900px 600px at 5% 100%, rgba(11,79,214,.55), transparent 65%), var(--cta);
+  transition: opacity 700ms ease, visibility 0s linear 700ms; }
+.problem.scene2 .scene1 { opacity: 0; visibility: hidden; }
+.problem .scene1 .flood { position: absolute; inset: 0; z-index: 3; background: var(--cta); overflow: hidden; transition: opacity 600ms ease, visibility 0s linear 600ms; }
+.problem.flood-out .scene1 .flood { opacity: 0; visibility: hidden; }
+.flood-next { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer; }
+.flood-next:focus-visible { outline: 5px solid var(--yellow); outline-offset: -8px; }
+.editing .flood-next, .scene2 .flood-next { display: none; }
+.problem .scene1 .flood img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; max-width: none; max-height: none; transform: scale(1.08); transition: transform 3.2s cubic-bezier(.2,.7,.2,1); }
+.problem.s-flood .scene1 .flood img { transform: scale(1); }
+.problem .scene1 .flood::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,42,107,.82) 0%, rgba(10,42,107,.45) 38%, transparent 62%); }   /* keeps the text readable over the photo */
+.problem .scene1 .flood-tx { position: absolute; z-index: 1; left: 160px; bottom: 150px; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+.problem .scene1 .flood-k { display: flex; align-items: center; gap: 16px; font-family: var(--font-display); font-weight: 600; font-size: 36px; color: var(--sky); }
+.problem .scene1 .flood-k::before { content: ""; width: 40px; height: 10px; background: var(--yellow); }
+.problem .scene1 .flood-h { margin-top: 18px; font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1.1; }
+.problem .scene1 .flood-note { margin-top: 28px; font-size: 22px; color: rgba(255,255,255,.6); }
+.scene1 .sender { display: flex; align-items: center; gap: 18px; font-family: var(--font-display); font-weight: 600; font-size: 34px; color: #fff; opacity: 0; transform: translateY(16px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+.scene1 .sender .av { width: 64px; height: 64px; border-radius: 50%; background: var(--sky); color: var(--cta); display: grid; place-items: center; }
+.scene1 .sender .ic { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.problem.s-start .scene1 .sender { opacity: 1; transform: none; }
+.scene1 .qrow { position: relative; visibility: hidden; }
+.problem:not(.scene2) .qrow.typing { visibility: visible; }
+.scene1 .qb { max-width: 1380px; display: inline-block; background: #fff; color: var(--ink, #0f172a); font-family: var(--font-display); font-weight: 500; font-size: 54px; line-height: 1.45;
+  padding: 34px 48px; border-radius: 48px 48px 48px 12px; box-shadow: 0 30px 60px rgba(0,0,0,.28);
+  opacity: 0; transform: translateY(40px) scale(.94); transform-origin: left bottom; transition: opacity 350ms var(--ease), transform 420ms var(--ease); }
+.scene1 .qrow.in .qb { opacity: 1; transform: none; }
+.scene1 .dots { position: absolute; left: 0; top: 0; display: inline-flex; gap: 12px; padding: 30px 38px; background: rgba(255,255,255,.14); border-radius: 40px 40px 40px 12px; opacity: 0; transition: opacity 250ms ease; }
+.scene1 .dots i { width: 16px; height: 16px; border-radius: 50%; background: #fff; animation: qdot 1s ease-in-out infinite; }
+.scene1 .dots i:nth-child(2) { animation-delay: .15s; } .scene1 .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes qdot { 0%,80%,100% { opacity: .35; transform: none; } 40% { opacity: 1; transform: translateY(-6px); } }
+.scene1 .qrow.typing .dots { opacity: 1; }
+.scene1 .qrow.in .dots { opacity: 0; }
+
+/* Scene 2 reveals: wait for .scene2, each with its own delay (--s2d) */
+.problem .s2 { opacity: 0; transform: translateY(26px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); transition-delay: 0ms; }
+.problem.scene2 .s2 { opacity: 1; transform: none; transition-delay: var(--s2d, 0ms); }
+.problem .col-title { display: flex; align-items: center; gap: 20px; font-family: var(--font-display); font-weight: 600; font-size: 52px; line-height: 1.2; color: var(--p); margin-bottom: 8px; }
+.problem .col-ic { width: 80px; height: 80px; flex: none; display: grid; place-items: center; background: var(--p); color: #fff; }
+.problem .col-ic .ic { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.problem .mdtable > div { padding-top: 36px; gap: 14px; }
+.problem .impact { margin-top: 56px; display: flex; align-items: baseline; gap: 28px; border-top: 1.5px solid var(--p); padding-top: 22px; }
+.problem .impact .stat { font-family: var(--font-display); font-weight: 600; font-size: 64px; line-height: 1.1; color: var(--p); white-space: nowrap; }
+.claim-source { display: block; margin-top: 8px; font-size: 24px; line-height: 1.4; color: var(--mut); }
+.problem .row-head .tag { color: var(--mut); font-weight: 500; }
+.problem .row-head { font-size: 34px; white-space: nowrap; }   /* both problem lines stay on one line so the two columns line up */
+@media print { .problem .scene1 { display: none; } .problem .s2 { opacity: 1 !important; transform: none !important; } }
+
+/* ===========================================
+   หน้า 03 · SOLUTION  (before | after comparison)
+   =========================================== */
+.cmp { margin-top: 30px; display: grid; grid-template-columns: 1fr 84px 1fr; align-items: stretch; }
+.cmp-col { padding: 26px 34px 30px; display: flex; flex-direction: column; gap: 18px; }
+.cmp-col.old { border: 1.5px dashed rgba(100,116,139,.55); }
+.cmp-col.new { background: var(--p); }
+.cmp-k { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--mut); }
+.cmp-col.new .cmp-k { color: #fff; }
+.cmp-k img { width: 48px; height: 48px; border-radius: 12px; }
+.cmp-steps { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.cmp-steps li { display: grid; grid-template-columns: 60px 1fr; column-gap: 18px; align-items: center; }
+.cmp-steps .ci { width: 60px; height: 60px; display: grid; place-items: center; background: #e9edf3; color: var(--mut); }
+.cmp-col.new .ci { background: #fff; color: var(--p); }
+.cmp-col.new li:last-child .ci { background: var(--yellow); color: var(--cta); }
+.cmp-steps .ic, .cmp-arrow .ic { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-steps p { font-size: 22px; line-height: 1.4; color: var(--mut); }
+.cmp-steps p b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.3; color: var(--cta); }
+.cmp-col.new .cmp-steps p { color: rgba(255,255,255,.82); }
+.cmp-col.new .cmp-steps p b { color: #fff; }
+.cmp-arrow { display: grid; place-items: center; color: var(--p); }
+.cmp-arrow .ic { width: 48px; height: 48px; }
+.solution .sol-notes { margin-top: 28px; }
+/* ===========================================
+   หน้า 03 · SOLUTION  (story pictures | app โอกาส tab)
+   =========================================== */
+.sol { margin-top: 24px; display: grid; grid-template-columns: 1fr 760px; column-gap: 48px; height: 596px; }
+.sol-left { display: flex; flex-direction: column; }
+.story-pics { position: relative; height: 420px; }
+.pic { position: absolute !important; margin: 0; overflow: hidden; border: 8px solid #fff; background: #fff; box-shadow: 0 20px 40px rgba(10,42,107,.25); }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: none; max-height: none; }
+.pic figcaption { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); white-space: normal; font-size: 21px; }
+.pic.stall { left: 0; top: 34px; width: 400px; height: 380px; transform: rotate(-2deg); }
+.pic.mom { left: 360px; top: 0; width: 380px; height: 420px; z-index: 2; }
+.pic.mom img { object-position: 50% 30%; }
+.bubble { position: absolute !important; z-index: 3; background: #fff; color: var(--cta); font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.3; padding: 14px 24px; border-radius: 28px 28px 28px 8px; box-shadow: 0 16px 32px rgba(10,42,107,.28); white-space: nowrap; }
+.bubble.b1 { left: 28px; top: 70px; }
+.bubble.b2 { left: 620px; top: 30px; }
+.sol-notes { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 1.5px solid var(--p); padding-top: 18px; }
+.sol-notes > div { display: flex; flex-direction: column; gap: 10px; }
+.sol-notes .body-sm { font-size: 22px; }
+.sol-notes .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sol-right { position: relative; }
+.sol-mock { position: absolute !important; right: 460px; top: 0; }
+.pic.job { left: 40px; top: 200px; width: 320px; height: 370px; z-index: 3; transform: rotate(2deg); }
+/* Taller than the frame on purpose: the phone runs into the footer band, clear of the page number */
+.phone-fit { position: absolute !important; right: 110px; top: 0; width: 327px; height: 671px; }
+.phone-fit .app { transform: scale(.86); transform-origin: 0 0; }
+
+/* ===========================================
+   หน้า 04 · DEMO — case chip
+   =========================================== */
+.case { display: inline-flex; gap: 14px; align-items: center; padding: 10px 18px; border: 1.5px solid var(--p); font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--p); }
+.case .dot { width: 12px; height: 12px; background: var(--sky); }
+
+/* ===========================================
+   หน้า 04 · DEMO — mom + findings | โอกาส tab typing searches
+   Bubbles (.pop) get .in from the timeline in playFound(); the live app (.live-phone) shows when it ends.
+   =========================================== */
+.demo2 .frame { display: grid; grid-template-columns: 1fr 440px; column-gap: 60px; }
+.found { position: relative; }
+.pic.mom2 { left: 0; top: 60px; width: 640px; height: 748px; transform: rotate(-1.5deg); }
+.pic.mom2 img { object-position: 50% 20%; }
+.pic.mom2 figcaption { font-size: 22px; }
+.pop { opacity: 0; transform: translateY(24px) scale(.8); transform-origin: 0 100%; transition: opacity 420ms ease, transform 520ms cubic-bezier(.34, 1.56, .64, 1); }
+.pop.in { opacity: 1; transform: none; }
+.found-count.pop.in { transition-delay: 450ms; }
+.found-count { position: absolute !important; left: 560px; top: 60px; z-index: 4; font-size: 28px; padding: 8px 20px; }
+.fbub { position: absolute !important; z-index: 3; display: flex; align-items: center; gap: 20px; background: #fff; padding: 20px 30px 20px 20px; border-radius: 32px 32px 32px 8px; box-shadow: 0 18px 36px rgba(10,42,107,.28); }
+.fbub.f1 { left: 520px; top: 150px; }
+.fbub.f2 { left: 600px; top: 345px; }
+.fbub.f3 { left: 520px; top: 540px; }
+.fbub .fic { width: 72px; height: 72px; flex: none; border-radius: 20px; display: grid; place-items: center; background: var(--pl); color: var(--p); }
+.fbub .fic.job { background: var(--sky); color: var(--cta); }
+.fbub .fic .ic { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fbub .ft { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fbub b { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.25; color: var(--cta); white-space: nowrap; }
+.fbub .st { font-family: var(--font-display); font-weight: 600; font-size: 22px; padding: 4px 14px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+.live-phone { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity 500ms ease, transform 600ms var(--ease); }
+.demo2.live .live-phone { opacity: 1; transform: none; pointer-events: auto; }
+/* The app page puts its own phone 10px in from the corner at this width; clip to the phone only */
+.live-frame { width: 380px; height: 780px; border-radius: 44px; overflow: hidden; box-shadow: 0 24px 50px rgba(10,42,107,.35); background: #111; }
+.live-frame iframe { width: 400px; height: 800px; margin: -10px 0 0 -10px; border: 0; display: block; }
+.live-open { font-size: 18px; color: var(--p); text-decoration: underline; }
+@media print {   /* the PDF shows a still of the app's first screen instead of the live iframe */
+  .live-phone { opacity: 1; transform: none; }
+  .live-frame { background: #111 url("assets/app-demo-print.png") center / cover no-repeat; }
+  .live-frame iframe { display: none; }
+}
+.search-phone { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.app .sq .hint { color: #94a3b8; }
+.app .sq .q { color: var(--ink); }
+.app .sq.filled .hint { display: none; }
+.app .sq .caret { width: 2px; height: 18px; margin-left: -6px; background: var(--p); opacity: 0; }
+.app .sq.typing .caret { opacity: 1; animation: caret 900ms steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.app .lanes { display: flex; gap: 6px; margin-top: 12px; }
+.app .lanes span { border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transition: background 200ms, color 200ms; }
+.app .lanes span.on { background: #fff; color: var(--p); box-shadow: none; }
+.app .opp-body.res-stack { display: grid; align-content: start; }
+.app .res { grid-area: 1 / 1; align-self: start; min-width: 0; display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translateY(14px); transition: opacity 320ms ease, transform 420ms var(--ease); }
+.app .res.in { opacity: 1; transform: none; }
+.app .res .opp-filters { margin-top: 0; }
+.app .res .opp-filters span { background: var(--pl); }
+.app .rc-tx .org { font-size: 12px; color: var(--mut); }
+@media print { .demo2 .pop { opacity: 1; transform: none; } .demo2 .res:last-child { opacity: 1; transform: none; } }
+.results { list-style: none; margin-top: 14px; }
+.results li { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--faint); }
+.results li:first-child { border-top: 1.5px solid var(--p); }
+.results li p { font-size: 22px; line-height: 1.5; color: var(--cta); }
+.results li p b { font-family: var(--font-display); font-size: 26px; display: block; margin-bottom: 4px; }
+.footnote { margin-top: 18px; font-size: 18px; line-height: 1.55; color: var(--mut); }
+.footnote b { color: var(--cta); }
+
+/* ===========================================
+   APP CHAT SCREEN — copied from the Tangrod app
+   (assets/index-edited.html: .phone .screen .status .appbar
+   #v-chat .chat .who .msg .rcard .composer .tabs), scoped
+   under .app so it doesn't collide with deck classes.
+   Native app size (380×780) — not rescaled.
+   =========================================== */
+.app { --line: #e6ebf2; --edge: #d5dde8; --ink: #0f172a;
+  width: 380px; height: 780px; flex: none; background: #111; border-radius: 44px; padding: 11px; box-shadow: 0 24px 50px rgba(10,42,107,.35); }
+.app, .app * { font-family: "Google Sans", "IBM Plex Sans Thai", sans-serif; }
+.app .ttl { font-family: "IBM Plex Sans Thai", "Google Sans", sans-serif; }
+.app .ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.app .screen { width: 100%; height: 100%; background: var(--bg); border-radius: 34px; overflow: hidden; display: flex; flex-direction: column; color: var(--ink); }
+.app .status { height: 28px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: 12px; font-weight: 600; }
+.app .sbar { display: inline-flex; align-items: center; gap: 3px; } .app .sbar .ic { width: 14px; height: 14px; }
+.app .appbar { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px 6px; height: 64px; background: linear-gradient(180deg, var(--p) 0, #2b74ee 100%); border-radius: 0 0 24px 24px; }
+.app .appbar .ttl { flex: 1; padding-left: 4px; font-size: 22px; font-weight: 700; line-height: 1.25; color: #fff; }
+.app .chat-reset { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--p); font-size: 13.5px; font-weight: 700; }
+.app .chat { flex: 1; min-height: 0; overflow: hidden; padding: 6px 14px; display: flex; flex-direction: column; gap: 6px; }
+.app .chat.bottom { justify-content: flex-end; }   /* app scrolls to the newest message */
+.app .chat-disc { text-align: center; font-size: 11.5px; color: var(--mut); background: #eef2f7; border-radius: 12px; padding: 8px 6px; margin: 4px 0 12px; line-height: 1.5; }
+.app .who { font-size: 11.5px; color: var(--mut); margin: 8px 0 0 2px; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.app .who-av { width: 26px; height: 26px; border-radius: 8px; display: block; flex: none; }
+.app .msg { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 14px; line-height: 1.5; flex: none; }
+.app .msg.bot { background: #fff; align-self: flex-start; max-width: 320px; border-bottom-left-radius: 6px; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+.app .msg.me { background: var(--p); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+.app .msg-after { margin: 8px 0 0; font-size: 14px; line-height: 1.5; }
+.app .btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700; background: var(--cta); color: #fff; text-align: center; line-height: 1.25; }
+.app .btn.out { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); }
+.app .msg-after + .btn { margin-top: 8px; }
+.app .rcard { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 10px 12px; margin-top: 10px; padding: 12px; border-radius: 14px; background: #f6f8fc; box-shadow: inset 0 0 0 1px var(--line); }
+.app .rcard:first-child { margin-top: 0; }
+.app .plan-art { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--pl); color: var(--p); align-self: center; }
+.app .plan-art .ic { width: 24px; height: 24px; }
+.app .rc-tx { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.app .rc-tx b { font-size: 14.5px; line-height: 1.35; color: var(--ink); font-weight: 700; }
+.app .oa-st { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.app .oa-st.q { background: #fef3c7; color: #92400e; }
+.app .rc-acts { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.app .rc-acts .btn { width: 100%; padding: 8px 6px; font-size: 13px; }
+.app .composer { display: flex; gap: 8px; padding: 8px 14px 12px; flex: none; }
+.app .composer .in { flex: 1; padding: 12px 14px; border: 1.5px solid var(--edge); border-radius: 999px; font-size: 14px; background: #fff; color: #94a3b8; white-space: nowrap; overflow: hidden; }
+.app .composer .in.typed { color: var(--ink); }
+.app .composer .mic { width: 48px; height: 48px; border-radius: 50%; background: var(--cta); color: #fff; display: grid; place-items: center; flex: none; }
+.app .composer .mic .ic { width: 18px; height: 18px; }
+.app .tabs { display: flex; background: #fff; border-top: 1px solid var(--line); padding: 8px 6px 14px; flex: none; }
+.app .tabs span { flex: 1; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #8a94a6; }
+.app .tabs .ic { width: 24px; height: 24px; stroke-width: 1.8; }
+.app .tabs span.on { color: var(--cta); font-weight: 700; }
+
+/* App โอกาส tab (slide 2), same grammar as the chat screen above */
+.app .opp-head { flex: none; background: linear-gradient(180deg, var(--p) 0, #2b74ee 100%); border-radius: 0 0 24px 24px; padding: 4px 14px 16px; }
+.app .opp-head .ttl { font-size: 26px; font-weight: 700; color: #fff; margin: 4px 2px 12px; }
+.app .opp-search { display: flex; gap: 8px; }
+.app .opp-search .sbox { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: #fff; color: #94a3b8; border-radius: 999px; padding: 10px 14px; font-size: 13px; white-space: nowrap; overflow: hidden; }
+.app .opp-search .dist { display: flex; align-items: center; gap: 4px; background: #fff; color: var(--ink); border-radius: 999px; padding: 10px 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.app .opp-search .ic { color: var(--p); }
+.app .opp-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.app .opp-filters span { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; background: #fff; color: var(--p); }
+.app .opp-filters .ic { width: 14px; height: 14px; }
+.app .opp-body { flex: 1; min-height: 0; overflow: hidden; padding: 14px 14px 0; display: flex; flex-direction: column; gap: 10px; }
+.app .opp-sec { display: flex; align-items: baseline; justify-content: space-between; font-size: 17px; font-weight: 700; color: var(--ink); }
+.app .opp-sec small { margin-left: 6px; font-size: 15px; color: var(--mut); }
+.app .opp-sec em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--p); }
+.app .job-card { display: grid; grid-template-columns: 44px 1fr; gap: 12px; background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+.app .job-card .jic { width: 44px; height: 44px; border-radius: 12px; background: var(--pl); color: var(--p); display: grid; place-items: center; }
+.app .job-card .jic .ic { width: 22px; height: 22px; }
+.app .job-card b { display: block; font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+.app .job-card .org { display: block; font-size: 12px; color: var(--mut); }
+.app .job-card .pay { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--p); }
+.app .job-card .meta { display: block; margin-top: 2px; font-size: 11px; color: #94a3b8; }
+
+/* ===========================================
+   หน้า 05 · ARCHITECTURE — pipeline
+   =========================================== */
+.arch .note { margin-top: 18px; }
+.nw { white-space: nowrap; }
+.arch .headline { font-size: 54px; line-height: 1.2; }
+.pipeline { margin-top: 18px; display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr; align-items: stretch; }
+.pipeline .box { border: 1.5px solid var(--p); background: var(--bg); padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; }
+.pipeline .box.ai { background: var(--p); }
+.pipeline .box.ai * { color: #fff !important; }
+.pipeline .box .row-head { font-size: 30px; }
+.pipeline .step-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.pipeline .step-head .ic { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--p); flex: none; }
+.pipeline .box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.pipeline .box li { font-size: 22px; line-height: 1.45; color: var(--cta); padding-left: 18px; position: relative; }
+.pipeline .box li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; background: var(--sky); }
+.pipeline .link { display: flex; align-items: center; justify-content: center; }
+.pipeline .link span { width: 100%; height: 1.5px; background: var(--p); position: relative; }
+.pipeline .link span::after { content: ""; position: absolute; right: -2px; top: -7px; border: 8px solid transparent; border-left: 12px solid var(--p); border-right: 0; }
+/* Orchestration bracket over the three AI boxes (grid columns 3–7) */
+.pipeline .orch { grid-column: 3 / 8; grid-row: 1; display: flex; justify-content: center; border-top: 2px solid var(--p); border-left: 2px solid var(--p); border-right: 2px solid var(--p); height: 18px; margin-bottom: 10px; }
+.pipeline .orch span { margin-top: -17px; height: 30px; padding: 0 16px; background: var(--bg); font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--p); }
+.pipeline > .box, .pipeline > .link { grid-row: 2; }
+.evidence { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.evidence > div { background: var(--pl); border-left: 6px solid var(--sky); padding: 16px 24px; display: flex; flex-direction: column; gap: 6px; }
+.evidence .ev-k { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--p); }
+.evidence .ev-k .ic { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.evidence p { font-size: 24px; line-height: 1.45; color: var(--cta); }
+.sources { margin-top: 14px; display: grid; grid-template-columns: auto 0.9fr 1.5fr 1.1fr 0.9fr; column-gap: 28px; align-items: center; }
+.sources .src-k { font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--p); }
+.sources .src { display: flex; align-items: center; gap: 14px; }
+.sources .src > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.sources .logos { display: flex; gap: 6px; }
+.sources .logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--faint), 0 4px 12px rgba(10,42,107,.08); overflow: hidden; display: grid; place-items: center; flex: none; }
+.sources .logo img { width: 100%; height: 100%; object-fit: contain; padding: 5px; max-width: none; max-height: none; }
+.sources .logo.full img { object-fit: cover; padding: 0; }
+.sources .logo.ic-box { background: var(--pl); color: var(--p); }
+.sources .logo .ic { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sources .name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.25; color: var(--p); white-space: nowrap; }
+.sources .chip { font-size: 20px; padding: 2px 10px; }
+.arch .guards .num { white-space: nowrap; }
+.guards .provider { display: inline-flex; align-items: center; gap: 10px; }
+.guards .provider img { width: 32px; height: 32px; object-fit: contain; }
+.guards { position: absolute !important; left: 0; right: 0; bottom: 0; display: flex; border-top: 1.5px solid var(--p); }
+.guards > div { flex: 1; padding: 18px 28px 0 0; display: flex; gap: 16px; align-items: baseline; }
+.guards > div + div { padding-left: 28px; border-left: 1px solid var(--faint); }
+
+/* ===========================================
+   หน้า 05 · ARCHITECTURE — data sources (real vs simulated)
+   =========================================== */
+
+/* ===========================================
+   หน้า 06 · USE CASE / หน้า 07 · NEXT STEPS
+   =========================================== */
+.usecase .frame, .nextsteps .frame { display: flex; flex-direction: column; }
+.usecase .mdtable, .nextsteps .mdtable { margin-top: 48px; grid-template-columns: repeat(3, 1fr); }
+.usecase .flow-wrap { margin: auto 0; display: flex; flex-direction: column; align-items: stretch; gap: 22px; border: 1.5px solid var(--p); padding: 26px 32px 32px; }   /* centred in the space under the columns */
+.usecase .flow-title { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.2; color: var(--p); }
+.usecase .flow { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.usecase .flow .node { flex: 1; display: flex; align-items: center; gap: 18px; padding: 24px 26px; background: var(--pl); }
+.usecase .flow .node b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.25; color: var(--p); white-space: nowrap; }
+.usecase .flow .node div > span { font-size: 26px; font-weight: 600; color: var(--cta); white-space: nowrap; }
+.usecase .flow .node-logo { width: 68px; height: 68px; flex: none; border-radius: 16px; }
+.usecase .flow .arr { color: var(--p); flex: none; }
+.usecase .flow .arr .ic { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:is(.nextsteps, .usecase) .mdtable .body-sm { font-size: 30px; line-height: 1.55; }
+.usecase .mdtable > div, .nextsteps .mdtable > div { border-top: 0; padding-top: 8px; }
+.goals .body-sm { font-size: 26px; }
+.ns-ic { width: 64px; height: 64px; flex: none; display: grid; place-items: center; background: var(--p); color: #fff; }
+.ns-ic .ic { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ns-ic.sm { width: 44px; height: 44px; }
+.ns-ic.sm .ic { width: 26px; height: 26px; }
+.goals .kicker { display: flex; align-items: center; gap: 14px; }
+/* icon on the left, centred against the two text lines (English label over Thai title) */
+:is(.nextsteps, .usecase) .mdtable .colhead { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 2px; align-items: center; opacity: 1; }
+:is(.nextsteps, .usecase) .mdtable .colhead .ns-ic { grid-row: 1 / span 2; }
+:is(.nextsteps, .usecase) .mdtable .colhead small { font-size: 24px; font-weight: 600; letter-spacing: .02em; color: var(--p); opacity: .8; }
+:is(.nextsteps, .usecase) .ns-title { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; color: var(--p); white-space: nowrap; }
+:is(.nextsteps, .usecase) .ns-ic { width: 68px; height: 68px; }
+:is(.nextsteps, .usecase) .ns-ic .ic { width: 38px; height: 38px; }
+:is(.nextsteps, .usecase) .mdtable { margin-top: 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(.nextsteps, .usecase) .mdtable > div { padding-right: 40px; }
+:is(.nextsteps, .usecase) .mdtable > div + div { padding-left: 40px; }
+:is(.nextsteps, .usecase) .mdtable .body-sm { margin-top: 4px; }
+.goals .kicker { font-size: 36px; font-weight: 700; }
+.goals .ns-ic.sm { width: 52px; height: 52px; }
+.goals .ns-ic.sm .ic { width: 30px; height: 30px; }
+.goals .goal-stat { display: flex; align-items: center; gap: 24px; }
+.goals .goal-stat .stat { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; color: var(--p); white-space: nowrap; }
+.nextsteps ul { padding-inline-start: 1.1em; display: grid; gap: 10px; list-style: disc; font-size: 30px; line-height: 1.45; color: var(--ink); }
+.nextsteps li::marker { color: var(--p); }
+.goals { margin-top: auto; padding-top: 24px; border-top: 1.5px solid var(--p); display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; align-items: center; }
+.goals .kicker { grid-column: 1 / -1; }
+.nextsteps .goals ul { font-size: 26px; gap: 4px; }
+
+/* ===========================================
+   NON-SLIDE UI: progress bar + inline editor
+   =========================================== */
+/* ===========================================
+   YELLOW ACCENT (blue stays primary, cyan stays for marks)
+   =========================================== */
+.demo2 .demo-k { position: absolute !important; left: 0; top: 0; }
+.topbar .kicker::before, .problem p.kicker::before, .demo2 .demo-k::before { content: ""; display: inline-block; width: 32px; height: 8px; margin-right: 14px; vertical-align: middle; background: var(--yellow); }
+.problem .impact .stat, .goals .goal-stat .stat { background: linear-gradient(transparent 64%, var(--yellow) 64%, var(--yellow) 90%, transparent 90%); }
+.ns-ic.gold { background: var(--yellow); color: var(--cta); }
+.closing .hero::after { content: ""; display: block; width: 180px; height: 14px; margin: 18px 0 0 auto; background: var(--yellow); }
+.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--sky); z-index: 1000; transition: width 300ms var(--ease); }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; width: 48px; height: 48px; border: 0; background: var(--sky); color: var(--cta); font-size: 22px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [data-edit] { outline: 1.5px dashed rgba(111, 208, 251, 0.95); outline-offset: 4px; cursor: text; }
+body.editing [data-edit]:focus { outline-style: solid; }
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--cta); color: #fff; font: 500 15px var(--font-body); padding: 10px 18px; z-index: 10002; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- =========================================================
+     หน้าปก (ไม่นับเป็นหน้า content)
+     บทพูดหน้าปก · 10–15 วินาที
+     "สวัสดีครับ แอปทางรอดช่วยเช็กสิทธิเรื่องเงินที่คุณควรได้ และหางานที่เหมาะกับคุณครับ"
+     [เว้นเงียบ 1 วินาที แล้วขึ้นหน้า 02]
+     ========================================================= -->
+<section class="slide cover" data-section="หน้า 01 · ปก">
+  <div class="block">
+    <img class="logo reveal" src="assets/app-logo-sm.png" alt="โลโก้ทางรอด">
+    <h1 class="display hero reveal">ทางรอด</h1>
+    <p class="callout reveal"><span class="mark">หาเงินที่คุณควรได้</span><br>หางานที่เหมาะกับคุณ</p>
+    <p class="theme reveal"><span class="chip yellow">AI FOR BANGKOK</span><span class="chip sky">Civic &amp; Public Service Access</span></p>
+  </div>
+  <div class="glitch right" data-w="640" style="width:640px"></div>
+</section>
+
+<!-- =========================================================
+     หน้า 02 · ปัญหา
+     บทพูด · ประมาณ 45–55 วินาที
+     [ค้างภาพน้ำท่วม แล้วกดเดินหน้าหนึ่งครั้งให้แชทของแม่ทยอยขึ้น]
+     "ถ้าคืนนี้แม่โทรมาบอกว่า 'น้ำลดแล้วลูก ร้านกับอุปกรณ์ขายข้าวแกงเสียหายหมดเลย เขาว่ามีเงินช่วยน้ำท่วม แม่จะต้องทำยังไงบ้าง'"
+     [เว้นเงียบ 1 วินาที แล้วอ่านต่อเมื่อข้อความที่สองขึ้น]
+     "แล้วแม่พูดต่อว่า 'ระหว่างที่ยังเปิดร้านไม่ได้ แม่อยากหางานทำครัว งานแม่บ้าน หรือรับจ้างทั่วไปก็ได้นะลูก จะได้มีกิน'"
+     [อ่านจบแล้วกดเดินหน้าให้ตารางขึ้นตอนพูด "ปัญหาคือ…"]
+     "ปัญหาคือ เรื่องเงินช่วยน้ำท่วม แม่ยังไม่รู้ว่ามีสิทธิอะไรบ้าง ต้องหาข้อมูลหลายที่
+      เรื่องหางาน แม่รู้ว่าตัวเองทำอะไรได้ แต่ยังต้องเปิดทีละเว็บ ดูทีละประกาศว่ามีงานตรงกับที่ทำได้ไหม"
+     [ชี้ยอดคำร้องที่แถบล่าง]
+     "กทม. รายงานว่า ณ วันที่ 20 ต.ค. 2569 เวลา 16.00 น. เฉพาะเขตลาดกระบังมีคำร้องขอความช่วยเหลือจากน้ำท่วมผ่านระบบ Claim Bangkok 20,045 คำร้องครับ"
+     "ถ้าคืนนี้แม่โทรมาถามคุณ คุณจะเริ่มช่วยแม่จากตรงไหนครับ?"
+     [เว้นเงียบ 2 วินาที มองผู้ฟัง แล้วขึ้นหน้าโซลูชัน]
+     ที่มา: สำนักประชาสัมพันธ์ กทม. · Claim Bangkok · 20 ต.ค. 2569 เวลา 16.00 น. · https://pr-bangkok.com/?p=656213
+     ========================================================= -->
+<section class="slide problem" data-section="หน้า 02 · ปัญหา" data-scenes="2">
+  <!-- The first advance plays both messages. The next advance shows the problem table. -->
+  <div class="scene1" aria-hidden="false">
+    <button class="flood-next" type="button" aria-label="เล่าเรื่องต่อ"></button>
+    <div class="flood">
+      <img src="assets/flood-intro.jpg" alt="ร้านข้าวแกงที่ถูกน้ำท่วม (ภาพประกอบ)">
+      <div class="flood-tx"><p class="flood-k">กันยายน 2569</p><p class="flood-h" data-claims-update>น้ำท่วม<br>เขตลาดกระบัง</p><p class="flood-note">ภาพประกอบ</p></div>
+    </div>
+    <div class="sender"><span class="av"><i data-ic="user-round"></i></span><span>แม่</span></div>
+    <div class="qrow" id="q1">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <p class="qb">น้ำลดแล้วลูก ร้านกับอุปกรณ์ขายข้าวแกงเสียหายหมดเลย เขาว่ามีเงินช่วยน้ำท่วม แม่จะต้องทำยังไงบ้าง</p>
+    </div>
+    <div class="qrow" id="q2">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <p class="qb">ระหว่างที่ยังเปิดร้านไม่ได้ แม่อยากหางานทำครัว <span style="white-space:nowrap">งานแม่บ้าน</span> หรือรับจ้างทั่วไปก็ได้นะลูก จะได้มีกิน</p>
+    </div>
+  </div>
+
+  <!-- Scene 2 · problem framing: headline first, then each column in turn, then the impact line -->
+  <div class="frame">
+    <p class="kicker s2" style="--s2d:600ms">ปัญหา</p>
+    <h2 class="display chapter s2" style="margin-top:24px; --s2d:750ms">สิทธิไหนขอได้<br>งานไหน<span class="mark">เข้ากับชีวิตเรา?</span></h2>
+    <div class="mdtable">
+      <div class="s2" style="--s2d:1700ms">
+        <span class="col-title"><span class="col-ic"><i data-ic="banknote"></i></span>เงินที่คุณควรได้</span>
+        <h3 class="row-head"><span class="tag">ปัญหา:</span> ไม่รู้ว่ามีสิทธิอะไรบ้าง</h3>
+        <p class="body">เข้าเกณฑ์ไหม ยื่นที่ไหน ใช้เอกสารอะไร</p>
+      </div>
+      <div class="s2" style="--s2d:2200ms">
+        <span class="col-title"><span class="col-ic"><i data-ic="briefcase"></i></span>งานที่เหมาะกับคุณ</span>
+        <h3 class="row-head" data-job-copy-update><span class="tag">ปัญหา:</span> ต้องเปิดหาทีละเว็บ เปิดดูทีละประกาศ เสียเวลา</h3>
+        <p class="body">หาโอกาสหรืองานให้ตรงกับทักษะ เวลาว่าง และระยะทาง</p>
+      </div>
+    </div>
+    <div class="impact s2" style="--s2d:2700ms" data-claims-update>
+      <span class="stat" data-edit-field>20,045</span>
+      <span class="body">คำร้องขอความช่วยเหลือจากน้ำท่วมในเขตลาดกระบัง
+        <small class="claim-source"><a href="https://pr-bangkok.com/?p=656213" target="_blank" rel="noopener noreferrer" data-edit-field>สำนักประชาสัมพันธ์ กทม. · Claim Bangkok</a> · 20 ต.ค. 2569 เวลา 16.00 น.</small>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     หน้า 03 · โซลูชัน
+     บทพูด · ประมาณ 20–25 วินาที
+     "แบบเดิม แม่ต้องรู้ชื่อสิทธิก่อน เปิดเว็บหน่วยงานทีละที่ แล้วค้นงานทีละเว็บ
+      ทางรอดให้แม่เล่าในแชทครั้งเดียว AI ถามต่อเท่าที่จำเป็น แล้วได้ทั้งสิทธิที่ควรตรวจต่อและงานที่ตรงทักษะในที่เดียวครับ"
+     [ชี้ฝั่ง "แบบเดิม" ตอนพูดประโยคแรก แล้วชี้ฝั่ง "ทางรอด"]
+     "แม่ไม่ต้องรู้ชื่อสิทธิ แค่เล่าเหมือนคุยกับลูก AI แปลงเรื่องที่เล่าเป็นข้อมูลแล้วเทียบกับเกณฑ์ให้
+      ตัวอักษรขยายได้ พูดแทนพิมพ์ได้ และจะข้ามการเชื่อม ThaID ก็ได้ครับ"
+     หน้านี้ไม่มีภาพแม่หรือหน้าจอแอป เพื่อไม่ให้ซ้ำกับหน้าเดโม (เปรียบเทียบแบบเดิมกับทางรอดแทน)
+     TODO (ทีม): เก็บเฉพาะข้อที่แอปจริงมีในแถว "ออกแบบให้ผู้สูงวัยใช้ได้"
+     ========================================================= -->
+<section class="slide solution" data-section="หน้า 03 · โซลูชัน">
+  <div class="frame">
+    <div class="topbar reveal">
+      <div class="left"><p class="kicker">โซลูชัน</p>
+        <h2 class="display headline" data-solution-copy-update>ต่างจากแอปของแต่ละหน่วยงาน <span class="mark">ไม่ต้องรู้ชื่อสิทธิหรือหน่วยงานก่อน</span><br>และดูเงินช่วยเหลือกับหางานได้ในที่เดียว</h2></div>
+    </div>
+    <!-- Before / after: no persona photo or phone here, those belong to the demo slide -->
+    <div class="cmp">
+      <div class="cmp-col old reveal">
+        <p class="cmp-k">แบบเดิม</p>
+        <ol class="cmp-steps">
+          <li><span class="ci"><i data-ic="landmark"></i></span><p><b>ต้องรู้ชื่อสิทธิและหน่วยงานก่อน</b>ถึงจะเริ่มค้นได้</p></li>
+          <li><span class="ci"><i data-ic="search"></i></span><p><b>เปิดเว็บหน่วยงานทีละที่</b>อ่านเกณฑ์เองว่าเข้าข่ายไหม</p></li>
+          <li><span class="ci"><i data-ic="briefcase"></i></span><p><b>ค้นงานทีละเว็บ ดูทีละประกาศ</b>เทียบกับทักษะและระยะทางเอง</p></li>
+        </ol>
+      </div>
+      <div class="cmp-arrow reveal"><i data-ic="arrow-right"></i></div>
+      <div class="cmp-col new reveal">
+        <p class="cmp-k"><img src="assets/app-logo-sm.png" alt="">ทางรอด</p>
+        <ol class="cmp-steps">
+          <li><span class="ci"><i data-ic="message-circle"></i></span><p><b>เล่าในแชทด้วยภาษาคนทั่วไป</b>พิมพ์หรือพูดก็ได้</p></li>
+          <li><span class="ci"><i data-ic="scan-search"></i></span><p><b>AI ถามต่อเท่าที่จำเป็น</b>แล้วเทียบกับเกณฑ์ให้</p></li>
+          <li><span class="ci"><i data-ic="layout-list"></i></span><p><b>ได้สิทธิที่ควรตรวจต่อ และงานที่ตรงทักษะ</b>ในที่เดียว</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="sol-notes reveal">
+          <div>
+            <span class="colhead">ทำไมต้องใช้ AI</span>
+            <p class="body-sm">แม่เล่าเป็นภาษาพูด ไม่รู้ว่าสิทธิชื่ออะไร AI แปลงเรื่องเล่าเป็นข้อเท็จจริง แล้วนำไปเทียบกับเกณฑ์ ซึ่งฟอร์มหรือตัวกรองแบบเดิมทำไม่ได้</p>
+          </div>
+          <div>
+            <span class="colhead">ออกแบบให้ผู้สูงวัยใช้ได้</span>
+            <p class="chips" id="accessibility-chips"><span class="chip">ตัวอักษรใหญ่</span><span class="chip">พูดแทนพิมพ์ได้</span></p>
+          </div>
+        </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     หน้า 04 · เดโม (หน้าเดียว · ขึ้นจอระหว่างสลับไปเปิดแอป)
+     เดโม HTML · ในแชทพิมพ์ “น้ำท่วมร้าน อุปกรณ์ขายข้าวแกงเสีย ขอเงินช่วยได้ไหม” กดดูรายละเอียดสิทธิ แล้วกดกลับไปคุยต่อ
+     พิมพ์ “มีงานแม่บ้านหรืองานครัวแถวลาดกระบังไหม” ให้เห็น 2 งาน แล้วเปิดรายละเอียดผู้ช่วยครัว
+     ลำดับการกดและบทพูดสำหรับรุ่นที่เชื่อม AI และค้นสิทธิน้ำท่วมได้ (ไม่ขึ้นจอ) · ประมาณ 2 นาที 45 วินาที
+     0:00–0:15  เปิดหน้าขอความยินยอม ThaID ให้เห็นปุ่ม ข้าม กด เชื่อมต่อข้อมูลจำลอง แล้วเข้า แชท AI ทันที
+                "แม่เลือกได้ว่าจะเชื่อมหรือข้ามครับ ถ้าเชื่อม ในเดโมจะเห็นว่าทะเบียนบ้านจำลองของแม่อยู่เขตลาดกระบัง"
+     0:15–0:25  ในแชท ให้เห็นคำทักทาย "สวัสดีค่ะ วันนี้อยากให้เราช่วยเรื่องอะไรบ้างคะ?"
+                "ตรงนี้แม่เล่าได้เลยครับว่าเกิดอะไรขึ้น"
+     0:25–1:00  ให้แม่พิมพ์ในแชทเดิมว่า "แม่อยู่เขตลาดกระบังค่ะ เมื่อตอนน้ำท่วมเดือนกันยา ร้านกับอุปกรณ์ขายข้าวแกงเสียหาย อยากรู้ว่าขอเงินช่วยอะไรได้บ้าง ระหว่างนี้แม่รับงานแม่บ้านหรือทำครัวได้ ช่วยหางานให้ด้วยนะ" แล้วตอบคำถามเรื่องบ้านกับร้าน
+                [เว้นให้กรรมการอ่านคำถามและคำตอบบนจอ]
+     1:00–1:30  ให้เห็นการ์ดสิทธิ 2 รายการ และปุ่ม ดูรายละเอียด กับ บันทึกไว้ในแผนของฉัน
+                เปิดดูเงื่อนไข ช่องทางติดต่อ และหลักฐานของรายการค่าเครื่องมือประกอบอาชีพ
+                "แม่มีสองเรื่องที่ควรเช็กครับ เรื่องอุปกรณ์ทำกินที่เสียหาย กับเงินช่วยน้ำท่วมบ้าน ลองเปิดเรื่องอุปกรณ์ดูก่อน
+                 แม่จะได้รู้ว่าต้องเตรียมหลักฐานอะไรไปคุยกับสำนักงานเขตลาดกระบัง"
+     1:30–1:45  กลับแชท กด ดูงานที่ตรงกับทักษะ เพื่อเปิด หน้าโอกาส → หางาน ชี้ตัวกรอง แม่บ้าน และ งานครัว ให้เห็นพร้อมกัน
+                "พอแม่กดดูงาน หน้าโอกาสก็กรองไว้ให้แล้วครับ มีทั้งงานแม่บ้านกับงานครัวตามที่แม่บอก"
+     1:45–2:15  กลับแชทเดิม พิมพ์สดว่า "ทำครัวได้อย่างเดียว" รอคำตอบ แล้วกด ดูงานที่ตรงกับทักษะ อีกครั้ง
+                ให้เห็นว่าเหลือตัวกรอง งานครัว และรายการงานครัว
+                "ลองให้แม่แก้คำตอบดูครับ [เว้นให้เห็นผลบนจอ] คราวนี้เหลือแต่งานครัวแล้วครับ"
+     2:15–2:30  เปิดรายละเอียดงานครัวหนึ่งรายการ กด บันทึกไว้ในแผนของฉัน ให้เห็นสถานะ บันทึกแล้ว
+                "ถ้าแม่สนใจงานนี้ ก็กดเก็บไว้กลับมาสมัครได้ครับ"
+     2:30–2:45  กลับ หน้าแรก (Home) ชี้งานครัวที่เพิ่งบันทึกและสิทธิน้ำท่วมเดิมที่ ควรตรวจต่อ ชี้สถานะ รอตรวจยอด
+                แล้วแตะเปิดรายละเอียดสิทธิค่าเครื่องมือประกอบอาชีพอีกครั้ง
+                "งานครัวที่แม่เลือกอยู่ตรงนี้ครับ ส่วนเรื่องอุปกรณ์ขายข้าวแกง แม่ยังเปิดดูได้ว่าต้องติดต่อใคร ยอดเงินยังรอตรวจครับ"
+     จอขวาเปิดแอปเดโมด้วยบัญชีจำลองคุณแม่ เขตลาดกระบัง แตะในกรอบมือถือเพื่อสาธิตได้เลย
+     ที่มาเหตุการณ์น้ำท่วมสำหรับ Q&A: รายงานรัฐบาลไทย 27 ก.ย. 2569 https://www.thaigov.go.th/th/news/169385
+     ระหว่างสาธิต ลูกศรบนคีย์บอร์ดจะทำงานในแอป ถ้าจะเปลี่ยนสไลด์ ให้คลิกพื้นที่ว่างนอกจอก่อน · ถ้า iframe มีปัญหา ใช้ลิงก์ "เปิดแอปเต็มจอ"
+     ========================================================= -->
+<section class="slide demo2" data-section="หน้า 04 · เดโม" data-play="found">
+  <div class="frame">
+    <!-- Left: mom + what the app found, popping up one by one in step with the phone's search -->
+    <div class="found">
+      <p class="kicker demo-k reveal">เดโม</p>
+      <figure class="pic mom2 reveal"><img src="assets/persona-sm.jpg" alt="แม่ ผู้ใช้ทางรอด ถือโทรศัพท์ที่แผงขายข้าวแกง"><figcaption class="chip solid" data-district-update>เคสจำลอง · น้ำท่วมเขตลาดกระบัง ก.ย. 2569</figcaption></figure>
+      <p class="chip yellow found-count pop" data-step="2">1 สิทธิ · 2 งาน</p>
+      <p class="fbub f1 pop" data-step="1"><span class="fic"><i data-ic="wrench"></i></span><span class="ft"><b>ค่าเครื่องมือประกอบอาชีพ</b><span class="st">ควรตรวจต่อ</span></span></p>
+      <p class="fbub f2 pop" data-step="2"><span class="fic job"><i data-ic="briefcase"></i></span><span class="ft"><b>งานแม่บ้าน</b></span></p>
+      <p class="fbub f3 pop" data-step="3"><span class="fic job"><i data-ic="briefcase"></i></span><span class="ft"><b>ผู้ช่วยครัว พาร์ตไทม์</b></span></p>
+    </div>
+
+    <!-- Right: the live HTML demo app, clickable for the on-stage demo. It appears after the left animation ends. -->
+    <div class="live-phone">
+      <span class="chip sky">DEMO / MOCK · แตะจอเพื่อสาธิต</span>
+      <div class="live-frame"><iframe src="assets/index-edited.html?pitch=mother" title="แอปทางรอด (HTML demo)" loading="eager"></iframe></div>
+      <a class="live-open" href="assets/index-edited.html?pitch=mother" target="_blank" rel="noopener">เปิดแอปเต็มจอ ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     หน้า 05 · Architecture · จัดตามเกณฑ์ Criteria 2 ในคู่มือ
+     2.1 Core Workflow · 2.2 Orchestration · 2.3 Context-Aware Output · 2.4 Pre/Post Processing · 2.5 Kiro · 1.4 Data Integrity (ป้ายแหล่งข้อมูล)
+     บทพูด · ประมาณ 25–30 วินาที
+     "ทางรอดใช้ AI สามขั้นต่อกันครับ จับว่าแม่ถามอะไร หาสิทธิและงานที่เกี่ยวข้อง แล้วสร้างผลที่กดทำต่อได้
+      ผลจากแชทเปิดการ์ดสิทธิและส่งตัวกรองงานไปหน้าโอกาสโดยตรง นี่คือ core workflow ของแอปครับ
+      และผลเปลี่ยนตามบริบท ถ้าแม่แก้ว่าทำครัวได้อย่างเดียว หน้าโอกาสก็เหลือเฉพาะงานครัว ส่วนสิทธิน้ำท่วมยังอยู่
+      เกณฑ์สิทธิมาจากประกาศ กทม. และมติ ครม. ส่วน ThaID บริการรัฐอื่น และรายการงานในเดโมเป็นข้อมูลจำลองครับ"
+     ========================================================= -->
+<section class="slide arch" data-section="หน้า 05 · Architecture">
+  <div class="frame">
+    <div class="topbar reveal">
+      <div class="left"><p class="kicker">Architecture</p><h2 class="display headline">ทางรอดเปลี่ยนข้อความแชทที่เล่าในภาษาคนทั่วไป<br>เพื่อช่วยหาสิทธิ หรืองานที่เกี่ยวข้อง</h2></div>
+    </div>
+    <div class="pipeline">
+      <div class="orch reveal"><span>Orchestration · AI 3 ขั้นตอน</span></div>
+      <div class="box reveal"><span class="step-head"><i data-ic="message-square-text"></i><span class="num">INPUT</span></span><h3 class="row-head">ข้อมูลที่แม่ให้</h3>
+        <ul><li>เขตจาก ThaID (จำลอง) และ<span class="nw">เรื่องที่แม่เล่าในแชท</span></li></ul></div>
+      <div class="link reveal"><span></span></div>
+      <div class="box ai reveal"><span class="step-head"><i data-ic="scan-search"></i><span class="num">01 CLASSIFY</span></span><h3 class="row-head">เข้าใจว่าแม่ถามอะไร</h3>
+        <ul><li>จับว่าถามเรื่องเงินช่วยน้ำท่วมและหางาน แล้วถามต่อว่าน้ำเข้าบ้านไหม</li></ul></div>
+      <div class="link reveal"><span></span></div>
+      <div class="box ai reveal"><span class="step-head"><i data-ic="search"></i><span class="num">02 RETRIEVE</span></span><h3 class="row-head">หาสิทธิและงานที่เกี่ยวข้อง</h3>
+        <ul><li>หาสิทธิจากความเสียหาย และงานจาก<span class="nw">ทักษะที่แม่บอก</span></li></ul></div>
+      <div class="link reveal"><span></span></div>
+      <div class="box ai reveal"><span class="step-head"><i data-ic="layout-list"></i><span class="num">03 GENERATE</span></span><h3 class="row-head">แสดงผลที่กดทำต่อได้</h3>
+        <ul><li>การ์ดสิทธิพร้อมขั้นตอนถัดไป และ<span class="nw">ตัวกรองงาน</span></li></ul></div>
+    </div>
+    <!-- Evidence for 2.1 and 2.3, in the rubric's own words -->
+    <div class="evidence">
+      <div class="reveal"><span class="ev-k"><i data-ic="sparkles"></i>Core Workflow</span><p>ผลจากแชทเปิด<b>การ์ดสิทธิ</b> และส่ง<b>ตัวกรองงาน</b>ไปหน้าโอกาสโดยตรง แล้วบันทึกลงแผนได้</p></div>
+      <div class="reveal"><span class="ev-k"><i data-ic="rotate-ccw"></i>Context-Aware Output</span><p>แม่แก้เป็น “ทำครัวได้อย่างเดียว” หน้าโอกาสเหลือ<b>เฉพาะงานครัว</b> ส่วน<span class="nw">สิทธิน้ำท่วมยังอยู่</span></p></div>
+    </div>
+    <div class="sources reveal">
+      <span class="src-k">แหล่งข้อมูล</span>
+      <div class="src"><div class="logos"><span class="logo full"><img src="assets/logo_thaid.jpeg" alt="ThaID"></span></div>
+        <div><span class="name">ThaID</span><span class="chip sky">จำลอง · ใช้ในเดโม</span></div></div>
+      <div class="src"><div class="logos"><span class="logo"><img src="assets/logo_tangrat.png" alt="ทางรัฐ"></span><span class="logo"><img src="assets/logo_sso.png" alt="ประกันสังคม"></span><span class="logo"><img src="assets/logo_dmytax.jpeg" alt="D-MyTax"></span></div>
+        <div><span class="name">ทางรัฐ · SSO+ · D-MyTax</span><span class="chip">จำลอง · ไม่ได้ใช้ในเดโม</span></div></div>
+      <div class="src"><div class="logos"><span class="logo ic-box"><i data-ic="landmark"></i></span></div>
+        <div><span class="name">เกณฑ์ กทม. · มติ ครม.</span><span class="chip solid">แหล่งสาธารณะ</span></div></div>
+      <div class="src"><div class="logos"><span class="logo ic-box"><i data-ic="briefcase"></i></span></div>
+        <div><span class="name">ประกาศงาน</span><span class="chip">ตัวอย่าง</span></div></div>
+    </div>
+    <div class="guards reveal">
+      <div><span class="num">PRE-PROCESS</span><span class="body-sm">รวมข้อมูลที่แม่เลือกกับ<span class="nw">ข้อความแชท</span></span></div>
+      <div><span class="num">POST-PROCESS</span><span class="body-sm">แปลงเป็น<span class="nw">การ์ดสิทธิ</span>และ<span class="nw">ตัวกรองงาน</span></span></div>
+      <div data-tool-credit><span class="num">MODEL :</span><span class="provider"><img src="assets/openai.png" alt=""><span class="body-sm">OpenAI</span></span></div>
+      <div data-tool-credit><span class="num">KIRO :</span><span class="body-sm">Kiro ช่วยเขียน logic และพัฒนา app</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     หน้า 06 · Business / Use Case
+     บทพูด · ประมาณ 25–30 วินาที
+     "แม่เป็นตัวอย่างของกลุ่มแรกที่เราจะช่วย คือผู้สูงวัยในพื้นที่น้ำท่วมครับ
+      เราเลือกเริ่มที่เขตลาดกระบังครับ กทม. รายงานว่า ณ วันที่ 20 ต.ค. 2569 เวลา 16.00 น. เขตนี้มียอดคำร้องขอความช่วยเหลือจากน้ำท่วมผ่านระบบ Claim Bangkok สูงสุดในกรุงเทพฯ รวม 20,045 คำร้อง
+      ผู้สูงวัยกลุ่มนี้ใช้ทางรอดเช็กสิทธิและหางานได้ฟรี
+      รายได้มาจากเว็บหางานพันธมิตร ที่ได้ผู้สมัครตรงทักษะและอยู่ใกล้งาน แล้วจ่ายค่าตอบแทนต่อใบสมัครที่ยืนยันได้ครับ"
+     รูปแบบรายได้ (ยืนยันแล้ว): ประชาชนใช้ฟรี · เว็บหางานพันธมิตรจ่ายต่อใบสมัคร
+     ที่มา: สำนักประชาสัมพันธ์ กทม. · Claim Bangkok · 20 ต.ค. 2569 เวลา 16.00 น. · https://pr-bangkok.com/?p=656213
+     ========================================================= -->
+<section class="slide usecase" data-section="หน้า 06 · Business / Use Case">
+  <div class="frame">
+    <div class="topbar reveal">
+      <div class="left"><p class="kicker">Business / Use Case</p><h2 class="display headline" data-claims-update>เริ่มที่<span class="mark">ลาดกระบัง</span> เช็กสิทธิและหางานได้ในชุมชน</h2></div>
+    </div>
+    <div class="mdtable">
+      <div class="reveal"><span class="colhead"><span class="ns-ic"><i data-ic="users"></i></span><small>Users</small><span class="ns-title">ประชาชน (ฟรี)</span></span><p class="body-sm" data-audience-copy><b>ผู้สูงวัย<span class="nw">ในพื้นที่น้ำท่วม</span></b> เช็กสิทธิและหางานได้<span class="nw">โดยไม่เสียเงิน</span></p></div>
+      <div class="reveal"><span class="colhead"><span class="ns-ic"><i data-ic="briefcase"></i></span><small>Customer</small><span class="ns-title">เว็บหางานพันธมิตร</span></span><p class="body-sm"><b>ได้ผู้สมัครที่ตรงทักษะ</b>และอยู่ใกล้งาน <span class="nw">จ่ายค่าตอบแทน</span><span class="nw">ต่อใบสมัครที่ยืนยันได้</span></p></div>
+      <div class="reveal" data-claims-update>
+        <span class="colhead"><span class="ns-ic"><i data-ic="map-pin"></i></span><small>Why</small><span class="ns-title">ทำไมเริ่มที่ลาดกระบัง</span></span>
+        <p class="body-sm"><b class="nw" data-edit-field>20,045 คำร้อง</b> ขอความช่วยเหลือจากน้ำท่วมในเขตลาดกระบัง สูงสุดในกรุงเทพฯ</p>
+        <small class="claim-source"><a href="https://pr-bangkok.com/?p=656213" target="_blank" rel="noopener noreferrer">สำนักประชาสัมพันธ์ กทม. · Claim Bangkok</a> · <span class="nw">20 ต.ค. 2569 เวลา 16.00 น.</span></small>
+      </div>
+    </div>
+    <!-- Money flow: free for citizens, paid by partner job sites per confirmed application -->
+    <div class="flow-wrap reveal">
+    <h3 class="flow-title">รายได้มาจากไหน</h3>
+    <div class="flow">
+      <div class="node"><span class="ns-ic"><i data-ic="users"></i></span><div><b>ประชาชน</b><span>ใช้ฟรี</span></div></div>
+      <span class="arr"><i data-ic="arrow-right"></i></span>
+      <div class="node"><img class="node-logo" src="assets/app-logo-sm.png" alt="ทางรอด"><div><b>ทางรอด</b><span>แนะนำงาน แล้วลิงก์ไปเว็บหางาน</span></div></div>
+      <span class="arr"><i data-ic="arrow-right"></i></span>
+      <div class="node"><span class="ns-ic gold"><i data-ic="briefcase"></i></span><div><b>เว็บหางานพันธมิตร</b><span>จ่ายต่อใบสมัคร</span></div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     หน้า 07 · Next Steps
+     บทพูด · ประมาณ 30–35 วินาที
+     "เราจะเริ่มที่จุดบริการหนึ่งแห่งในเขตลาดกระบัง ให้ผู้สูงวัย 15–20 คนลองใช้แอปเป็นเวลา 4 สัปดาห์ครับ เป้าหมายคือ 80% บอกได้ว่าต้องติดต่อใครต่อเรื่องสิทธิ
+      เราจะชวนพาร์ทเนอร์หนึ่งรายมาลงงานที่ผู้สูงวัยน่าจะทำได้ เช่น แม่บ้านและงานครัว แล้วดูสองยอดครับ แอปมียอดดาวน์โหลดเท่าไร และมีการกดสมัครงานกี่ครั้ง"
+     [ขึ้นหน้า Q&A]
+     ========================================================= -->
+<section class="slide nextsteps" data-section="หน้า 07 · Next Steps">
+  <div class="frame">
+    <div class="topbar reveal">
+      <div class="left"><p class="kicker">Next Steps</p><h2 class="display headline">ทดลองให้ประชาชนผู้สูงวัย<br>เริ่มคุยแชท ค้นหา และ<span class="mark">กดสมัครงานผ่านแอปทางรอด</span></h2></div>
+    </div>
+    <div class="mdtable" data-nextsteps-revision>
+      <div class="reveal">
+        <span class="colhead"><span class="ns-ic"><i data-ic="users"></i></span><small>Adoption Path</small><span class="ns-title">เริ่มทดลอง</span></span>
+        <ul>
+          <li>จุดบริการ <b>1 แห่งในเขตลาดกระบัง</b></li>
+          <li>ผู้สูงวัย <b>15–20 คน</b> ทดลอง <b>4 สัปดาห์</b></li>
+          <li>ลองใช้เองหรือให้เจ้าหน้าที่ช่วย</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="colhead"><span class="ns-ic"><i data-ic="handshake"></i></span><small>Partnership</small><span class="ns-title">ลงข้อมูลประกาศตำแหน่งงาน</span></span>
+        <ul>
+          <li>ชวนพาร์ทเนอร์ <b>1 ราย</b>มาลงประกาศ</li>
+          <li>เริ่มจากงานที่ผู้สูงวัยน่าจะทำได้ เช่น <span class="nw">แม่บ้านและงานครัว</span></li>
+          <li>เพิ่มประเภทงานตามทักษะที่ผู้ใช้กรอก</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="colhead"><span class="ns-ic"><i data-ic="trending-up"></i></span><small>Metrics</small><span class="ns-title">วัดการใช้งาน</span></span>
+        <ul>
+          <li>นับยอดดาวน์โหลดแอปทางรอด</li>
+          <li><b>นับยอดคลิกสมัครงาน</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="goals reveal" data-nextsteps-revision>
+      <span class="kicker"><span class="ns-ic sm"><i data-ic="target"></i></span>เป้าหมายการทดลอง</span>
+      <p class="body-sm goal-stat"><span class="stat">80%</span><span>ผู้ร่วมทดลองบอกได้ว่าต้องทำอะไรต่อ</span></p>
+      <ul>
+        <li>เช่น ต้องติดต่อหน่วยงานไหนเรื่องค่าเครื่องมือประกอบอาชีพ</li>
+        <li>เปรียบเทียบเวลาที่ใช้กับการค้นเอง</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     หน้า Q&A / ปิดท้าย (ไม่นับเป็นหน้า content)
+     บทพูด: "ถ้าคืนนี้แม่ หรือผู้สูงวัยคนไหนโทรมาถามเรื่องเงินช่วยหรืองาน ให้เขาเริ่มที่ทางรอดได้เลยครับ
+            แอปทางรอด หาเงินที่คุณควรได้ หางานที่เหมาะกับคุณ ขอบคุณครับ"
+     [เว้นหนึ่งจังหวะหลังพูดชื่อแอป แล้วเปิดรับคำถาม]
+     ========================================================= -->
+<section class="slide closing" data-section="หน้า 08 · Q&amp;A">
+  <div class="glitch left" data-w="560" style="width:560px"></div>
+  <div class="block">
+    <img class="logo reveal" src="assets/app-logo-sm.png" alt="โลโก้ทางรอด">
+    <h2 class="display hero reveal">Q&amp;A</h2>
+    <p class="callout reveal"><b>แอปทางรอด</b> · <span class="mark">หาเงินที่คุณควรได้</span><br>หางานที่เหมาะกับคุณ</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="แก้ไขข้อความ (E)">✎</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===========================================
+   DECORATION BUILDERS
+   Run once; skip anything already built so a saved
+   copy of this file doesn't get duplicates.
+   =========================================== */
+const INK = '#0b4fd6';
+
+/* Stair-step [width fraction, height share] for the pixel-glitch column */
+const GLITCH_STEPS = [[1,.07],[.58,.09],[.86,.06],[.34,.11],[.72,.08],[.18,.12],[.5,.07],[.94,.09],[.3,.1],[.64,.08],[.42,.13]];
+
+function buildGlitch(el, idx) {
+  if (el.querySelector('svg')) return;
+  const W = +el.dataset.w, H = 1080 - 100 - 96;
+  const total = GLITCH_STEPS.reduce((s, x) => s + x[1], 0);
+  const left = el.classList.contains('left');
+  const pid = 'gl' + idx;
+  let y = 0, rects = '';
+  GLITCH_STEPS.forEach(([w, h], i) => {
+    const rw = Math.round(W * w), rh = Math.round(H * h / total);
+    const x = left ? 0 : W - rw;
+    rects += `<rect class="gstep" x="${x}" y="${y}" width="${rw}" height="${rh}" fill="url(#${pid})" style="transition-delay:${200 + i * 60}ms"/>`;
+    y += rh;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="${pid}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="4" height="12" fill="${INK}"/></pattern></defs>${rects}</svg>`;
+}
+
+/* Lucide icons (https://lucide.dev, ISC) — the ones the app chat mock uses.
+   <i data-ic="name"> is replaced with an inline SVG. */
+const ICONS = {
+  'signal':'<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/>',
+  'battery-full':'<rect width="16" height="10" x="2" y="7" rx="2" ry="2"/><line x1="22" x2="22" y1="11" y2="13"/><line x1="6" x2="6" y1="11" y2="13"/><line x1="10" x2="10" y1="11" y2="13"/><line x1="14" x2="14" y1="11" y2="13"/>',
+  'rotate-ccw':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  'mic':'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+  'send':'<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+  'house':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'message-circle':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  'sparkles':'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+  'clipboard-list':'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  'circle-user':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>',
+  'message-square-text':'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/>',
+  'scan-search':'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/>',
+  'search':'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  'layout-list':'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 15h7"/><path d="M14 20h7"/>',
+  'user-round':'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  'banknote':'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  'briefcase':'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  'map-pin':'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+  'check':'<path d="M20 6 9 17l-5-5"/>',
+  'timer':'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  'landmark':'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  'handshake':'<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+  'trending-up':'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  'target':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  'wrench':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
+};
+document.querySelectorAll('i[data-ic]').forEach(i => {
+  i.outerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[i.dataset.ic] || ''}</svg>`;
+});
+
+/* Footer credit, bottom-left of every slide. Change the team name here once. */
+const TEAM_NAME = 'Team : LogisPro';
+const TEAM_NAME_MOCK = false;
+const PROJECT_NAME = 'ทางรอด';
+
+/* Shared chrome: hairlines, small brand mark, team · project credit, page number */
+function buildChrome(slide, i, n) {
+  if (slide.querySelector(':scope > .chrome')) return;
+  const c = document.createElement('div');
+  c.className = 'chrome';
+  const bare = i === 0 || i === n - 1;   // cover + closing carry the big logo already
+  c.innerHTML = `
+    <div class="rule top"></div><div class="rule bot"></div>
+    <div class="head"><span class="brand">${bare ? '' : '<img src="assets/app-logo-sm.png" alt="">ทางรอด'}</span></div>
+    <div class="foot">
+      <span class="section"><span class="team${TEAM_NAME_MOCK ? ' ph' : ''}">${TEAM_NAME}</span> · ${PROJECT_NAME}</span>
+      <span class="num">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>
+    </div>`;
+  slide.prepend(c);
+}
+
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.progress = document.getElementById('progress');
+    this.current = 0;
+
+    this.slides.forEach((s, i) => {
+      buildChrome(s, i, this.slides.length);
+      s.querySelectorAll('.reveal').forEach((el, k) => el.style.setProperty('--d', k));
+    });
+    document.querySelectorAll('.glitch').forEach(buildGlitch);
+
+    this.setupStageScale();
+    this.setupNav();
+    const start = parseInt(location.hash.slice(1), 10);
+    this.show(Number.isFinite(start) ? start - 1 : 0);
+  }
+
+  setupStageScale() {
+    const scale = () => {
+      const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+      const x = (innerWidth - 1920 * f) / 2, y = (innerHeight - 1080 * f) / 2;
+      this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+    };
+    scale();
+    addEventListener('resize', scale);
+  }
+
+  setupNav() {
+    this.stage.querySelector('.flood-next').addEventListener('click', () => this.next());
+    document.addEventListener('keydown', e => {
+      if (document.body.classList.contains('editing') || e.repeat) return;
+      if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.next(); }
+      if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.previous(); }
+      if (e.key === 'Home') this.show(0);
+      if (e.key === 'End') this.show(this.slides.length - 1);
+    });
+    let lastWheel = -Infinity, wheelDistance = 0, wheelHandled = false;
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || document.body.classList.contains('editing') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      // Wait for the wheel to settle so trackpad momentum cannot skip a step.
+      const now = performance.now();
+      if (now - lastWheel > 220) { wheelHandled = false; wheelDistance = 0; }
+      lastWheel = now;
+      if (wheelHandled) return;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+      wheelDistance += e.deltaY * unit;
+      if (Math.abs(wheelDistance) < 30) return;
+      wheelHandled = true;
+      wheelDistance > 0 ? this.next() : this.previous();
+    }, { passive: true });
+    let tx = 0, ty = 0;
+    addEventListener('touchstart', e => {
+      tx = e.touches[0].clientX;
+      ty = e.touches[0].clientY;
+    }, { passive: true });
+    addEventListener('touchend', e => {
+      if (document.body.classList.contains('editing') || e.touches.length) return;
+      const dx = e.changedTouches[0].clientX - tx;
+      const dy = e.changedTouches[0].clientY - ty;
+      const swipe = this.slides[this.current].dataset.scenes && Math.abs(dy) > Math.abs(dx) ? dy : dx;
+      if (Math.abs(swipe) <= 50) return;
+      e.preventDefault();
+      swipe < 0 ? this.next() : this.previous();
+    }, { passive: false });
+  }
+
+  next() {
+    const s = this.slides[this.current];
+    if (s.dataset.scenes && !s.classList.contains('scene2')) {
+      if (!s.classList.contains('flood-out')) this.playMessages(s);
+      else if (s.querySelector('#q2').classList.contains('in')) this.toScene2(s);
+      return;
+    }
+    this.show(this.current + 1);
+  }
+
+  playMessages(slide) {
+    slide.classList.add('flood-out');
+    const first = slide.querySelector('#q1');
+    const second = slide.querySelector('#q2');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      slide.classList.add('s-start');
+      first.classList.add('in');
+      second.classList.add('in');
+      return;
+    }
+    const at = (ms, run) => this.timers.push(setTimeout(run, ms));
+    at(200, () => slide.classList.add('s-start'));
+    at(400, () => first.classList.add('typing'));
+    at(800, () => first.classList.add('in'));
+    at(2000, () => second.classList.add('typing'));
+    at(2400, () => second.classList.add('in'));
+  }
+
+  previous() {
+    const slide = this.slides[this.current];
+    if (slide.dataset.scenes) {
+      if (slide.classList.contains('scene2')) {
+        slide.classList.remove('scene2');
+        return;
+      }
+      if (slide.classList.contains('flood-out')) {
+        this.clearTimers();
+        this.resetScenes(slide);
+        slide.classList.add('s-flood');
+        return;
+      }
+    }
+    this.show(this.current - 1);
+  }
+
+  toScene2(slide) {
+    this.clearTimers();
+    slide.classList.add('s-flood', 'flood-out', 's-start', 'scene2');
+    slide.querySelectorAll('.qrow').forEach(row => row.classList.add('typing', 'in'));
+  }
+  resetScenes(s) { s.classList.remove('s-flood', 'flood-out', 's-start', 'scene2'); s.querySelectorAll('.qrow').forEach(q => q.classList.remove('typing', 'in')); }
+  clearTimers() { (this.timers || []).forEach(clearTimeout); this.timers = []; }
+
+  /* Demo slide timeline: the left bubbles pop in order (data-step 1–3, count chip with step 2),
+     then the live app on the right fades in so the presenter can click it. About 3 s in all. */
+  playFound(s) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.finishFound(s); return; }
+    const at = (ms, fn) => this.timers.push(setTimeout(fn, ms));
+    [600, 1300, 2000].forEach((ms, k) => at(ms, () => s.querySelectorAll(`.pop[data-step="${k + 1}"]`).forEach(e => e.classList.add('in'))));
+    at(2900, () => s.classList.add('live'));
+  }
+  finishFound(s) { s.querySelectorAll('.pop').forEach(e => e.classList.add('in')); s.classList.add('live'); }
+  resetFound(s) { s.querySelectorAll('.pop.in').forEach(e => e.classList.remove('in')); s.classList.remove('live'); }
+
+  show(i) {
+    const prev = this.current;
+    this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+    if (prev !== this.current || !this.started) this.clearTimers();
+    this.slides.forEach((s, k) => {
+      const on = k === this.current;
+      s.classList.toggle('active', on);
+      s.classList.toggle('visible', on);
+      if (s.dataset.scenes && (prev !== this.current || !this.started)) {
+        this.resetScenes(s);
+        if (on && this.started && this.current < prev) this.toScene2(s);   // Enter at the last step when going back.
+        else if (on) this.timers.push(setTimeout(() => s.classList.add('s-flood'), 60));
+      }
+      if (s.dataset.play === 'found' && (prev !== this.current || !this.started)) {
+        this.resetFound(s);
+        if (on && this.started && this.current < prev) this.finishFound(s);   // coming back: show the end state
+        else if (on) this.playFound(s);
+      }
+    });
+    this.started = true;
+    this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+    history.replaceState(null, '', '#' + (this.current + 1));
+  }
+}
+
+const deck = new SlidePresentation();
+
+/* ===========================================
+   INLINE EDITOR
+   Hover top-left corner or press E. Ctrl/Cmd+S downloads the edited file.
+   Edits autosave to localStorage (key bumped so older edits don't restore).
+   =========================================== */
+const editor = {
+  isActive: false,
+  key: 'tangrod-pitch-edits-v30',
+  targets() { return document.querySelectorAll('.slide :is(h1,h2,h3,p,li,.kicker,.colhead,.body,.body-sm,.ph,[data-edit-field],.team,.num,.chip,.label,.t,.a,.name,.data,.case)'); },
+  toggleEditMode() {
+    this.isActive = !this.isActive;
+    document.body.classList.toggle('editing', this.isActive);
+    document.getElementById('editToggle').classList.toggle('active', this.isActive);
+    this.targets().forEach(el => {
+      if (this.isActive) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-edit', ''); }
+      else { el.removeAttribute('contenteditable'); el.removeAttribute('data-edit'); }
+    });
+    if (!this.isActive) this.save();
+    toast(this.isActive ? 'โหมดแก้ไข: คลิกข้อความเพื่อแก้ · E เพื่อออก · ⌘S บันทึกไฟล์' : 'บันทึกในเบราว์เซอร์แล้ว');
+  },
+  save() {
+    try { localStorage.setItem(this.key, JSON.stringify([...this.targets()].map(el => el.innerHTML))); } catch (e) {}
+  },
+  restore() {
+    try {
+      const v30 = localStorage.getItem(this.key);
+      const v29 = v30 ?? localStorage.getItem('tangrod-pitch-edits-v29');
+      const v28 = v29 ?? localStorage.getItem('tangrod-pitch-edits-v28');
+      const v27 = v28 ?? localStorage.getItem('tangrod-pitch-edits-v27');
+      const v26 = v27 ?? localStorage.getItem('tangrod-pitch-edits-v26');
+      const current = v26 ?? localStorage.getItem('tangrod-pitch-edits-v25');
+      const v24 = localStorage.getItem('tangrod-pitch-edits-v24');
+      const v23 = localStorage.getItem('tangrod-pitch-edits-v23');
+      const v22 = localStorage.getItem('tangrod-pitch-edits-v22');
+      const v21 = localStorage.getItem('tangrod-pitch-edits-v21');
+      const saved = JSON.parse(current
+        ?? v24
+        ?? v23
+        ?? v22
+        ?? v21
+        ?? localStorage.getItem('tangrod-pitch-edits-v20')
+        ?? localStorage.getItem('tangrod-pitch-edits-v19')
+        ?? 'null');
+      if (!Array.isArray(saved)) return;
+      const els = [...this.targets()];
+      const nextSteps = els.filter(el => el.closest('[data-nextsteps-revision]'));
+      const oldNextStepsCount = 11; // Three paragraph columns and two goal columns in v29.
+      const expectedLength = v30 === null ? els.length - nextSteps.length + oldNextStepsCount : els.length;
+      // Older drafts stored the chip container and all four chips, followed by the next slide.
+      if (v30 === null && saved.length === expectedLength + 2) {
+        const groupIndex = els.indexOf(document.getElementById('accessibility-chips'));
+        saved.splice(groupIndex + 3, 2);
+        saved[groupIndex] = null; // Restore the two surviving chips individually.
+      }
+      if (saved.length !== expectedLength) return;
+      if (v30 === null) {
+        const start = els.indexOf(nextSteps[0]);
+        const old = saved.slice(start, start + oldNextStepsCount);
+        const goal = document.createElement('template');
+        goal.innerHTML = old[8];
+        const percent = goal.content.querySelector('.stat')?.textContent;
+        if (percent) document.querySelector('.nextsteps .goal-stat .stat').textContent = percent;
+        const revised = nextSteps.map(el => {
+          if (el.matches('.mdtable > :first-child .colhead')) return old[0];
+          if (el.matches('.mdtable > :nth-child(2) .colhead')) return old[3];
+          if (el.matches('.goals .kicker')) return old[7];
+          return null;
+        });
+        saved.splice(start, oldNextStepsCount, ...revised);
+      }
+      els.forEach((el, i) => {
+        if (saved[i] === null) return;
+        if (el.matches('.found-count') && saved[i] === 'พบสิทธิ 2 รายการ') return;
+        if (el.matches('.fbub.f2, .fbub.f3') && /เงินช่วยผู้ประสบอุทกภัย|งานแม่บ้านและงานครัว/.test(saved[i])) return;
+        if (v29 === null && el.closest('[data-tool-credit]')) return;
+        if (current === null && el.hasAttribute('data-district-update')) return;
+        if (current === null && v24 === null && el.hasAttribute('data-solution-copy-update')) return;
+        if (current === null && v24 === null && v23 === null && el.hasAttribute('data-job-copy-update')) return;
+        if (current === null && v24 === null && v23 === null && v22 === null && el.closest('[data-claims-update]')) return;
+        if (current === null && v24 === null && v23 === null && v22 === null && v21 === null && el.classList.contains('team')) return;
+        if (v27 === null && el.hasAttribute('data-audience-copy')) {
+          el.innerHTML = saved[i].replace('ผู้สูงวัยที่ค้าขายรายย่อย', 'ผู้สูงวัย');
+          return;
+        }
+        el.innerHTML = v26 === null && el.matches('.arch h2')
+          ? saved[i].replace('และช่วยหาสิทธิ', 'เพื่อช่วยหาสิทธิ')
+          : saved[i];
+      });
+    } catch (e) {}
+  },
+  download() {
+    if (this.isActive) this.toggleEditMode();
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = 'tangrod-pitch.html';
+    a.click();
+    toast('ดาวน์โหลดไฟล์ที่แก้แล้ว');
+  }
+};
+editor.restore();
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+const editToggle = document.getElementById('editToggle');
+const hotzone = document.querySelector('.edit-hotzone');
+let hideTimeout = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', e => {
+  if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) editor.toggleEditMode();
+  if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); editor.download(); }
+});
+document.addEventListener('input', () => editor.save());
+</script>
+</body>
+</html>
