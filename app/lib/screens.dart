@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'api.dart';
 import 'common.dart';
 import 'details.dart';
+import 'map_screen.dart';
 
 /// Loads one section independently so a missing route does not hide the rest.
 class _Section extends StatelessWidget {
@@ -701,6 +702,27 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
     });
   }
 
+  // In-app Bangkok map; picking a district filters the job list.
+  Future<void> _openMap() async {
+    final scope = AppScope.of(context);
+    final picked = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => AppScope(
+          api: scope.api,
+          openUrl: scope.openUrl,
+          goTo: scope.goTo,
+          restart: scope.restart,
+          chatDraft: scope.chatDraft,
+          child: OpportunityMapScreen(selected: str(_district.text)),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    _district.text = picked;
+    setState(() => _lane = _Lane.jobs);
+    _search();
+  }
+
   Future<void> _pickDistrict() async {
     final edit = TextEditingController(text: _district.text);
     final value = await showModalBottomSheet<String>(
@@ -835,6 +857,16 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
                     countOf: (r) => asMaps(r['items']).length,
                     onTap: () => setState(() => _lane = _Lane.services),
                   ),
+                  const SizedBox(width: 14),
+                  _LaneTile(
+                    key: const Key('opp-map'),
+                    icon: Icons.map_outlined,
+                    label: 'แผนที่',
+                    selected: false,
+                    count: null,
+                    countOf: (_) => null,
+                    onTap: _openMap,
+                  ),
                 ],
               ),
               if (_lane == _Lane.jobs) ...[
@@ -945,6 +977,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
 
 class _LaneTile extends StatelessWidget {
   const _LaneTile({
+    super.key,
     required this.icon,
     required this.label,
     required this.selected,
@@ -1444,7 +1477,14 @@ class _AccountScreenState extends State<AccountScreen> {
     _notice ??= api
         .get('/v1/privacy/notice')
         .catchError((_) => <String, dynamic>{});
+    // Restore the saved large-text choice once for this device.
+    _settings ??= api.get('/v1/me/settings').then((s) {
+      if (s['largeText'] is bool) largeText.value = s['largeText'] as bool;
+      return s;
+    }).catchError((_) => <String, dynamic>{});
   }
+
+  Future<Map<String, dynamic>>? _settings;
 
   Future<String> _checkHealth() async {
     final result = await AppScope.of(context).api.get('/v1/health');
@@ -1549,6 +1589,30 @@ class _AccountScreenState extends State<AccountScreen> {
                       ],
                     );
                   },
+                ),
+              ),
+              const SectionHeader('การแสดงผล'),
+              TrCard(
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: largeText,
+                  builder: (context, large, _) => SwitchListTile(
+                    key: const Key('large-text'),
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.text_increase),
+                    title: const Text(
+                      'ตัวอักษรใหญ่',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text('ขยายตัวอักษรทุกหน้า'),
+                    value: large,
+                    onChanged: (v) {
+                      largeText.value = v;
+                      // Saved per device; the screen already changed, so a failed save is not shown.
+                      scope.api
+                          .send('PATCH', '/v1/me/settings', body: {'largeText': v})
+                          .catchError((_) => <String, dynamic>{});
+                    },
+                  ),
                 ),
               ),
               const SectionHeader('ความยินยอม'),
