@@ -74,8 +74,10 @@ test('searchJobs: shift, workMode and shown IDs', async t => {
 
 test('searchJobs: Bang Na returns the 60 mock jobs and each carries a source URL on the request origin', async t => {
   const { ports } = setup(t);
-  const { items, totalCount } = await ports.searchJobs({ district: 'บางนา', limit: 100 });
+  const { items, totalCount } = await ports.searchJobs({ district: 'บางนา' });
   assert.equal(totalCount, 60);
+  assert.equal(items.length, 60, 'without a limit every match is returned, so the chat count is right');
+  assert.equal((await ports.searchJobs({ district: 'บางนา', limit: 3 })).items.length, 3);
   assert.ok(items.every(i => i.provenance.sourceUrl.includes(i.id)));
 });
 
@@ -149,6 +151,8 @@ test('previewBenefits never writes, and answers follow the provisional facts', a
   const damaged = await ports.previewBenefits(device, { pitchFloodHomeDamaged: true });
   assert.ok(damaged.items.some(i => i.moneyId === 'demo_flood_household'));
   const household = damaged.items.find(i => i.moneyId === 'demo_flood_household');
+  assert.equal(household.id, 'demo_flood_household', 'MoneyItem id is what P1 maps to benefitLinks.moneyId');
+  for (const field of ['title', 'status', 'amount', 'dataStatus', 'kind', 'rulesVersion']) assert.ok(household[field] !== undefined, field);
   assert.equal(household.dataStatus, 'mock');
   assert.equal(household.amount.basis, 'none');
   assert.match(household.amount.note, /รอตรวจ/);

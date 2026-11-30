@@ -1,5 +1,5 @@
 const { randomUUID } = require('node:crypto');
-const { copyFileSync, mkdirSync, readFileSync } = require('node:fs');
+const { copyFileSync, existsSync, mkdirSync, readFileSync } = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const { createServer } = require('node:http');
 const { join } = require('node:path');
@@ -14,6 +14,9 @@ Object.assign(ref.facts, pitch.facts);
 ref.moneyPrograms.push(...pitch.moneyPrograms);
 const config = require('./app-config.sample.json');
 
+// Provider settings live in the root .env (outside Git). Variables already set in the shell win.
+const envFile = process.env.EVENT_ENV_FILE || join(__dirname, '..', '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 const port = Number(process.env.PORT ?? 8080);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT must be 1–65535');
 const root = join(__dirname, '..');
@@ -123,7 +126,7 @@ const server = createServer(async (req, res) => {
       return fail(400, 'MISSING_DEVICE', 'ต้องมี X-Device-Id');
     }
     if (method === 'GET' && path === '/v1/health') return send(200, { status: 'ok', version: '0.16.0-starter',
-      commit, startedAt, ai: backend.chatLoaded() ? { provider: process.env.AI_PROVIDER || 'configured-by-p1', agent: 'createChat' } : { provider: 'unconfigured', agent: 'unimplemented' },
+      commit, startedAt, ai: backend.aiInfo(),
       features: { govConnected: true, demo: true }, sources: catalogue.sources().map(s => ({ provider: s.provider, state: s.state })),
       store: backend.store.kind, storeLayout: backend.store.layout });
     if (method === 'GET' && path === '/v1/app-config') return send(200, { ...config, mode: 'demo', noticeVersion: notice.version,

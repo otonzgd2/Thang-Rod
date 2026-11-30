@@ -36,9 +36,19 @@ function createEventBackend(deps) {
     return chat;
   }
 
+  // Health evidence: which provider and model the chat module will call. The key is never read here.
+  function aiInfo() {
+    if (!getChat()) return { provider: 'unconfigured', agent: 'unimplemented' };
+    let configured = null;
+    try { configured = require('../ai/provider.cjs').providerFromEnv(process.env); } catch { /* no provider module */ }
+    return configured
+      ? { provider: configured.name, model: configured.model, agent: 'createChat' }
+      : { provider: 'unconfigured', agent: 'createChat', fallback: 'rules' };
+  }
+
   const routes = createRoutes({ service, getChat, sources: () => catalogue.sources() });
   return {
-    store, service, ports,
+    store, service, ports, aiInfo,
     chatLoaded: () => Boolean(getChat()),
     handle: (ctx) => origins.run(ctx.origin, () => routes.handle(ctx)),
     runWithOrigin: (origin, fn) => origins.run(origin, fn)
