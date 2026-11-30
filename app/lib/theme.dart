@@ -49,7 +49,7 @@ abstract final class Tr {
     BoxShadow(color: Color(0x0F0F172A), blurRadius: 10, offset: Offset(0, 2)),
   ];
 
-  static const logo = 'assets/thang-rot/app-logo.png';
+  static const logo = 'assets/thang-rot/app-logo-v2.png';
   static const thaidLogo = 'assets/thang-rot/thaid.png';
 }
 
