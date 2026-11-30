@@ -20,3 +20,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Brand and service logos shipped with the starter, plus illustrations
+  # copied from the reference mockups (see app/DESIGN-REFERENCE.md).
+  assets:
+    - assets/thang-rot/app-logo.png
+    - assets/thang-rot/thaid.png
+    - assets/thang-rot/thangrat.png
+    - assets/thang-rot/sso-plus.png
+    - assets/thang-rot/d-mytax.png
+    - assets/thang-rot/ref/

@@ -69,17 +69,33 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _opening = false;
   bool _sending = false;
   String? _sendError;
+  ValueNotifier<String?>? _draft;
 
   Api get _api => AppScope.of(context).api;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final draft = AppScope.of(context).chatDraft;
+    if (_draft != draft) {
+      _draft?.removeListener(_takeDraft);
+      _draft = draft..addListener(_takeDraft);
+      _takeDraft();
+    }
     if (_conversationId == null && !_opening && _openError == null) _open();
+  }
+
+  /// Text from the home "ถาม AI" box goes into the input; nothing is sent.
+  void _takeDraft() {
+    final text = _draft?.value;
+    if (text == null || text.isEmpty) return;
+    _input.text = text;
+    _draft!.value = null;
   }
 
   @override
   void dispose() {
+    _draft?.removeListener(_takeDraft);
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -106,6 +122,7 @@ class _ChatScreenState extends State<ChatScreen> {
         );
       }
       _conversationId = id;
+      _actions.clear();
       _messages
         ..clear()
         ..add(ChatMessage.assistant(c));
@@ -113,6 +130,14 @@ class _ChatScreenState extends State<ChatScreen> {
       _openError = e;
     }
     if (mounted) setState(() => _opening = false);
+  }
+
+  void _restartChat() {
+    setState(() {
+      _conversationId = null;
+      _sendError = null;
+    });
+    _open();
   }
 
   Future<void> _send([String? preset]) async {
@@ -126,7 +151,8 @@ class _ChatScreenState extends State<ChatScreen> {
       _messages.add(user);
       if (preset == null) _input.clear();
     });
-    _scrollDown();
+    _scrollToEnd();
+    var added = false;
     try {
       final turn = await _api.send(
         'POST',
@@ -136,6 +162,7 @@ class _ChatScreenState extends State<ChatScreen> {
       );
       user.maskedText = str(turn['maskedText']);
       _messages.add(ChatMessage.assistant(turn));
+      added = true;
     } on ApiException catch (e) {
       _messages.remove(user);
       if (preset == null && _input.text.isEmpty) _input.text = text;
@@ -144,15 +171,31 @@ class _ChatScreenState extends State<ChatScreen> {
           : e.message;
     }
     if (mounted) setState(() => _sending = false);
-    _scrollDown();
+    // Show the start of the new reply so its cards are read top-down.
+    if (added) _scrollToReply();
   }
 
-  void _scrollDown() {
+  void _scrollToEnd() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scroll.hasClients) {
         _scroll.animateTo(
           _scroll.position.maxScrollExtent,
           duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  final _lastReplyKey = GlobalKey();
+
+  void _scrollToReply() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _lastReplyKey.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 250),
           curve: Curves.easeOut,
         );
       }
@@ -196,7 +239,28 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Column(
+    children: [
+      BlueHeader(
+        title: 'คุยกับ AI',
+        trailing: _conversationId == null
+            ? null
+            : FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Tr.primary,
+                  minimumSize: const Size(0, 44),
+                ),
+                onPressed: _sending ? null : _restartChat,
+                icon: const Icon(Icons.refresh, size: 20),
+                label: const Text('เริ่มใหม่'),
+              ),
+      ),
+      Expanded(child: _body()),
+    ],
+  );
+
+  Widget _body() {
     if (_conversationId == null) {
       return ListView(
         padding: const EdgeInsets.all(20),
@@ -204,7 +268,10 @@ class _ChatScreenState extends State<ChatScreen> {
           if (_opening)
             const Center(child: CircularProgressIndicator())
           else if (_openError != null) ...[
-            const Text('ยังเริ่มแชตไม่ได้'),
+            const Text(
+              'ยังเริ่มแชตไม่ได้',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
             ErrorPanel(_openError!, onRetry: _open),
             if (_openError case ApiException(code: 'CONSENT_REQUIRED'))
               TextButton(
@@ -219,88 +286,141 @@ class _ChatScreenState extends State<ChatScreen> {
       (m) => !m.fromUser,
       orElse: () => ChatMessage.assistant(const {}),
     );
-    final quick = _sending ? const <String>[] : asStrings(last.turn['quickReplies']);
+    final quick = _sending
+        ? const <String>[]
+        : asStrings(last.turn['quickReplies']);
     return Column(
       children: [
         Expanded(
-          child: ListView(
+          child: SingleChildScrollView(
             controller: _scroll,
-            padding: const EdgeInsets.all(12),
-            children: [
-              for (final m in _messages)
-                m.fromUser
-                    ? _UserBubble(message: m)
-                    : AssistantTurn(
-                        turn: m.turn,
-                        text: m.text,
-                        actions: _actions,
-                        onDecide: _decide,
-                      ),
-              if (_sending)
-                const Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Text('กำลังหาคำตอบ…'),
-                ),
-              if (_sendError != null)
-                Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Text(
-                    _sendError!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  margin: const EdgeInsets.only(bottom: 12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEEF2F7),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Text(
+                    'ผลเป็นการตรวจเบื้องต้น ไม่รับประกันว่าจะได้เงินหรืองาน '
+                    'ต้องยืนยันกับหน่วยงาน',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Tr.muted, fontSize: 13),
                   ),
                 ),
-            ],
+                for (final m in _messages)
+                  m.fromUser
+                      ? _UserBubble(message: m)
+                      : AssistantTurn(
+                          key: identical(m, last) ? _lastReplyKey : null,
+                          turn: m.turn,
+                          text: m.text,
+                          actions: _actions,
+                          onDecide: _decide,
+                        ),
+                if (_sending)
+                  const Padding(
+                    padding: EdgeInsets.all(10),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        SizedBox(width: 10),
+                        Text(
+                          'กำลังหาคำตอบ…',
+                          style: TextStyle(color: Tr.muted),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (_sendError != null) ErrorPanel(_sendError!),
+              ],
+            ),
           ),
         ),
         if (quick.isNotEmpty)
           SizedBox(
-            height: 48,
+            height: 50,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               children: [
                 for (final q in quick)
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ActionChip(label: Text(q), onPressed: () => _send(q)),
-                  ),
-              ],
-            ),
-          ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    key: const Key('chat-input'),
-                    controller: _input,
-                    minLines: 1,
-                    maxLines: 4,
-                    maxLength: 1000,
-                    decoration: const InputDecoration(
-                      hintText: 'พิมพ์เรื่องที่อยากถาม',
-                      counterText: '',
+                    padding: const EdgeInsets.only(right: 8, bottom: 6),
+                    child: ActionChip(
+                      label: Text(q),
+                      onPressed: () => _send(q),
                     ),
-                    onSubmitted: (_) => _send(),
                   ),
-                ),
-                IconButton(
-                  tooltip: 'ส่ง',
-                  icon: const Icon(Icons.send),
-                  onPressed: _sending ? null : _send,
-                ),
               ],
             ),
           ),
+        _Composer(
+          controller: _input,
+          sending: _sending,
+          onSend: () => _send(),
         ),
       ],
     );
   }
+}
+
+/// Rounded input with a dark round send button (reference chat composer).
+class _Composer extends StatelessWidget {
+  const _Composer({
+    required this.controller,
+    required this.sending,
+    required this.onSend,
+  });
+
+  final TextEditingController controller;
+  final bool sending;
+  final VoidCallback onSend;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+    child: Row(
+      children: [
+        Expanded(
+          child: TextField(
+            key: const Key('chat-input'),
+            controller: controller,
+            minLines: 1,
+            maxLines: 4,
+            maxLength: 1000,
+            decoration: const InputDecoration(
+              hintText: 'พิมพ์ตอบ หรือถามเรื่องเงินและงาน',
+              counterText: '',
+            ),
+            onSubmitted: (_) => onSend(),
+          ),
+        ),
+        const SizedBox(width: 10),
+        SizedBox(
+          width: 52,
+          height: 52,
+          child: IconButton.filled(
+            tooltip: 'ส่ง',
+            style: IconButton.styleFrom(
+              backgroundColor: Tr.cta,
+              foregroundColor: Colors.white,
+            ),
+            icon: const Icon(Icons.send),
+            onPressed: sending ? null : onSend,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _UserBubble extends StatelessWidget {
@@ -312,23 +432,31 @@ class _UserBubble extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerRight,
     child: Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      padding: const EdgeInsets.all(12),
-      constraints: const BoxConstraints(maxWidth: 320),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(12),
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      constraints: const BoxConstraints(maxWidth: 300),
+      decoration: const BoxDecoration(
+        color: Color(0xFF2350D2),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+          bottomLeft: Radius.circular(20),
+          bottomRight: Radius.circular(6),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Text(message.text),
+          Text(
+            message.text,
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+          ),
           if (message.maskedText != null &&
               message.maskedText != message.text) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Text(
               'ส่งให้ AI แบบปิดบังข้อมูลส่วนตัว: ${message.maskedText}',
-              style: Theme.of(context).textTheme.bodySmall,
+              style: const TextStyle(color: Color(0xFFDBE6FB), fontSize: 12),
             ),
           ],
         ],
@@ -355,15 +483,15 @@ class AssistantTurn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final status = aiStatusText(turn['aiStatus']);
     final tools = {
       for (final t in asMaps(turn['toolCalls']))
         if (toolText(t['tool']) case final s when s.isNotEmpty) s,
     };
-    final jobs = asMaps(
-      turn['opportunityLinks'],
-    ).where((l) => str(l['opportunityId']) != null).take(maxOpportunityRows).toList();
+    final jobs = asMaps(turn['opportunityLinks'])
+        .where((l) => str(l['opportunityId']) != null)
+        .take(maxOpportunityRows)
+        .toList();
     // Save actions shown inside a displayed row are not repeated below it.
     final linkedActions = {for (final l in jobs) ?str(l['actionId'])};
     final pending = [
@@ -372,64 +500,92 @@ class AssistantTurn extends StatelessWidget {
     ];
     final benefits = asMaps(turn['benefitLinks']);
     final search = asMap(turn['jobSearch']);
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.all(12),
-        constraints: const BoxConstraints(maxWidth: 360),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: theme.colorScheme.outlineVariant),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (status.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: StatusChip(
-                  status,
-                  color: turn['aiStatus'] == 'ok' ? null : Colors.brown,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Row(
+              children: [
+                const AppLogo(size: 30),
+                const SizedBox(width: 8),
+                const Text(
+                  'ทางรอด AI',
+                  style: TextStyle(
+                    color: Tr.muted,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
+                if (status.isNotEmpty) ...[
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: StatusChip(
+                      status,
+                      color: turn['aiStatus'] == 'ok' ? Tr.primary : Tr.warn,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(6),
+                topRight: Radius.circular(20),
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(20),
               ),
-            if (text.isNotEmpty) Text(text),
-            if (tools.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  'ใช้เครื่องมือ: ${tools.join(', ')}',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ),
-            if (search.isNotEmpty) _JobSearchChips(search: search),
-            for (final b in benefits) BenefitCard(link: b),
-            for (final j in jobs)
-              OpportunityRow(
-                link: j,
-                action: str(j['actionId']) == null
-                    ? null
-                    : actions[j['actionId']] ??
-                          const ActionState(ActionPhase.idle),
-                onSave: str(j['actionId']) == null
-                    ? null
-                    : () => onDecide(j['actionId'] as String, 'confirm'),
-              ),
-            for (final a in pending)
-              PendingActionTile(
-                action: a,
-                state:
-                    actions[a['id']] ?? const ActionState(ActionPhase.idle),
-                onDecide: (d) => onDecide(a['id'] as String, d),
-              ),
-            for (final p in asMaps(turn['planLinks']))
-              TextButton(
-                onPressed: () => AppScope.of(context).goTo(AppTab.plans),
-                child: Text('แผน: ${str(p['title']) ?? ''} ›'),
-              ),
-          ],
-        ),
+              boxShadow: Tr.cardShadow,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (text.isNotEmpty)
+                  Text(text, style: const TextStyle(fontSize: 16, height: 1.45)),
+                if (tools.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      'ใช้เครื่องมือ: ${tools.join(', ')}',
+                      style: const TextStyle(color: Tr.muted, fontSize: 12),
+                    ),
+                  ),
+                if (search.isNotEmpty) _JobSearchChips(search: search),
+                for (final b in benefits) BenefitCard(link: b),
+                for (final j in jobs)
+                  OpportunityRow(
+                    link: j,
+                    action: str(j['actionId']) == null
+                        ? null
+                        : actions[j['actionId']] ??
+                              const ActionState(ActionPhase.idle),
+                    onSave: str(j['actionId']) == null
+                        ? null
+                        : () => onDecide(j['actionId'] as String, 'confirm'),
+                  ),
+                for (final a in pending)
+                  PendingActionTile(
+                    action: a,
+                    state:
+                        actions[a['id']] ??
+                        const ActionState(ActionPhase.idle),
+                    onDecide: (d) => onDecide(a['id'] as String, d),
+                  ),
+                for (final p in asMaps(turn['planLinks']))
+                  TextButton(
+                    onPressed: () => AppScope.of(context).goTo(AppTab.plans),
+                    child: Text('แผน: ${str(p['title']) ?? ''} ›'),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -442,10 +598,7 @@ class _JobSearchChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final skills = {
-      ...asStrings(search['skills']),
-      ?str(search['skill']),
-    };
+    final skills = {...asStrings(search['skills']), ?str(search['skill'])};
     final labels = [
       if (str(search['district']) case final d?)
         'เขต $d${search['districtSource'] == 'profile' ? ' (จากโปรไฟล์)' : ''}',
@@ -458,16 +611,34 @@ class _JobSearchChips extends StatelessWidget {
     ];
     if (labels.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.only(top: 10),
       child: Wrap(
         spacing: 6,
-        runSpacing: 4,
-        children: [
-          for (final l in labels) StatusChip(l, color: Colors.teal),
-        ],
+        runSpacing: 6,
+        children: [for (final l in labels) Pill(l)],
       ),
     );
   }
+}
+
+/// Inner card inside a bot bubble (reference chat-03).
+class _InnerCard extends StatelessWidget {
+  const _InnerCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    margin: const EdgeInsets.only(top: 12),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: const Color(0xFFF8FAFD),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: Tr.line),
+    ),
+    child: child,
+  );
 }
 
 /// benefitLinks are leads to check, never confirmed entitlements.
@@ -480,45 +651,70 @@ class BenefitCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = str(link['moneyId']);
     final title = str(link['title']) ?? '';
-    return Card(
-      margin: const EdgeInsets.only(top: 8),
-      child: InkWell(
-        onTap: id == null
-            ? null
-            : () => pushScoped(
+    return _InnerCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              IconTile(asset: benefitAsset(link), size: 64),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        const StatusChip(
+                          'สิทธิที่ควรตรวจต่อ',
+                          color: Tr.warn,
+                        ),
+                        if (isMock(link['dataStatus'])) const MockBadge(),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${moneyStatusText(link['status'])} · ยอด: ${moneyAmountText(link['amount'])}',
+                      style: const TextStyle(
+                        color: Tr.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'ยังไม่ยืนยันสิทธิ ต้องตรวจเงื่อนไขกับหน่วยงาน',
+            style: TextStyle(fontSize: 12, color: Tr.muted),
+          ),
+          if (id != null) ...[
+            const SizedBox(height: 8),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(46),
+              ),
+              onPressed: () => pushScoped(
                 context,
                 MoneyDetailScreen(moneyId: id, title: title),
               ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Wrap(
-                spacing: 6,
-                runSpacing: 4,
-                children: [
-                  const StatusChip('สิทธิที่ควรตรวจต่อ', color: Colors.brown),
-                  if (isMock(link['dataStatus'])) const MockBadge(),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Text(title, style: Theme.of(context).textTheme.titleSmall),
-              Text(
-                '${moneyStatusText(link['status'])} · ยอด: ${moneyAmountText(link['amount'])}',
-              ),
-              const Text(
-                'ยังไม่ยืนยันสิทธิ ต้องตรวจเงื่อนไขกับหน่วยงาน',
-                style: TextStyle(fontSize: 12),
-              ),
-              if (id != null)
-                const Align(
-                  alignment: Alignment.centerRight,
-                  child: Text('ดูรายละเอียด ›'),
-                ),
-            ],
-          ),
-        ),
+              child: const Text('ดูรายละเอียด ›'),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -538,7 +734,6 @@ class OpportunityRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final id = link['opportunityId'] as String;
     final place = workModeText(link['workMode']) == 'ทำจากบ้าน'
         ? 'ทำจากบ้าน'
@@ -547,66 +742,99 @@ class OpportunityRow extends StatelessWidget {
     final checked = str(link['checkedAt']);
     final savedTaskId = str(link['savedTaskId']);
     final a = action;
-    return Card(
-      margin: const EdgeInsets.only(top: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    str(link['title']) ?? id,
-                    style: theme.textTheme.titleSmall,
-                  ),
+    return _InnerCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              IconTile(icon: jobIcon(link), size: 48),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      str(link['title']) ?? id,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (money != null)
+                      Text(
+                        'ค่าจ้างตามประกาศ: $money',
+                        style: const TextStyle(
+                          color: Tr.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        if (place != null)
+                          Text(
+                            place,
+                            style: const TextStyle(
+                              color: Tr.muted,
+                              fontSize: 13,
+                            ),
+                          ),
+                        if (isMock(link['dataStatus']))
+                          const MockBadge()
+                        else if (link['dataStatus'] == 'curated' &&
+                            checked != null)
+                          StatusChip('ตรวจแล้ว ${checked.split('T').first}'),
+                      ],
+                    ),
+                  ],
                 ),
-                if (isMock(link['dataStatus']))
-                  const MockBadge()
-                else if (link['dataStatus'] == 'curated' && checked != null)
-                  StatusChip('ตรวจแล้ว ${checked.split('T').first}'),
-              ],
-            ),
-            if (place != null) Text(place),
-            if (money != null) Text('ค่าจ้างตามประกาศ: $money'),
-            Wrap(
-              spacing: 4,
-              children: [
-                SourceButton(
-                  url: link['sourceUrl'],
-                  unavailable: link['sourceStatus'] == 'unavailable',
-                ),
-                TextButton(
-                  onPressed: () => pushScoped(
-                    context,
-                    OpportunityDetailScreen(opportunityId: id),
-                  ),
-                  child: const Text('ดูรายละเอียด'),
-                ),
-              ],
-            ),
-            if (savedTaskId != null && a?.phase != ActionPhase.done)
-              TextButton(
-                onPressed: () => AppScope.of(context).goTo(AppTab.plans),
-                child: const Text('บันทึกไว้แล้ว · ดูแผน ›'),
-              )
-            else if (a != null && onSave != null)
-              _ActionOutcome(
-                state: a,
-                confirmLabel: 'บันทึกเข้าแผน',
-                onConfirm: onSave!,
-                doneTab: AppTab.plans,
-                doneText: 'บันทึกในแผนของฉันแล้ว',
-                doneLink: 'ดูแผนของฉัน ›',
               ),
-          ],
-        ),
+            ],
+          ),
+          Wrap(
+            spacing: 4,
+            children: [
+              SourceButton(
+                url: link['sourceUrl'],
+                unavailable: link['sourceStatus'] == 'unavailable',
+              ),
+              TextButton(
+                onPressed: () => pushScoped(
+                  context,
+                  OpportunityDetailScreen(opportunityId: id),
+                ),
+                child: const Text('ดูรายละเอียด'),
+              ),
+            ],
+          ),
+          if (savedTaskId != null && a?.phase != ActionPhase.done)
+            TextButton.icon(
+              icon: const Icon(Icons.check_circle, color: Tr.ok, size: 18),
+              onPressed: () => AppScope.of(context).goTo(AppTab.plans),
+              label: const Text('บันทึกไว้แล้ว · ดูแผน ›'),
+            )
+          else if (a != null && onSave != null)
+            _ActionOutcome(
+              state: a,
+              confirmLabel: 'บันทึกเข้าแผน',
+              onConfirm: onSave!,
+              doneTab: AppTab.plans,
+              doneText: 'บันทึกในแผนของฉันแล้ว',
+              doneLink: 'ดูแผนของฉัน ›',
+            ),
+        ],
       ),
     );
   }
 }
 
+/// Confirmation card for a pending action. Nothing is written until the user
+/// presses confirm.
 class PendingActionTile extends StatelessWidget {
   const PendingActionTile({
     super.key,
@@ -622,34 +850,63 @@ class PendingActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final facts = action['tool'] == 'update_facts';
-    return Card(
-      margin: const EdgeInsets.only(top: 8),
-      color: const Color(0xFFF6F8FF),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              str(action['label']) ?? 'ยืนยันรายการนี้',
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            if (facts)
-              const Text(
-                'ยังไม่บันทึกจนกว่าคุณกดยืนยัน',
-                style: TextStyle(fontSize: 12),
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Tr.primaryLight,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                facts ? Icons.fact_check_outlined : Icons.bolt,
+                color: Tr.primary,
               ),
-            _ActionOutcome(
-              state: state,
-              confirmLabel: 'ยืนยัน',
-              onConfirm: () => onDecide('confirm'),
-              onReject: () => onDecide('reject'),
-              doneTab: facts ? AppTab.home : AppTab.plans,
-              doneText: facts ? 'บันทึกข้อมูลแล้ว' : 'บันทึกในแผนของฉันแล้ว',
-              doneLink: facts ? 'ดูที่หน้าแรก ›' : 'ดูแผนของฉัน ›',
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  str(action['label']) ?? 'ยืนยันรายการนี้',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (facts)
+            const Padding(
+              padding: EdgeInsets.only(top: 6),
+              child: Row(
+                children: [
+                  Icon(Icons.lock_outline, size: 15, color: Tr.muted),
+                  SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      'ยังไม่บันทึกจนกว่าคุณกดยืนยัน',
+                      style: TextStyle(fontSize: 12, color: Tr.muted),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ],
-        ),
+          const SizedBox(height: 6),
+          _ActionOutcome(
+            state: state,
+            confirmLabel: 'ยืนยัน',
+            onConfirm: () => onDecide('confirm'),
+            onReject: () => onDecide('reject'),
+            doneTab: facts ? AppTab.home : AppTab.plans,
+            doneText: facts ? 'บันทึกข้อมูลแล้ว' : 'บันทึกในแผนของฉันแล้ว',
+            doneLink: facts ? 'ดูที่หน้าแรก ›' : 'ดูแผนของฉัน ›',
+          ),
+        ],
       ),
     );
   }
@@ -678,9 +935,18 @@ class _ActionOutcome extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (state.phase) {
       case ActionPhase.done:
-        return Row(
+        return Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Flexible(child: Text(doneText)),
+            const Icon(Icons.check_circle, color: Tr.ok, size: 20),
+            const SizedBox(width: 6),
+            Text(
+              doneText,
+              style: const TextStyle(
+                color: Tr.ok,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             TextButton(
               onPressed: () => AppScope.of(context).goTo(doneTab),
               child: Text(doneLink),
@@ -688,11 +954,14 @@ class _ActionOutcome extends StatelessWidget {
           ],
         );
       case ActionPhase.rejected:
-        return const Text('ไม่ได้บันทึก ข้อมูลเดิมไม่เปลี่ยน');
+        return const Text(
+          'ไม่ได้บันทึก ข้อมูลเดิมไม่เปลี่ยน',
+          style: TextStyle(color: Tr.muted),
+        );
       case ActionPhase.failed:
         return Text(
           state.message ?? 'ทำรายการไม่ได้',
-          style: TextStyle(color: Theme.of(context).colorScheme.error),
+          style: const TextStyle(color: Tr.bad, fontWeight: FontWeight.w700),
         );
       case ActionPhase.idle:
       case ActionPhase.busy:
@@ -702,22 +971,30 @@ class _ActionOutcome extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (state.message != null)
-              Text(
-                state.message!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            Wrap(
-              spacing: 8,
-              children: [
-                FilledButton(
-                  onPressed: busy ? null : onConfirm,
-                  child: Text(busy ? 'กำลังบันทึก…' : confirmLabel),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  state.message!,
+                  style: const TextStyle(color: Tr.warn),
                 ),
-                if (onReject != null)
-                  OutlinedButton(
-                    onPressed: busy ? null : onReject,
-                    child: const Text('ไม่ใช่'),
+              ),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton(
+                    onPressed: busy ? null : onConfirm,
+                    child: Text(busy ? 'กำลังบันทึก…' : confirmLabel),
                   ),
+                ),
+                if (onReject != null) ...[
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: busy ? null : onReject,
+                      child: const Text('ไม่ใช่'),
+                    ),
+                  ),
+                ],
               ],
             ),
           ],

@@ -20,16 +20,13 @@ class StarterApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'ทางรอด',
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B4FD6)),
-      scaffoldBackgroundColor: const Color(0xFFF4F7FC),
-    ),
+    debugShowCheckedModeBanner: false,
+    theme: buildTheme(),
     home: AppRoot(openApi: openApi, openUrl: openUrl ?? openExternalUrl),
   );
 }
 
-enum _Stage { checking, offline, consent, persona, ready }
+enum _Stage { checking, offline, startup, ready }
 
 /// Consent → mock persona (with or without mock ThaID) → five tabs.
 class AppRoot extends StatefulWidget {
@@ -47,6 +44,7 @@ class _AppRootState extends State<AppRoot> {
   _Stage _stage = _Stage.checking;
   Object? _error;
   int _session = 0;
+  StartupResult? _startup;
 
   @override
   void initState() {
@@ -78,7 +76,7 @@ class _AppRootState extends State<AppRoot> {
           current.isNotEmpty &&
           consents['needsRenewal'] != true &&
           asMap(current['purposes'])['core'] == true;
-      setState(() => _stage = ok ? _Stage.ready : _Stage.consent);
+      setState(() => _stage = ok ? _Stage.ready : _Stage.startup);
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -91,7 +89,8 @@ class _AppRootState extends State<AppRoot> {
 
   void _restart({bool fromConsent = false}) => setState(() {
     _session++;
-    _stage = fromConsent ? _Stage.consent : _Stage.persona;
+    _startup = null;
+    _stage = _Stage.startup;
   });
 
   @override
@@ -99,36 +98,35 @@ class _AppRootState extends State<AppRoot> {
     final api = _api;
     switch (_stage) {
       case _Stage.checking:
-        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+        return const _Splash();
       case _Stage.offline:
-        return Scaffold(
-          appBar: AppBar(title: const Text('ทางรอด')),
-          body: ListView(
-            padding: const EdgeInsets.all(20),
+        return _Splash(
+          child: Column(
             children: [
-              const Text('เชื่อมต่อ API ไม่ได้'),
+              const Text(
+                'เชื่อมต่อ API ไม่ได้',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              ),
               if (_error != null) ErrorPanel(_error!),
-              Text(api?.baseUrl.origin ?? apiBaseUrl),
-              const SizedBox(height: 12),
-              OutlinedButton(
+              Text(
+                api?.baseUrl.origin ?? apiBaseUrl,
+                style: const TextStyle(color: Tr.muted),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
                 onPressed: _start,
                 child: const Text('ตรวจการเชื่อมต่อ'),
               ),
             ],
           ),
         );
-      case _Stage.consent:
-        return ConsentScreen(
-          key: ValueKey('consent-$_session'),
+      case _Stage.startup:
+        return StartupFlow(
+          key: ValueKey('startup-$_session'),
           api: api!,
-          onDone: () => setState(() => _stage = _Stage.persona),
-        );
-      case _Stage.persona:
-        return PersonaScreen(
-          key: ValueKey('persona-$_session'),
-          api: api!,
-          onDone: () => setState(() {
+          onDone: (result) => setState(() {
             _session++;
+            _startup = result;
             _stage = _Stage.ready;
           }),
         );
@@ -138,9 +136,55 @@ class _AppRootState extends State<AppRoot> {
           api: api!,
           openUrl: widget.openUrl,
           restart: _restart,
+          startup: _startup,
         );
     }
   }
+}
+
+/// Logo in the middle of the page while loading (reference task1-01).
+class _Splash extends StatelessWidget {
+  const _Splash({this.child});
+
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    body: SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const AppLogo(size: 112),
+              const SizedBox(height: 16),
+              const Text(
+                'ทางรอด',
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w700,
+                  color: Tr.primaryDark,
+                ),
+              ),
+              const Text(
+                'หาเงินที่ควรได้ และงานใกล้บ้าน',
+                style: TextStyle(color: Tr.muted),
+              ),
+              const SizedBox(height: 28),
+              child ??
+                  const SizedBox(
+                    width: 28,
+                    height: 28,
+                    child: CircularProgressIndicator(strokeWidth: 3),
+                  ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class AppShell extends StatefulWidget {
@@ -149,26 +193,59 @@ class AppShell extends StatefulWidget {
     required this.api,
     required this.openUrl,
     required this.restart,
+    this.startup,
   });
 
   final Api api;
   final UrlOpener openUrl;
   final void Function({bool fromConsent}) restart;
 
+  /// Set right after onboarding: open โอกาส and say what was found
+  /// (reference finishMockStartup).
+  final StartupResult? startup;
+
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> {
-  AppTab _tab = AppTab.home;
+  late AppTab _tab = widget.startup == null ? AppTab.home : AppTab.opportunities;
   final Map<AppTab, int> _visits = {for (final t in AppTab.values) t: 0};
-  final Set<AppTab> _opened = {AppTab.home};
+  late final Set<AppTab> _opened = {AppTab.home, _tab};
+  final _chatDraft = ValueNotifier<String?>(null);
+
+  @override
+  void initState() {
+    super.initState();
+    final s = widget.startup;
+    if (s == null || s.found == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            s.found! > 0
+                ? 'ประเมินแล้ว เจอ ${s.found} รายการที่ควรตรวจต่อ'
+                : 'ประเมินแล้ว ยังไม่เจอรายการที่ควรตรวจต่อ',
+          ),
+        ),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _chatDraft.dispose();
+    super.dispose();
+  }
 
   void _goTo(AppTab tab) => setState(() {
     _tab = tab;
     _opened.add(tab);
     // Home and plans re-read the API on every visit to show confirmed data.
-    if (tab == AppTab.home || tab == AppTab.plans) _visits[tab] = _visits[tab]! + 1;
+    if (tab == AppTab.home || tab == AppTab.plans) {
+      _visits[tab] = _visits[tab]! + 1;
+    }
   });
 
   Widget _page(AppTab tab) {
@@ -189,21 +266,28 @@ class _AppShellState extends State<AppShell> {
     openUrl: widget.openUrl,
     goTo: _goTo,
     restart: widget.restart,
+    chatDraft: _chatDraft,
     child: Scaffold(
-      appBar: AppBar(title: Text('ทางรอด · ${_tab.label}')),
-      body: SafeArea(
-        child: IndexedStack(
-          index: _tab.index,
-          children: [for (final t in AppTab.values) _page(t)],
-        ),
+      body: IndexedStack(
+        index: _tab.index,
+        children: [for (final t in AppTab.values) _page(t)],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab.index,
-        onDestinationSelected: (value) => _goTo(AppTab.values[value]),
-        destinations: [
-          for (final tab in AppTab.values)
-            NavigationDestination(icon: Icon(tab.icon), label: tab.label),
-        ],
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: Tr.line)),
+        ),
+        child: NavigationBar(
+          selectedIndex: _tab.index,
+          onDestinationSelected: (value) => _goTo(AppTab.values[value]),
+          destinations: [
+            for (final tab in AppTab.values)
+              NavigationDestination(
+                icon: Icon(tab.icon),
+                selectedIcon: Icon(tab.selectedIcon),
+                label: tab.label,
+              ),
+          ],
+        ),
       ),
     ),
   );

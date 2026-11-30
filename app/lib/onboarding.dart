@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
@@ -5,248 +7,694 @@ import 'common.dart';
 
 const demoPersonaId = 'minburi-mother';
 
-/// GET /v1/privacy/notice then POST /v1/me/consents, one purpose at a time.
-class ConsentScreen extends StatefulWidget {
-  const ConsentScreen({super.key, required this.api, required this.onDone});
+/// The four services of the reference onboarding (index.html MOCK_SOURCES),
+/// in the same order. `field` is the DemoSourceSummary field the API sends
+/// for that service; only what the API returns is shown.
+class MockSource {
+  const MockSource(this.id, this.name, this.summary, this.logo, this.field);
 
-  final Api api;
-  final VoidCallback onDone;
-
-  @override
-  State<ConsentScreen> createState() => _ConsentScreenState();
+  final String id;
+  final String name;
+  final String summary;
+  final String logo;
+  final String field;
 }
 
-class _ConsentScreenState extends State<ConsentScreen> {
-  late Future<Map<String, dynamic>> _notice = widget.api.get(
-    '/v1/privacy/notice',
-  );
-  final Map<String, bool> _chosen = {};
-  bool _age = false;
-  bool _sending = false;
-  String? _error;
+const mockSources = [
+  MockSource(
+    'thaid',
+    'ThaID',
+    'ชื่อ อายุ และเขตตามทะเบียนบ้าน',
+    'assets/thang-rot/thaid.png',
+    'identity',
+  ),
+  MockSource(
+    'tangRat',
+    'ทางรัฐ',
+    'สถานะบัตรคนพิการและสวัสดิการ',
+    'assets/thang-rot/thangrat.png',
+    'disabilityCard',
+  ),
+  MockSource(
+    'socialSecurity',
+    'ประกันสังคม (SSO+)',
+    'มาตราประกันสังคมและประวัติส่งเงินสมทบ',
+    'assets/thang-rot/sso-plus.png',
+    'ss33',
+  ),
+  MockSource(
+    'dMyTax',
+    'D-MyTax',
+    'ปีภาษีและภาษีหัก ณ ที่จ่าย',
+    'assets/thang-rot/d-mytax.png',
+    'taxWithheld',
+  ),
+];
 
-  Future<void> _submit(Map<String, dynamic> notice) async {
+const _previewLabels = {
+  'name': 'ชื่อ-นามสกุล',
+  'age': 'อายุ',
+  'district': 'เขตตามทะเบียนบ้าน',
+};
+
+/// Result of onboarding, read by the shell to open the first tab.
+class StartupResult {
+  const StartupResult({required this.connected, required this.found});
+
+  final int connected;
+  final int? found;
+}
+
+enum _Phase { splash, source, ready, assessing }
+
+/// Reference onboarding (index.html openStartup → openNextMockSource →
+/// openFinalStartup → finishMockStartup):
+/// splash, one page per service, "พร้อมเริ่มใช้งาน" with the terms, then
+/// "กำลังประเมินสิทธิ์และรายได้". Writes happen only after the user accepts:
+/// POST /v1/me/consents, then POST /v1/demo/personas/{id}?sources=...
+class StartupFlow extends StatefulWidget {
+  const StartupFlow({super.key, required this.api, required this.onDone});
+
+  final Api api;
+  final void Function(StartupResult result) onDone;
+
+  @override
+  State<StartupFlow> createState() => _StartupFlowState();
+}
+
+class _StartupFlowState extends State<StartupFlow> {
+  _Phase _phase = _Phase.splash;
+  final List<bool> _choices = [];
+  late final Future<Map<String, dynamic>> _preview = tracked(
+    widget.api.get('/v1/demo/personas/$demoPersonaId'),
+  );
+  late final Future<Map<String, dynamic>> _notice = tracked(
+    widget.api.get('/v1/privacy/notice'),
+  );
+  bool _connecting = false;
+  bool _connected = false;
+  bool _terms = false;
+  bool _ai = false;
+  String? _error;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(milliseconds: 1200), () {
+      if (mounted) setState(() => _phase = _Phase.source);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  MockSource? get _source =>
+      _choices.length < mockSources.length ? mockSources[_choices.length] : null;
+
+  void _choose(bool connect) {
     setState(() {
-      _sending = true;
+      _choices.add(connect);
+      _connecting = false;
+      _connected = false;
+      if (_choices.length == mockSources.length) _phase = _Phase.ready;
+    });
+  }
+
+  void _skipAll() => setState(() {
+    while (_choices.length < mockSources.length) {
+      _choices.add(false);
+    }
+    _phase = _Phase.ready;
+  });
+
+  void _back() => setState(() {
+    if (_choices.isEmpty) return;
+    _choices.removeLast();
+    _phase = _Phase.source;
+  });
+
+  /// Ring fills, then a check, then the next service (reference
+  /// connectMockSource). Nothing is written yet.
+  void _connect() {
+    setState(() => _connecting = true);
+    _timer = Timer(const Duration(milliseconds: 950), () {
+      if (!mounted) return;
+      setState(() => _connected = true);
+      _timer = Timer(const Duration(milliseconds: 450), () {
+        if (mounted) _choose(true);
+      });
+    });
+  }
+
+  Future<void> _start(Map<String, dynamic> notice) async {
+    setState(() {
+      _phase = _Phase.assessing;
       _error = null;
     });
+    final sources = [
+      for (final (i, s) in mockSources.indexed)
+        if (_choices[i]) s.id,
+    ];
     try {
       await widget.api.send(
         'POST',
         '/v1/me/consents',
         body: {
           'noticeVersion': notice['version'],
-          'ageConfirmed': _age,
+          'ageConfirmed': true,
           'purposes': {
             for (final p in asMaps(notice['purposes']))
-              p['id'] as String: _chosen[p['id']] == true,
+              p['id'] as String: switch (p['id']) {
+                'core' => true,
+                'ai' => _ai,
+                'gov' => sources.isNotEmpty,
+                _ => false,
+              },
           },
         },
       );
-      widget.onDone();
+      await widget.api.send(
+        'POST',
+        '/v1/demo/personas/$demoPersonaId?sources=${sources.join(',')}',
+      );
+      int? found;
+      try {
+        final money = await widget.api.get('/v1/money');
+        found = asMaps(money['items'])
+            .where((i) => ['likely', 'verified', 'check'].contains(i['status']))
+            .length;
+      } catch (_) {
+        found = null;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      widget.onDone(StartupResult(connected: sources.length, found: found));
     } on ApiException catch (e) {
-      setState(() => _error = e.message);
-    } finally {
-      if (mounted) setState(() => _sending = false);
+      if (mounted) {
+        setState(() {
+          _error = e.message;
+          _phase = _Phase.ready;
+        });
+      }
     }
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('ความยินยอม')),
-    body: FutureBuilder<Map<String, dynamic>>(
-      future: _notice,
-      builder: (context, snap) {
-        if (snap.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snap.hasError) {
-          return ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              ErrorPanel(
-                snap.error!,
-                onRetry: () => setState(
-                  () => _notice = widget.api.get('/v1/privacy/notice'),
+  Widget build(BuildContext context) => switch (_phase) {
+    _Phase.splash => const _Splash(),
+    _Phase.assessing => const _Splash(status: 'กำลังประเมินสิทธิ์และรายได้'),
+    _Phase.source => _sourcePage(_source!),
+    _Phase.ready => _readyPage(),
+  };
+
+  Widget _steps(int current, {bool all = false}) => Row(
+    children: [
+      for (var i = 0; i < mockSources.length; i++)
+        Expanded(
+          child: Container(
+            height: 5,
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            decoration: BoxDecoration(
+              color: all || i <= current ? Tr.primary : Tr.line,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  Widget _frame({
+    required Widget top,
+    required String title,
+    required String lead,
+    required List<Widget> body,
+    required List<Widget> foot,
+  }) => Scaffold(
+    body: SafeArea(
+      child: Column(
+        children: [
+          Padding(padding: const EdgeInsets.fromLTRB(8, 8, 8, 0), child: top),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
                 ),
+                const SizedBox(height: 10),
+                Text(
+                  lead,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: Tr.muted,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                ...body,
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, w) in foot.indexed) ...[
+                  if (i > 0) const SizedBox(height: 10),
+                  w,
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _sourcePage(MockSource source) {
+    final step = _choices.length;
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _preview,
+      builder: (context, snap) {
+        final rows = _rowsFor(source, snap.data);
+        final hasData = rows.isNotEmpty;
+        final busy = _connecting;
+        return _frame(
+          top: Row(
+            children: [
+              IconButton(
+                tooltip: 'ย้อนกลับ',
+                onPressed: step == 0 || busy ? null : _back,
+                icon: const Icon(Icons.arrow_back),
+              ),
+              Expanded(child: _steps(step)),
+              TextButton(
+                onPressed: busy ? null : _skipAll,
+                child: const Text('ข้าม'),
               ),
             ],
-          );
-        }
-        final notice = snap.requireData;
-        final purposes = asMaps(notice['purposes']);
-        final requiredOk = purposes
-            .where((p) => p['required'] == true)
-            .every((p) => _chosen[p['id']] == true);
-        return ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Text(
-              'ทางรอดใช้ข้อมูลของคุณตามวัตถุประสงค์ที่เลือกเท่านั้น',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            if (str(notice['note']) case final note?)
-              Text(note, style: Theme.of(context).textTheme.bodySmall),
-            for (final s in asMaps(notice['sections']))
-              ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text(str(s['title']) ?? ''),
-                children: [Text(str(s['text']) ?? '')],
+          ),
+          title: 'เชื่อมต่อ ${source.name}',
+          lead:
+              'ทางรอดจะใช้${source.summary} จาก ${source.name} '
+              'เพื่อประเมินสิทธิ์และรายได้ของคุณ',
+          body: [
+            Center(
+              child: _Ring(
+                logo: source.logo,
+                busy: busy,
+                done: _connected,
               ),
-            const SectionTitle('เลือกวัตถุประสงค์'),
-            for (final p in purposes)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                value: _chosen[p['id']] == true,
-                onChanged: (v) => setState(() => _chosen[p['id']] = v == true),
-                title: Text(
-                  '${str(p['title']) ?? p['id']}${p['required'] == true ? ' (จำเป็น)' : ''}',
+            ),
+            const SizedBox(height: 10),
+            Center(
+              child: Text(
+                _connected
+                    ? 'เชื่อม ${source.name} แล้ว'
+                    : busy
+                    ? 'กำลังเชื่อมต่อ ${source.name}…'
+                    : '',
+                style: const TextStyle(
+                  color: Tr.primary,
+                  fontWeight: FontWeight.w700,
                 ),
-                subtitle: Text(str(p['description']) ?? ''),
               ),
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _age,
-              onChanged: (v) => setState(() => _age = v == true),
-              title: const Text('อายุ 20 ปีขึ้นไป หรือผู้ปกครองยินยอมแล้ว'),
             ),
-            if (_error != null)
-              Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+            const SizedBox(height: 14),
+            if (snap.connectionState != ConnectionState.done)
+              const LinearProgressIndicator()
+            else if (snap.hasError)
+              ErrorPanel(snap.error!)
+            else
+              _DataCard(
+                rows: rows,
+                mock: isMock(snap.data?['dataStatus']),
+                empty: 'ผู้ใช้ตัวอย่างนี้ไม่มีข้อมูลจำลองจาก ${source.name}',
               ),
-            const SizedBox(height: 12),
+          ],
+          foot: [
             FilledButton(
-              onPressed: _sending || !_age || !requiredOk
-                  ? null
-                  : () => _submit(notice),
-              child: const Text('ยินยอมและไปต่อ'),
+              style: FilledButton.styleFrom(
+                backgroundColor: Tr.primary,
+                minimumSize: const Size.fromHeight(56),
+              ),
+              onPressed: busy || !hasData ? null : _connect,
+              child: Text(hasData ? 'เชื่อมต่อข้อมูลจำลอง' : 'ไม่มีข้อมูลจำลอง'),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(
+                backgroundColor: Tr.primaryLight,
+                foregroundColor: Tr.primary,
+                minimumSize: const Size.fromHeight(56),
+                shape: const StadiumBorder(),
+              ),
+              onPressed: busy ? null : () => _choose(false),
+              child: const Text('ไว้ภายหลัง'),
             ),
           ],
         );
       },
+    );
+  }
+
+  /// Rows only from what the API returned for this service.
+  List<(String, String)> _rowsFor(MockSource s, Map<String, dynamic>? data) {
+    if (data == null) return const [];
+    final summary = asMaps(
+      data['sources'],
+    ).where((x) => x['field'] == s.field).firstOrNull;
+    final rows = <(String, String)>[];
+    final preview = asMap(summary?['preview']);
+    for (final e in preview.entries) {
+      if (str(e.value) case final v?) {
+        rows.add((_previewLabels[e.key] ?? e.key, v));
+      }
+    }
+    if (s.field == 'identity' && rows.isEmpty) {
+      final identity = asMap(data['identity']);
+      final claims = asMap(identity['claims']);
+      final derived = asMap(identity['derived']);
+      if (str(claims['name']) case final v?) rows.add(('ชื่อ-นามสกุล', v));
+      if (derived['age'] is num) rows.add(('อายุ', '${derived['age']} ปี'));
+      if (str(derived['district']) case final v?) {
+        rows.add(('เขตตามทะเบียนบ้าน', v));
+      }
+    }
+    if (rows.isEmpty && summary != null) {
+      if (str(summary['value']) case final v?) {
+        rows.add((str(summary['label']) ?? s.name, v));
+      }
+    }
+    return rows;
+  }
+
+  Widget _readyPage() {
+    final n = _choices.where((c) => c).length;
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _notice,
+      builder: (context, snap) {
+        final notice = snap.data;
+        final aiPurpose = asMaps(
+          notice?['purposes'],
+        ).where((p) => p['id'] == 'ai').firstOrNull;
+        return _frame(
+          top: Row(
+            children: [
+              IconButton(
+                tooltip: 'ย้อนกลับ',
+                onPressed: _back,
+                icon: const Icon(Icons.arrow_back),
+              ),
+              Expanded(child: _steps(mockSources.length, all: true)),
+              const SizedBox(width: 48),
+            ],
+          ),
+          title: 'พร้อมเริ่มใช้งาน',
+          lead: n > 0
+              ? 'เชื่อมแล้ว $n จาก ${mockSources.length} บริการ ทางรอดจะประเมินสิทธิ์และรายได้จากข้อมูลนี้'
+              : 'ยังไม่ได้เชื่อมบริการ ใช้งานได้เลย และเชื่อมทีหลังได้ที่หน้าบัญชี',
+          body: [
+            const Center(child: AppLogo(size: 96)),
+            const SizedBox(height: 18),
+            TrCard(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              child: Column(
+                children: [
+                  for (final (i, s) in mockSources.indexed) ...[
+                    if (i > 0) const Divider(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        children: [
+                          _SourceLogo(s.logo, size: 36),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              s.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          _choices.length > i && _choices[i]
+                              ? const Pill.ok('เชื่อมแล้ว')
+                              : const Text(
+                                  'ไว้ภายหลัง',
+                                  style: TextStyle(color: Tr.muted),
+                                ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (n > 0)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 8),
+                child: Row(
+                  children: [
+                    MockBadge(),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'ข้อมูลจากบริการเป็นข้อมูลจำลอง ไม่ได้เชื่อมระบบจริง',
+                        style: TextStyle(color: Tr.muted, fontSize: 13),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (aiPurpose != null)
+              TrCard(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: SwitchListTile(
+                  value: _ai,
+                  onChanged: (v) => setState(() => _ai = v),
+                  title: Text(
+                    str(aiPurpose['title']) ?? 'ให้ AI ช่วยวิเคราะห์',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(str(aiPurpose['description']) ?? ''),
+                ),
+              ),
+            if (snap.hasError) ErrorPanel(snap.error!),
+            if (_error != null) ...[
+              ErrorPanel(_error!),
+              TextButton(
+                onPressed: () =>
+                    widget.onDone(const StartupResult(connected: 0, found: null)),
+                child: const Text('ข้ามไปก่อน (ไม่มีข้อมูลตัวอย่าง)'),
+              ),
+            ],
+          ],
+          foot: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Checkbox(
+                  key: const Key('start-terms'),
+                  value: _terms,
+                  onChanged: (v) => setState(() => _terms = v == true),
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => setState(() => _terms = !_terms),
+                    child: Text.rich(
+                      TextSpan(
+                        text: 'ฉันอายุ 20 ปีขึ้นไป และเมื่อเริ่มใช้งาน ฉันยอมรับ',
+                        children: [
+                          TextSpan(
+                            text: ' เงื่อนไขการใช้บริการและประกาศความเป็นส่วนตัว',
+                            style: const TextStyle(
+                              decoration: TextDecoration.underline,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            mouseCursor: SystemMouseCursors.click,
+                            recognizer: null,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (notice != null)
+              TextButton(
+                onPressed: () => _showNotice(context, notice),
+                child: const Text('อ่านประกาศความเป็นส่วนตัว'),
+              ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Tr.primary,
+                minimumSize: const Size.fromHeight(56),
+              ),
+              onPressed: _terms && notice != null ? () => _start(notice) : null,
+              child: const Text('เริ่มใช้งาน'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+void _showNotice(BuildContext context, Map<String, dynamic> notice) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          children: [
+            const Text(
+              'ประกาศความเป็นส่วนตัว',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+            ),
+            if (str(notice['note']) case final n?)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Pill(n, fg: Tr.warn, bg: Tr.warnBg),
+              ),
+            for (final s in asMaps(notice['sections'])) ...[
+              const SizedBox(height: 10),
+              Text(
+                str(s['title']) ?? '',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              Text(str(s['text']) ?? ''),
+            ],
+          ],
+        ),
+      ),
+    );
+
+class _SourceLogo extends StatelessWidget {
+  const _SourceLogo(this.asset, {this.size = 140});
+
+  final String asset;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ClipOval(
+    child: Container(
+      width: size,
+      height: size,
+      color: Colors.white,
+      child: Image.asset(
+        asset,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) =>
+            Icon(Icons.badge_outlined, size: size * .5, color: Tr.primary),
+      ),
     ),
   );
 }
 
-/// Preview the synthetic persona, then load it with or without mock ThaID.
-/// GET /v1/demo/personas/{id}?sources=thaid previews without writing;
-/// POST loads it (`sources=thaid` links mock ThaID, `sources=` skips it).
-class PersonaScreen extends StatefulWidget {
-  const PersonaScreen({super.key, required this.api, required this.onDone});
+/// Logo inside a ring that fills while "connecting" (reference .cn-ring).
+class _Ring extends StatelessWidget {
+  const _Ring({required this.logo, required this.busy, required this.done});
 
-  final Api api;
-  final VoidCallback onDone;
-
-  @override
-  State<PersonaScreen> createState() => _PersonaScreenState();
-}
-
-class _PersonaScreenState extends State<PersonaScreen> {
-  late Future<Map<String, dynamic>> _preview = _fetch();
-  bool _loading = false;
-  String? _error;
-  Map<String, dynamic>? _result;
-
-  Future<Map<String, dynamic>> _fetch() =>
-      widget.api.get('/v1/demo/personas/$demoPersonaId?sources=thaid');
-
-  Future<void> _load({required bool thaid}) async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final result = await widget.api.send(
-        'POST',
-        '/v1/demo/personas/$demoPersonaId?sources=${thaid ? 'thaid' : ''}',
-      );
-      setState(() => _result = result);
-    } on ApiException catch (e) {
-      setState(() => _error = e.message);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
+  final String logo;
+  final bool busy;
+  final bool done;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('เลือกผู้ใช้ตัวอย่าง')),
-    body: ListView(
-      padding: const EdgeInsets.all(20),
+  Widget build(BuildContext context) => SizedBox(
+    width: 176,
+    height: 176,
+    child: Stack(
+      alignment: Alignment.center,
       children: [
-        FutureBuilder<Map<String, dynamic>>(
-          future: _preview,
-          builder: (context, snap) {
-            if (snap.connectionState != ConnectionState.done) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (snap.hasError) {
-              return ErrorPanel(
-                snap.error!,
-                onRetry: () => setState(() => _preview = _fetch()),
-              );
-            }
-            return _PersonaCard(data: snap.requireData);
-          },
-        ),
-        const SizedBox(height: 12),
-        if (_result == null) ...[
-          FilledButton.icon(
-            icon: const Icon(Icons.verified_user_outlined),
-            onPressed: _loading ? null : () => _load(thaid: true),
-            label: const Text('เชื่อม ThaID จำลองและใช้ผู้ใช้นี้'),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: _loading ? null : () => _load(thaid: false),
-            child: const Text('ข้าม ThaID ใช้ผู้ใช้นี้โดยไม่เชื่อม'),
-          ),
-          const SizedBox(height: 4),
-          const Text(
-            'ThaID ในเดโมเป็นข้อมูลสมมติ ไม่ได้เชื่อมระบบจริง',
-            style: TextStyle(fontSize: 12),
-          ),
-        ] else ...[
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Expanded(child: Text('โหลดผู้ใช้ตัวอย่างแล้ว')),
-                      if (isMock(_result!['dataStatus'])) const MockBadge(),
-                    ],
-                  ),
-                  if (str(_result!['label']) case final label?) Text(label),
-                  if (asMap(_result!['identity']).isNotEmpty)
-                    Text(
-                      'เชื่อม ThaID จำลอง: '
-                      '${str(asMap(asMap(_result!['identity'])['claims'])['name']) ?? ''} '
-                      '${str(asMap(_result!['identity'])['pidMasked']) ?? ''}',
-                    )
-                  else
-                    const Text('ไม่ได้เชื่อม ThaID'),
-                ],
-              ),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: busy || done ? 1 : 0),
+          duration: const Duration(milliseconds: 900),
+          builder: (context, v, _) => SizedBox(
+            width: 176,
+            height: 176,
+            child: CircularProgressIndicator(
+              value: v,
+              strokeWidth: 7,
+              backgroundColor: Tr.line,
+              color: done ? Tr.ok : Tr.primary,
             ),
           ),
-          FilledButton(
-            onPressed: widget.onDone,
-            child: const Text('เริ่มใช้งาน'),
+        ),
+        _SourceLogo(logo, size: 140),
+        if (done)
+          const Positioned(
+            right: 8,
+            bottom: 8,
+            child: CircleAvatar(
+              radius: 20,
+              backgroundColor: Tr.ok,
+              child: Icon(Icons.check, color: Colors.white),
+            ),
           ),
-        ],
-        if (_error != null) ...[
-          const SizedBox(height: 8),
-          Text(
-            _error!,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
+      ],
+    ),
+  );
+}
+
+class _DataCard extends StatelessWidget {
+  const _DataCard({
+    required this.rows,
+    required this.mock,
+    required this.empty,
+  });
+
+  final List<(String, String)> rows;
+  final bool mock;
+  final String empty;
+
+  @override
+  Widget build(BuildContext context) => TrCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'ข้อมูลจากระบบ',
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+              ),
+            ),
+            if (mock) const MockBadge(),
+          ],
+        ),
+        if (rows.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(empty, style: const TextStyle(color: Tr.muted)),
           ),
-          TextButton(
-            onPressed: widget.onDone,
-            child: const Text('ข้ามไปก่อน (ไม่มีข้อมูลตัวอย่าง)'),
+        for (final (label, value) in rows) ...[
+          const Divider(height: 20),
+          Row(
+            children: [
+              Expanded(
+                child: Text(label, style: const TextStyle(color: Tr.muted)),
+              ),
+              Flexible(
+                child: Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
           ),
         ],
       ],
@@ -254,44 +702,42 @@ class _PersonaScreenState extends State<PersonaScreen> {
   );
 }
 
-class _PersonaCard extends StatelessWidget {
-  const _PersonaCard({required this.data});
+/// Logo in the middle of the page (reference task1-01 and the assessing
+/// state of finishMockStartup).
+class _Splash extends StatelessWidget {
+  const _Splash({this.status});
 
-  final Map<String, dynamic> data;
+  final String? status;
 
   @override
-  Widget build(BuildContext context) {
-    final profile = asMap(data['profile']);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    str(profile['displayName']) ?? 'ผู้ใช้ตัวอย่าง',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-                if (isMock(data['dataStatus'])) const MockBadge(),
-              ],
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    body: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const AppLogo(size: 120),
+          const SizedBox(height: 16),
+          const Text(
+            'ทางรอด',
+            style: TextStyle(
+              fontSize: 30,
+              fontWeight: FontWeight.w700,
+              color: Tr.primaryDark,
             ),
-            if (str(profile['district']) case final d?) Text('เขต: $d'),
-            if (asStrings(profile['skills']).isNotEmpty)
-              Text('ทักษะ: ${asStrings(profile['skills']).join(', ')}'),
-            if (str(profile['hoursPerWeek']) case final h?)
-              Text('เวลาว่าง: $h ชม./สัปดาห์'),
-            for (final s in asMaps(data['sources']))
-              Text(
-                '${str(s['label']) ?? ''}: ${str(s['value']) ?? ''}',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+          ),
+          if (status != null) ...[
+            const SizedBox(height: 24),
+            const SizedBox(
+              width: 28,
+              height: 28,
+              child: CircularProgressIndicator(strokeWidth: 3),
+            ),
+            const SizedBox(height: 12),
+            Text(status!, style: const TextStyle(color: Tr.muted)),
           ],
-        ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

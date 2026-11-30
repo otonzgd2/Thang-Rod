@@ -2,23 +2,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'api.dart';
+import 'theme.dart';
+
+export 'theme.dart';
 
 typedef UrlOpener = Future<bool> Function(Uri uri);
 
 Future<bool> openExternalUrl(Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 
+/// Tab order and icons follow the reference icon list (house /
+/// message-circle / sparkles / clipboard-list / circle-user).
 enum AppTab {
-  home('หน้าแรก', Icons.home_outlined),
-  chat('คุยกับ AI', Icons.chat_bubble_outline),
-  opportunities('โอกาส', Icons.auto_awesome_outlined),
-  plans('แผนของฉัน', Icons.assignment_outlined),
-  account('บัญชี', Icons.account_circle_outlined);
+  home('หน้าแรก', Icons.home_outlined, Icons.home),
+  chat('คุยกับ AI', Icons.chat_bubble_outline, Icons.chat_bubble),
+  opportunities('โอกาส', Icons.auto_awesome_outlined, Icons.auto_awesome),
+  plans('แผนของฉัน', Icons.assignment_outlined, Icons.assignment),
+  account('บัญชี', Icons.account_circle_outlined, Icons.account_circle);
 
-  const AppTab(this.label, this.icon);
+  const AppTab(this.label, this.icon, this.selectedIcon);
 
   final String label;
   final IconData icon;
+  final IconData selectedIcon;
 }
 
 /// Shared services for every screen: the API client, the URL opener and tab
@@ -30,6 +36,7 @@ class AppScope extends InheritedWidget {
     required this.openUrl,
     required this.goTo,
     required this.restart,
+    required this.chatDraft,
     required super.child,
   });
 
@@ -39,6 +46,10 @@ class AppScope extends InheritedWidget {
 
   /// Returns to onboarding. `fromConsent` also asks for consent again.
   final void Function({bool fromConsent}) restart;
+
+  /// Text typed into the home "ถาม AI" box. The chat tab puts it in its input;
+  /// the user still presses send.
+  final ValueNotifier<String?> chatDraft;
 
   static AppScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!;
@@ -83,6 +94,7 @@ String errorText(Object error) => switch (error) {
   ApiException(status: 404, code: 'NOT_FOUND') =>
     'ยังไม่มีข้อมูลส่วนนี้จาก API (${error.message})',
   ApiException() => error.message,
+  final String s => s,
   _ => 'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง',
 };
 
@@ -111,10 +123,7 @@ String moneyAmountText(Object? amount) {
     'calc' => 'คำนวณจากที่คุณแจ้ง',
     _ => null,
   };
-  return [
-    '${_number(value)} $unit',
-    ?source,
-  ].join(' · ');
+  return ['${_number(value)} $unit', ?source].join(' · ');
 }
 
 /// Money on a listing (basis official/listing/none).
@@ -150,23 +159,26 @@ String workModeText(Object? mode) => switch (mode) {
   _ => '',
 };
 
+/// Mock disclosure pill (.pill in the reference mockups).
 class MockBadge extends StatelessWidget {
-  const MockBadge({super.key});
+  const MockBadge({super.key, this.onDark = false});
+
+  /// Higher contrast version for blue headers.
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
     decoration: BoxDecoration(
-      color: const Color(0xFFFFF1D6),
-      border: Border.all(color: const Color(0xFFB26A00)),
-      borderRadius: BorderRadius.circular(4),
+      color: onDark ? Colors.white : Tr.mockBg,
+      borderRadius: BorderRadius.circular(10),
     ),
     child: const Text(
       'DEMO / MOCK',
       style: TextStyle(
-        color: Color(0xFF7A4800),
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
+        color: Tr.mockFg,
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
       ),
     ),
   );
@@ -180,17 +192,65 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = color ?? Theme.of(context).colorScheme.primary;
+    final c = color ?? Tr.primary;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
         color: c.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(text, style: TextStyle(color: c, fontSize: 12)),
+      child: Text(
+        text,
+        style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w700),
+      ),
     );
   }
 }
+
+/// Status pill for a MoneyItem/benefitLink status. Never claims eligibility
+/// is confirmed unless the API says `verified`.
+Widget moneyStatusPill(Object? status) {
+  final text = moneyStatusText(status);
+  return switch (status) {
+    'verified' || 'likely' => Pill.ok(text),
+    'unlikely' => Pill.muted(text),
+    _ => Pill.warn(text),
+  };
+}
+
+/// Illustration from the reference set for a benefit. Picks by the id/title
+/// the API returns; unknown items use a generic government-aid picture.
+String benefitAsset(Map<String, dynamic> item) {
+  final key = '${item['moneyId'] ?? item['id'] ?? ''} ${item['title'] ?? ''}';
+  if (RegExp(r'flood|น้ำท่วม|อุทกภัย').hasMatch(key)) {
+    return 'assets/thang-rot/ref/icon_flooded.webp';
+  }
+  if (RegExp(r'senior|old_age|ผู้สูงอายุ').hasMatch(key)) {
+    return 'assets/thang-rot/ref/icon_senior.webp';
+  }
+  if (RegExp(r'low_income|welfare|บัตรสวัสดิการ|รายได้น้อย').hasMatch(key)) {
+    return 'assets/thang-rot/ref/icon_low_income.webp';
+  }
+  return 'assets/thang-rot/ref/icon_government_aid.webp';
+}
+
+/// Icon for a job by its skills/title (reference uses timer/briefcase).
+IconData jobIcon(Map<String, dynamic> item) {
+  final text = '${item['title'] ?? ''} ${asStrings(item['skills']).join(' ')}';
+  if (RegExp(r'ครัว|อาหาร|ทำอาหาร|cook').hasMatch(text)) {
+    return Icons.restaurant_outlined;
+  }
+  if (RegExp(r'แม่บ้าน|ทำความสะอาด|clean').hasMatch(text)) {
+    return Icons.cleaning_services_outlined;
+  }
+  if (RegExp(r'รายวัน|พาร์ต|part').hasMatch(text)) return Icons.timer_outlined;
+  return Icons.work_outline;
+}
+
+/// Marks a future's error as handled so a FutureBuilder that is built later
+/// (for example lower in a lazy list) still receives it without the error
+/// escaping as unhandled.
+Future<T> tracked<T>(Future<T> future) => future..ignore();
 
 /// A source link that launches only http/https and says plainly when the
 /// source cannot be opened.
@@ -216,7 +276,7 @@ class SourceButton extends StatelessWidget {
       );
     }
     return TextButton.icon(
-      icon: const Icon(Icons.open_in_new, size: 16),
+      icon: const Icon(Icons.north_east, size: 16),
       label: Text(label),
       onPressed: () async {
         final messenger = ScaffoldMessenger.maybeOf(context);
@@ -245,17 +305,43 @@ class ErrorPanel extends StatelessWidget {
   final VoidCallback? onRetry;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    margin: const EdgeInsets.symmetric(vertical: 6),
+    padding: const EdgeInsets.fromLTRB(14, 12, 8, 6),
+    decoration: BoxDecoration(
+      color: Tr.warnBg,
+      borderRadius: BorderRadius.circular(14),
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          errorText(error),
-          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              error is ApiException && (error as ApiException).status == 0
+                  ? Icons.wifi_off
+                  : Icons.error_outline,
+              size: 18,
+              color: Tr.warn,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                errorText(error),
+                style: const TextStyle(color: Tr.warn),
+              ),
+            ),
+          ],
         ),
         if (onRetry != null)
-          TextButton(onPressed: onRetry, child: const Text('ลองใหม่')),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(onPressed: onRetry, child: const Text('ลองใหม่')),
+          )
+        else
+          const SizedBox(height: 6),
       ],
     ),
   );
@@ -268,7 +354,10 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 16, bottom: 8),
-    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+    padding: const EdgeInsets.only(top: 18, bottom: 10),
+    child: Text(
+      text,
+      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+    ),
   );
 }
