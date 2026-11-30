@@ -1,0 +1,2 @@
+# Keep starter files byte-exact so STARTER-INVENTORY.json hashes match on every OS
+* -text
