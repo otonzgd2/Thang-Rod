@@ -26,7 +26,8 @@ function Run($label, [scriptblock]$block) {
 }
 
 $env:GIT_TERMINAL_PROMPT = '0'
-if ((git status --porcelain) -ne $null) { Log 'STOP: working tree has uncommitted changes. Commit or stash first.'; exit 1 }
+# Tracked changes only: untracked files (such as this report) do not block a merge.
+if ((git status --porcelain --untracked-files=no) -ne $null) { Log 'STOP: working tree has uncommitted changes. Commit or stash first.'; exit 1 }
 
 if (-not $NoMerge) {
   Run 'fetch' { git fetch origin } | Out-Null
