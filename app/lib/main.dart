@@ -18,11 +18,26 @@ class StarterApp extends StatelessWidget {
   final UrlOpener? openUrl;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'ทางรอด',
-    debugShowCheckedModeBanner: false,
-    theme: buildTheme(),
-    home: AppRoot(openApi: openApi, openUrl: openUrl ?? openExternalUrl),
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: largeText,
+    builder: (context, large, _) => MaterialApp(
+      title: 'ทางรอด',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      // Large text (account tab): scale every screen, on top of the phone setting.
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          data: media.copyWith(
+            textScaler: large
+                ? TextScaler.linear(media.textScaler.scale(1) * 1.3)
+                : media.textScaler,
+          ),
+          child: child!,
+        );
+      },
+      home: AppRoot(openApi: openApi, openUrl: openUrl ?? openExternalUrl),
+    ),
   );
 }
 

@@ -8,6 +8,9 @@ export 'theme.dart';
 
 typedef UrlOpener = Future<bool> Function(Uri uri);
 
+/// Large text switch from the account tab; StarterApp scales every screen by 1.3 when on.
+final largeText = ValueNotifier<bool>(false);
+
 Future<bool> openExternalUrl(Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 

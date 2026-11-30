@@ -1444,7 +1444,14 @@ class _AccountScreenState extends State<AccountScreen> {
     _notice ??= api
         .get('/v1/privacy/notice')
         .catchError((_) => <String, dynamic>{});
+    // Restore the saved large-text choice once for this device.
+    _settings ??= api.get('/v1/me/settings').then((s) {
+      if (s['largeText'] is bool) largeText.value = s['largeText'] as bool;
+      return s;
+    }).catchError((_) => <String, dynamic>{});
   }
+
+  Future<Map<String, dynamic>>? _settings;
 
   Future<String> _checkHealth() async {
     final result = await AppScope.of(context).api.get('/v1/health');
@@ -1549,6 +1556,30 @@ class _AccountScreenState extends State<AccountScreen> {
                       ],
                     );
                   },
+                ),
+              ),
+              const SectionHeader('การแสดงผล'),
+              TrCard(
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: largeText,
+                  builder: (context, large, _) => SwitchListTile(
+                    key: const Key('large-text'),
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.text_increase),
+                    title: const Text(
+                      'ตัวอักษรใหญ่',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text('ขยายตัวอักษรทุกหน้า'),
+                    value: large,
+                    onChanged: (v) {
+                      largeText.value = v;
+                      // Saved per device; the screen already changed, so a failed save is not shown.
+                      scope.api
+                          .send('PATCH', '/v1/me/settings', body: {'largeText': v})
+                          .catchError((_) => <String, dynamic>{});
+                    },
+                  ),
                 ),
               ),
               const SectionHeader('ความยินยอม'),
