@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'api.dart';
 import 'common.dart';
 import 'details.dart';
+import 'voice.dart';
+
+/// Device speech recognizer for the chat mic (Thai by default). Created on first use.
+final SpeechInput _speech = DeviceSpeechInput();
 
 const _chatTimeout = Duration(seconds: 45);
 const maxOpportunityRows = 3;
@@ -404,7 +408,9 @@ class _Composer extends StatelessWidget {
             onSubmitted: (_) => onSend(),
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 4),
+        MicButton(controller: controller, speech: _speech, enabled: !sending),
+        const SizedBox(width: 6),
         SizedBox(
           width: 52,
           height: 52,
