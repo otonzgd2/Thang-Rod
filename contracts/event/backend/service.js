@@ -407,7 +407,8 @@ function createService(deps) {
     const matched = catalogue.all().filter(item => item.mapGroup === 'job' && isOpen(item)
       && (!district || normalizeJobText(districtName(item.location.district)) === district)
       && (!filters.workMode || item.location.workMode === filters.workMode)
-      && (!shift || shiftOf(item) === shift)
+      // full-score-spec S1: a listing that does not state a shift stays in the result.
+      && (!shift || !shiftOf(item) || shiftOf(item) === shift)
       && (filters.kitchenOnly
         ? item.skills.some(kitchenSkill) && !item.skills.some(s => normalizeJobText(s) === normalizeJobText(HOUSEKEEPING_SKILL)) && !/แม่บ้าน/.test(item.title)
         : !skills.length || item.skills.some(s => skills.includes(normalizeJobText(s)))));

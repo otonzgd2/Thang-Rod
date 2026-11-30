@@ -58,10 +58,13 @@ test('searchJobs: the caller can widen explicitly by leaving the district out', 
 
 test('searchJobs: shift, workMode and shown IDs', async t => {
   const { ports } = setup(t);
-  const morning = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'morning' })).items;
-  assert.ok(morning.length > 0 && morning.every(i => /เช้า/.test(i.title + i.conditions.join(' '))));
-  const evening = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'evening' })).items;
-  assert.ok(evening.every(i => !morning.some(m => m.id === i.id)));
+  const text = i => i.title + i.conditions.join(' ');
+  const morning = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'morning', limit: 100 })).items;
+  assert.ok(morning.some(i => /เช้า/.test(text(i))), 'morning listings are found');
+  assert.ok(morning.some(i => !/เช้า|บ่าย|เย็น|ดึก|กลางคืน|หลังเลิกงาน/.test(text(i))), 'listings without a stated shift stay (S1)');
+  assert.ok(!morning.some(i => /ช่วงเย็น|กะเย็น/.test(text(i)) && !/เช้า/.test(text(i))), 'a listing for another shift is dropped');
+  const evening = (await ports.searchJobs({ district: 'มีนบุรี', shift: 'evening', limit: 100 })).items;
+  assert.ok(!evening.some(i => /ช่วงเช้า/.test(text(i)) && !/เย็น/.test(text(i))), 'evening drops morning-only listings');
   assert.deepEqual((await ports.searchJobs({ district: 'มีนบุรี', workMode: 'remote' })).items, []);
   const all = (await ports.searchJobs({ district: 'มีนบุรี', skills: ['ช่วยงานครัว'] })).items;
   const again = await ports.searchJobs({ district: 'มีนบุรี', skills: ['ช่วยงานครัว'], excludeIds: [all[0].id] });
