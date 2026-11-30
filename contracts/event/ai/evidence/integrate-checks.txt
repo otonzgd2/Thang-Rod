@@ -1,12 +1,19 @@
-﻿P1 integration 2026-11-30T12:21:27
+﻿P1 integration 2026-11-30T14:00:05
 
-HEAD 503aace on main
+HEAD 31eaad1 on main
 
 == preflight
 node : FAIL Starter files changed or missing: 
 contracts/fixtures/minburi-pitch-demo.json, 
 contracts/starter-server.cjs, START-HERE.md, 
-event-brief.md, Money-Anywhere-Event-Prompts.md
+event-brief.md, 
+app/android/app/src/main/AndroidManifest.xml, 
+app/android/gradle.properties, 
+app/lib/api.dart, app/lib/main.dart, 
+app/pubspec.lock, app/pubspec.yaml, 
+app/test/api_test.dart, 
+app/test/widget_test.dart, 
+Money-Anywhere-Event-Prompts.md
 At D:\Kiro\Thang-Rod\contracts\event\ai\integrat
 e.ps1:41 char:19
 + Run 'preflight' { node preflight-event.cjs } 
@@ -34,17 +41,22 @@ PASS aidlc doctor --offline --quiet
 64 passed, 3 warnings, 0 failed
 PASS adb devices
 List of devices attached
-CHECK Attach a USB device or start an emulator and retry before rehearsal.
+R5GL106JSXM	device
 exit=1
 
 == AI unit tests
 
-# tests 28
-# pass 28
+# tests 29
+# pass 29
 # fail 0
 exit=0
 
-API http://127.0.0.1:8080 up=True pid=54896
+== flutter analyze
+Analyzing app...                                                
+No issues found! (ran in 1.4s)
+exit=0
+
+API http://127.0.0.1:8080 up=True pid=41664
 
 == checker --starter
 PASS Health and core consent
