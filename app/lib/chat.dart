@@ -719,9 +719,83 @@ class BenefitCard extends StatelessWidget {
               ),
               child: const Text('ดูรายละเอียด ›'),
             ),
+            const SizedBox(height: 8),
+            _SaveBenefitButton(moneyId: id),
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Saves a benefit lead as a plan through POST /v1/tasks {moneyId}.
+/// The server returns the same task for a repeat save, so retrying is safe.
+class _SaveBenefitButton extends StatefulWidget {
+  const _SaveBenefitButton({required this.moneyId});
+
+  final String moneyId;
+
+  @override
+  State<_SaveBenefitButton> createState() => _SaveBenefitButtonState();
+}
+
+class _SaveBenefitButtonState extends State<_SaveBenefitButton> {
+  bool _busy = false;
+  bool _saved = false;
+  String? _error;
+
+  Future<void> _save() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await AppScope.of(context).api.send(
+        'POST',
+        '/v1/tasks',
+        body: {'moneyId': widget.moneyId},
+      );
+      _saved = true;
+    } on ApiException catch (e) {
+      _error = e.outcomeUnknown
+          ? 'ยังไม่ทราบผล ลองบันทึกอีกครั้งได้ ระบบจะไม่บันทึกซ้ำ'
+          : e.message;
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_saved) {
+      return TextButton(
+        key: Key('benefit-saved-${widget.moneyId}'),
+        onPressed: () => AppScope.of(context).goTo(AppTab.plans),
+        child: const Text('บันทึกในแผนของฉันแล้ว · ดูแผน ›'),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton(
+          key: Key('benefit-save-${widget.moneyId}'),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(46),
+          ),
+          onPressed: _busy ? null : _save,
+          child: Text(_busy ? 'กำลังบันทึก…' : 'บันทึกเข้าแผน'),
+        ),
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              _error!,
+              style: TextStyle(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.error,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
