@@ -193,7 +193,11 @@ const toNumber = s => Number(String(s).replace(/,/g, ''));
 function guardReply(reply, { allowedAmounts = [], pendingTools = [] } = {}) {
   const allowed = new Set(allowedAmounts.filter(Number.isFinite));
   const canSave = pendingTools.includes('create_task') || pendingTools.includes('update_facts');
-  return segments(reply).filter(part => {
+  const softened = reply
+    // Benefits are provisional until the agency confirms them.
+    .replace(/(คุณ)?มีสิทธิ์?ได้รับ/gu, 'สิทธิที่ควรตรวจต่อกับหน่วยงาน คือ')
+    .replace(/(คุณ)?จะได้(รับ)?เงิน/gu, 'อาจได้รับเงินหลังหน่วยงานตรวจ');
+  return segments(softened).filter(part => {
     if (/^\s*$/.test(part)) return true;
     if (/\d+(?:\.\d+)?\s*(%|เปอร์เซ็นต์|เปอร์เซน)/u.test(part)) return false;
     // A phrase that states a baht amount may only contain numbers from tool money fields,
@@ -205,7 +209,10 @@ function guardReply(reply, { allowedAmounts = [], pendingTools = [] } = {}) {
     if (/แจ้งเตือน|ตั้งเตือน|สมัครให้|ส่งใบสมัคร|บันทึกให้แล้ว|บันทึกเรียบร้อย|บันทึกไว้แล้ว/u.test(part)) return false;
     if (!canSave && /กด(ปุ่ม)?\s*(ยืนยัน|บันทึก)/u.test(part)) return false;
     return true;
-  }).join('').replace(/\n{3,}/g, '\n\n').trim();
+  }).join('')
+    // Drop list markers left empty after a phrase was removed.
+    .replace(/^[ \t]*(?:\d+[.)]|[-•])[ \t]*$/gmu, '')
+    .replace(/\n{3,}/g, '\n\n').trim();
 }
 
 module.exports = {

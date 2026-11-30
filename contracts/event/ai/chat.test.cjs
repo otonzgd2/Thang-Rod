@@ -348,6 +348,14 @@ test('provider timeout falls back to rules that still use the catalogue', async 
   assert.ok(r.reply.includes(r.opportunityLinks[0].title));
 });
 
+test('a "nothing found" line is replaced when the search has results', async () => {
+  const s = await setup({}, { script: () => ({ text: 'ไม่พบงานที่ตรงในเขตบางนา\nผู้ช่วยทำอาหารร้านข้าวแกง · เขตบางนา' }) });
+  const r = (await s.send('หางานแถวบางนา')).body;
+  assert.ok(r.jobSearch.resultCount > 0);
+  assert.doesNotMatch(r.reply, /ไม่พบ/);
+  assert.match(r.reply, new RegExp('^พบงานในเขตบางนา ' + r.jobSearch.resultCount + ' รายการ'));
+});
+
 test('no configured provider uses fallback_rules', async () => {
   const s = await setup({}, null);
   const r = (await s.send('หางานแถวบางนา')).body;
@@ -402,6 +410,9 @@ test('guardReply keeps tool amounts and removes unsupported ones', () => {
   assert.equal(T.guardReply('กดยืนยันเพื่อบันทึก', { pendingTools: [] }), '');
   assert.equal(T.guardReply('กดยืนยันเพื่อบันทึก', { pendingTools: ['create_task'] }), 'กดยืนยันเพื่อบันทึก');
   assert.equal(T.plainText('## หัวข้อ\n**ตัวหนา** [ลิงก์](https://x.test)'), 'หัวข้อ\nตัวหนา ลิงก์');
+  assert.equal(T.guardReply('งานดังนี้\n1. ก (400 บาท)\n2. ข (999 บาท)', { allowedAmounts: [400] }), 'งานดังนี้\n1. ก (400 บาท)', 'no empty list marker');
+  assert.doesNotMatch(T.guardReply('คุณมีสิทธิได้รับเงินช่วยเหลือ'), /คุณมีสิทธิได้รับ/);
+  assert.match(T.guardReply('คุณมีสิทธิได้รับเงินช่วยเหลือ'), /ควรตรวจต่อ/);
 });
 
 test('mask covers OTP, PIN, password, account and 13-digit ID', () => {

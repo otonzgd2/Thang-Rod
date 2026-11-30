@@ -10,7 +10,8 @@ const PITCH = require(join(__dirname, '..', '..', 'fixtures', 'minburi-pitch-dem
 const MOCK_NOTE = 'รายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง';
 const MOCK_LABEL = /DEMO\s*\/\s*MOCK/i;
 const MAX_LINKS = 3;
-const MODEL_CANDIDATES = 5;
+// The model sees exactly the rows that can become links, so every row it mentions is shown and priced.
+const MODEL_CANDIDATES = MAX_LINKS;
 const HISTORY_TURNS = 6;
 const MAX_TEXT = 1000;
 const SHIFT_TH = { morning: 'เช้า', afternoon: 'บ่าย', evening: 'เย็น', night: 'กลางคืน' };
@@ -192,6 +193,11 @@ function createChat(ports, options = {}) {
         pendingTools: turn.pending.map(a => a.tool)
       });
       if (job?.empty && !reply.includes(job.areaText)) reply = job.emptyText + (reply ? '\n' + reply : '');
+      // A "nothing found" line contradicts real results, so replace it with the backend count.
+      if (job && !job.empty && !job.ask && /^\s*ไม่พบ/mu.test(reply)) {
+        reply = reply.replace(/^\s*ไม่พบ[^\n]*\n?/gmu, '').trim();
+        reply = 'พบงานใน' + job.areaText + ' ' + job.jobSearch.resultCount + ' รายการ' + (reply ? '\n' + reply : '');
+      }
       if (!reply) reply = rules();
     }
     const anyMock = turn.links.some(l => l.dataStatus === 'mock') || turn.benefits.some(b => b.dataStatus === 'mock');
@@ -291,7 +297,8 @@ function createChat(ports, options = {}) {
     const candidates = items.slice(0, MODEL_CANDIDATES);
     return {
       candidates, jobSearch, areaText, filterText, empty, unavailable, emptyText, quickReplies,
-      forModel: { filters: filterText || 'ไม่มีตัวกรองเพิ่ม', area: areaText, resultCount: items.length, unavailable,
+      forModel: { summary: unavailable ? 'ค้นไม่ได้' : empty ? 'ไม่พบงาน' : 'พบงาน ' + items.length + ' รายการ แสดง ' + candidates.length + ' รายการ',
+        filters: filterText || 'ไม่มีตัวกรองเพิ่ม', area: areaText, resultCount: items.length, unavailable,
         items: candidates.map(itemForModel), widenOptions: quickReplies }
     };
   }
@@ -493,7 +500,9 @@ function systemPrompt(kind) {
     'คุณคือผู้ช่วยของแอป Money Anywhere (ทางรอด) สำหรับคนกรุงเทพฯ ตอบเป็นภาษาไทยแบบสุภาพ สั้น 2–5 ประโยค เป็นข้อความธรรมดา ห้ามใช้ Markdown ลิงก์ หรือสัญลักษณ์ตกแต่ง',
     'ขอบเขต: ' + T.POLICY.scope,
     'ใช้เฉพาะข้อมูลจากเครื่องมือหรือข้อมูลจากระบบในเทิร์นนี้ เรียกชื่องานหรือสิทธิตรงตาม title ห้ามแต่งงาน สิทธิ ยอดเงิน เปอร์เซ็นต์ หรือ URL',
-    'ยอดเงินใช้ได้เฉพาะค่าจากช่อง money หรือ amount ของเครื่องมือ ถ้าไม่มียอดให้บอกว่ารอตรวจยอดกับหน่วยงาน สิทธิเป็นรายการที่ควรตรวจต่อ ไม่ใช่สิทธิที่ยืนยันแล้ว',
+    'ยอดเงินใช้ได้เฉพาะค่าจากช่อง money หรือ amount ของเครื่องมือ ถ้าไม่มียอดให้บอกว่ารอตรวจยอดกับหน่วยงาน',
+    'เฉพาะรายการสิทธิจาก preview_benefits: เป็นรายการที่ควรตรวจต่อ ไม่ใช่สิทธิที่ยืนยันแล้ว ห้ามพูดว่า "มีสิทธิได้รับ" หรือ "จะได้เงิน" ส่วนงานจาก search_opportunities ให้บอกว่าเป็นประกาศงานที่กดบันทึกเข้าแผนได้',
+    'ถ้า search_opportunities มี resultCount มากกว่า 0 ให้เริ่มด้วยการบอกว่าพบงานกี่รายการ ห้ามพูดว่าไม่พบ',
     'รายการที่ dataStatus เป็น mock ต้องบอกว่าเป็น DEMO / MOCK',
     'ห้ามบอกว่าบันทึก สมัคร หรือตั้งแจ้งเตือนให้แล้ว ระบบจะแสดงปุ่มให้ผู้ใช้กดยืนยันเอง',
     'ถ้าผลค้นงานว่าง ให้บอกเขตและตัวกรองที่ใช้ แล้วเสนอทางขยายจาก widenOptions โดยไม่ค้นนอกเงื่อนไขเอง ถ้า needDistrict ให้ถามเขต',
