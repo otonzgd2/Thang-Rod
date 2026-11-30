@@ -161,6 +161,12 @@ test('previewBenefits never writes, and answers follow the provisional facts', a
   assert.ok(!dry.items.some(i => i.moneyId === 'demo_flood_household'), 'a home that was not flooded returns no home item');
   assert.deepEqual(await ports.readFacts(device), before, 'preview must not write');
   assert.equal(damaged.stored, false);
+  const asked = await ports.previewBenefits(device, {});
+  assert.equal(asked.nextQuestion.fact, 'pitchFloodHomeDamaged', 'with the flood case open, the home question comes first');
+  assert.equal(asked.nextQuestion.moneyId, 'demo_flood_household');
+  await giveConsent(service, 'device-preview-2');
+  const general = await ports.previewBenefits('device-preview-2', {});
+  assert.ok(general.nextQuestion && !general.nextQuestion.fact.startsWith('pitch'), 'without the flood case, the flood question is not pushed: ' + general.nextQuestion?.fact);
   const bad = await ports.previewBenefits(device, { work: 'ไม่ใช่ตัวเลือก' });
   assert.equal(bad.invalid.length, 1);
 });

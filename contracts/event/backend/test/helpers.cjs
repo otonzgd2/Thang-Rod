@@ -31,10 +31,10 @@ function freePort() {
 }
 
 // Starts contracts/starter-server.cjs as a child process on a free port with scratch state.
-async function startServer({ dir, env = {} } = {}) {
+async function startServer({ dir, env = {}, port } = {}) {
   const own = !dir;
   dir = dir || scratchDir();
-  const port = await freePort();
+  port = port || await freePort();
   const child = spawn(process.execPath, [join(root, 'contracts', 'starter-server.cjs')], {
     cwd: root,
     // Tests never call a live provider: no .env file and no provider settings from the shell.

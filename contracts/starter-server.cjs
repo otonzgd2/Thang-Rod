@@ -148,7 +148,11 @@ const server = createServer(async (req, res) => {
       { 'X-Total-Count': String(items.length) });
     }
     if (method === 'GET' && detailId) {
-      const item = catalogue.get(detailId);
+      let item = catalogue.get(detailId);
+      // An active row past its expiry date is expired: say so, so the detail page can disable saving.
+      if (item?.provenance.expiresAt && Date.parse(item.provenance.expiresAt) <= Date.now()) item = { ...item, status: 'expired' };
+      // OpenAPI includeClosed: a closed or expired posting for a saved plan. Without it a closed posting is 404.
+      if (!item && url.searchParams.get('includeClosed') === 'true') item = catalogue.getClosed(detailId);
       return item ? send(200, sourceLink(item, origin)) : fail(404, 'NOT_FOUND', 'ไม่พบรายการนี้');
     }
     if (method === 'GET' && sourcePages.has(path)) {
