@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทางรอด · เตรียมตอบคำถามเทคนิคบนเวที</title>
+<style>
+  :root {
+    --ink: #1d2430; --muted: #5b6575; --line: #d9dee6; --bg: #f6f7f9; --card: #fff;
+    --brand: #0f6e5c; --brand-soft: #e3f3ef; --warn: #9a5b00; --warn-soft: #fff4e0;
+    --bad: #a3242a; --bad-soft: #fdeaea; --blue: #1f5fae; --blue-soft: #e8f0fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans Thai", "Sarabun", "Leelawadee UI", Tahoma, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--brand); }
+  h3 { font-size: 18px; margin: 24px 0 8px; }
+  p { margin: 6px 0; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.88em; background: #eef1f5;
+         padding: 1px 5px; border-radius: 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+  .pitch { background: var(--brand-soft); border-color: #b5dfd5; font-size: 17px; }
+  .note { background: var(--warn-soft); border-color: #f0d29b; }
+  .danger { background: var(--bad-soft); border-color: #f1c0c2; }
+  nav.toc { columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--blue); text-decoration: none; display: block; }
+  nav.toc a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef1f5; font-weight: 600; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; }
+  details[open] { border-color: #9fc9bf; }
+  summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸ "; color: var(--brand); }
+  details[open] summary::before { content: "▾ "; }
+  .ans { padding: 0 16px 12px 30px; }
+  .ans .say { border-left: 4px solid var(--brand); padding: 4px 12px; background: #fafdfc; margin: 6px 0; }
+  .ans .more { color: var(--muted); font-size: 15px; }
+  .ans .ref { color: var(--muted); font-size: 13px; }
+  .tag { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 10px; margin-left: 6px;
+         vertical-align: middle; font-weight: 600; }
+  .tag.hot { background: var(--bad-soft); color: var(--bad); }
+  .tag.honest { background: var(--warn-soft); color: var(--warn); }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 12px 0; }
+  .flow .step { flex: 1 1 150px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--brand);
+                border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  .flow .step b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .flow .step.ai { border-top-color: var(--blue); }
+  .flow .step.guard { border-top-color: var(--bad); }
+  .diagram { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px; overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 860px; height: auto; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  ul.tight { margin: 4px 0; padding-left: 22px; }
+  @media (max-width: 760px) { nav.toc { columns: 1; } .grid2 { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    details { break-inside: avoid; }
+    details > .ans { display: block; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>ทางรอด (Money Anywhere) · เตรียมตอบคำถามเทคนิคบนเวที</h1>
+<p class="sub">สำหรับทีม P1–P4 · อ้างอิงโค้ดใน repo ณ วันที่ 30 พ.ย. 2569 · คำตอบแต่ละข้อเขียนให้พูดได้ใน 20–40 วินาที กดที่คำถามเพื่อเปิดคำตอบ</p>
+
+<div class="card pitch">
+  <b>สรุปเทคนิค 30 วินาที (ใช้เปิดเมื่อถูกถามว่า "ทำงานยังไง")</b>
+  <p>แอป Flutter บน Android คุยกับ API Node.js ที่เราเขียนเอง ข้อมูลงานและบริการ กทม. อยู่ใน SQLite ส่วน AI ใช้ <code>gpt-4o-mini</code> ผ่าน OpenAI Responses API แบบ function calling
+  จุดสำคัญคือ AI <b>ไม่ได้เดาคำตอบเอง</b> backend เป็นคนแยกเขต ทักษะ และช่วงเวลาจากข้อความ แล้วส่งผลค้นจริงให้ AI เรียบเรียง
+  ก่อนส่งกลับจะมีตัวตรวจลบยอดเงินที่ไม่มีในข้อมูลจริง และ AI บันทึกอะไรเองไม่ได้ ผู้ใช้ต้องกดยืนยันทุกครั้ง ถ้า AI ล่ม ระบบตอบด้วยกฎจากข้อมูลชุดเดียวกัน แอปจึงไม่ค้าง</p>
+</div>
+
+<div class="card">
+<b>สารบัญ</b>
+<nav class="toc">
+  <a href="#arch">1. สถาปัตยกรรมระบบ (แผนภาพ)</a>
+  <a href="#turn">2. เส้นทางของข้อความแชต 1 เทิร์น</a>
+  <a href="#stack">3. Tech stack</a>
+  <a href="#numbers">4. ตัวเลขที่ควรจำ</a>
+  <a href="#q-arch">5. คำถาม: สถาปัตยกรรม</a>
+  <a href="#q-ai">6. คำถาม: AI</a>
+  <a href="#q-data">7. คำถาม: ข้อมูลและการเชื่อมหน่วยงานรัฐ</a>
+  <a href="#q-privacy">8. คำถาม: PDPA และความปลอดภัย</a>
+  <a href="#q-scale">9. คำถาม: การขยายระบบและต้นทุน</a>
+  <a href="#q-quality">10. คำถาม: การทดสอบและวิธีทำงาน</a>
+  <a href="#avoid">11. คำที่ห้ามพูด / ข้อจำกัดที่ต้องยอมรับ</a>
+  <a href="#check">12. เช็กลิสต์ก่อนขึ้นเวที</a>
+</nav>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="arch">1. สถาปัตยกรรมระบบ</h2>
+<p>ทุกอย่างรันบนโน้ตบุ๊กเครื่องเดียวตอนเดโม มือถือต่อผ่าน USB ด้วย <code>adb reverse tcp:8080 tcp:8080</code> จึงเรียก <code>127.0.0.1:8080</code> ได้เหมือนเป็นเครื่องเดียวกัน ส่วนที่ออกอินเทอร์เน็ตมีแค่การเรียก OpenAI</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Thai, Sarabun, Leelawadee UI, Tahoma, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5566"/>
+    </marker>
+  </defs>
+
+  <!-- Phone -->
+  <rect x="16" y="70" width="230" height="420" rx="22" fill="#e3f3ef" stroke="#0f6e5c" stroke-width="2"/>
+  <text x="131" y="98" text-anchor="middle" font-weight="700" font-size="15">แอป Android (Flutter)</text>
+  <text x="131" y="116" text-anchor="middle" fill="#5b6575" font-size="12">Dart · Material 3</text>
+  <g font-size="12.5">
+    <rect x="34" y="130" width="194" height="34" rx="6" fill="#fff" stroke="#9fc9bf"/><text x="131" y="152" text-anchor="middle">ยินยอม (PDPA) + persona จำลอง</text>
+    <rect x="34" y="172" width="194" height="34" rx="6" fill="#fff" stroke="#9fc9bf"/><text x="131" y="194" text-anchor="middle">เชื่อม ThaID จำลอง / ข้าม</text>
+    <rect x="34" y="214" width="194" height="34" rx="6" fill="#fff" stroke="#9fc9bf"/><text x="131" y="236" text-anchor="middle">แชต AI (พิมพ์ / พูด)</text>
+    <rect x="34" y="256" width="194" height="34" rx="6" fill="#fff" stroke="#9fc9bf"/><text x="131" y="278" text-anchor="middle">โอกาส: งาน + แผนที่เขต</text>
+    <rect x="34" y="298" width="194" height="34" rx="6" fill="#fff" stroke="#9fc9bf"/><text x="131" y="320" text-anchor="middle">แผนของฉัน + เป้ารายได้</text>
+    <rect x="34" y="340" width="194" height="34" rx="6" fill="#fff" stroke="#9fc9bf"/><text x="131" y="362" text-anchor="middle">บัญชี: ข้อมูล / export / ลบ</text>
+  </g>
+  <rect x="34" y="390" width="194" height="82" rx="6" fill="#fff" stroke="#0f6e5c" stroke-dasharray="4 3"/>
+  <text x="131" y="410" text-anchor="middle" font-weight="600">api.dart</text>
+  <text x="131" y="428" text-anchor="middle" font-size="12">X-Device-Id (สุ่มด้วย Random.secure)</text>
+  <text x="131" y="445" text-anchor="middle" font-size="12">timeout 8 วิ · ไม่ตาม redirect</text>
+  <text x="131" y="462" text-anchor="middle" font-size="12">ต้นทาง API เดียว (same origin)</text>
+
+  <!-- arrow phone -> api -->
+  <line x1="248" y1="280" x2="306" y2="280" stroke="#4a5566" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="277" y="262" text-anchor="middle" font-size="11.5" fill="#4a5566">HTTP JSON</text>
+  <text x="277" y="300" text-anchor="middle" font-size="11" fill="#4a5566">adb reverse</text>
+  <text x="277" y="314" text-anchor="middle" font-size="11" fill="#4a5566">:8080</text>
+
+  <!-- API box -->
+  <rect x="308" y="40" width="420" height="530" rx="12" fill="#f4f6fa" stroke="#1f5fae" stroke-width="2"/>
+  <text x="518" y="64" text-anchor="middle" font-weight="700" font-size="15">API Node.js 24 · 127.0.0.1:8080</text>
+  <text x="518" y="82" text-anchor="middle" fill="#5b6575" font-size="12">node:http ล้วน ไม่มี framework · body ≤ 32 KB · ทุก error มี requestId</text>
+
+  <rect x="328" y="96" width="380" height="74" rx="8" fill="#fff" stroke="#1f5fae"/>
+  <text x="518" y="116" text-anchor="middle" font-weight="600">starter-server.cjs (ตัวรับ request)</text>
+  <text x="518" y="135" text-anchor="middle" font-size="12">ตรวจ X-Device-Id · /v1/health · /v1/opportunities (กรอง + แบ่งหน้า)</text>
+  <text x="518" y="152" text-anchor="middle" font-size="12">/v1/money/preview · /v1/bangkok-services · privacy notice</text>
+
+  <rect x="328" y="186" width="182" height="160" rx="8" fill="#fff" stroke="#1f5fae"/>
+  <text x="419" y="206" text-anchor="middle" font-weight="600">Event backend</text>
+  <text x="419" y="222" text-anchor="middle" font-size="11.5" fill="#5b6575">routes.js · service.js</text>
+  <g font-size="12">
+    <text x="340" y="244">• ความยินยอม /v1/me/consents</text>
+    <text x="340" y="262">• โปรไฟล์ / ข้อเท็จจริง (version)</text>
+    <text x="340" y="280">• แผนงาน /v1/tasks</text>
+    <text x="340" y="298">• export / ลบข้อมูล</text>
+    <text x="340" y="316">• gov-link (ThaID จำลอง)</text>
+    <text x="340" y="334">• persona สาธิต</text>
+  </g>
+
+  <rect x="526" y="186" width="182" height="282" rx="8" fill="#e8f0fb" stroke="#1f5fae"/>
+  <text x="617" y="206" text-anchor="middle" font-weight="600">AI module (P1)</text>
+  <text x="617" y="222" text-anchor="middle" font-size="11.5" fill="#5b6575">chat.cjs · text.cjs · provider.cjs</text>
+  <g font-size="12">
+    <rect x="538" y="232" width="158" height="26" rx="5" fill="#fff" stroke="#a3242a"/><text x="617" y="250" text-anchor="middle">1 ปิดบังข้อมูลลับ + จัดประเภท</text>
+    <rect x="538" y="264" width="158" height="26" rx="5" fill="#fff" stroke="#1f5fae"/><text x="617" y="282" text-anchor="middle">2 แยกเขต/ทักษะ/เวลา</text>
+    <rect x="538" y="296" width="158" height="26" rx="5" fill="#fff" stroke="#1f5fae"/><text x="617" y="314" text-anchor="middle">3 เรียก tool ผ่าน ports</text>
+    <rect x="538" y="328" width="158" height="26" rx="5" fill="#fff" stroke="#1f5fae"/><text x="617" y="346" text-anchor="middle">4 ให้ LLM เรียบเรียง</text>
+    <rect x="538" y="360" width="158" height="26" rx="5" fill="#fff" stroke="#a3242a"/><text x="617" y="378" text-anchor="middle">5 ตรวจคำตอบ (guardReply)</text>
+    <rect x="538" y="392" width="158" height="26" rx="5" fill="#fff" stroke="#0f6e5c"/><text x="617" y="410" text-anchor="middle">6 ปุ่มยืนยันก่อนบันทึก</text>
+  </g>
+  <text x="617" y="440" text-anchor="middle" font-size="11.5" fill="#a3242a">ล่ม/ช้า → ตอบด้วยกฎ (fallback_rules)</text>
+  <text x="617" y="456" text-anchor="middle" font-size="11.5" fill="#5b6575">ประวัติแชตเก็บในหน่วยความจำ</text>
+
+  <!-- ports arrow between AI and backend -->
+  <line x1="526" y1="300" x2="512" y2="300" stroke="#4a5566" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="519" y="364" text-anchor="middle" font-size="11" fill="#4a5566" transform="rotate(-90 519 364)">ports.js (ใช้ service เดียวกับ HTTP)</text>
+
+  <!-- routing arrows -->
+  <line x1="419" y1="170" x2="419" y2="184" stroke="#4a5566" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="617" y1="170" x2="617" y2="184" stroke="#4a5566" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="652" y="180" font-size="11" fill="#4a5566">/v1/ai/conversations</text>
+
+  <rect x="328" y="484" width="380" height="70" rx="8" fill="#fff" stroke="#9a5b00"/>
+  <text x="518" y="504" text-anchor="middle" font-weight="600">Adapters (หน่วยงานรัฐ = จำลองทั้งหมด)</text>
+  <text x="518" y="522" text-anchor="middle" font-size="12">gov.js: ThaID จำลอง (OIDC claims, เลขบัตรสังเคราะห์ + mask + hash)</text>
+  <text x="518" y="540" text-anchor="middle" font-size="12">gov-prefill-demo.js: ทางรัฐ · ประกันสังคม · D-MyTax (DEMO)</text>
+  <line x1="419" y1="346" x2="419" y2="482" stroke="#4a5566" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- External LLM -->
+  <rect x="770" y="40" width="214" height="120" rx="12" fill="#fff" stroke="#1f5fae" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="877" y="66" text-anchor="middle" font-weight="700">OpenAI (ภายนอก)</text>
+  <text x="877" y="86" text-anchor="middle" font-size="12">Responses API · gpt-4o-mini</text>
+  <text x="877" y="104" text-anchor="middle" font-size="12">function calling 3 tools</text>
+  <text x="877" y="122" text-anchor="middle" font-size="12">store:false · timeout 15 วิ</text>
+  <text x="877" y="140" text-anchor="middle" font-size="12">เปลี่ยน provider ได้ด้วย .env</text>
+  <path d="M708 340 C 760 340, 760 150, 800 162" fill="none" stroke="#1f5fae" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="772" y="250" font-size="11" fill="#1f5fae">ส่งเฉพาะข้อความ</text>
+  <text x="772" y="264" font-size="11" fill="#1f5fae">ที่ปิดบังแล้ว</text>
+  <text x="772" y="278" font-size="11" fill="#1f5fae">+ ผลจาก tool</text>
+
+  <!-- Data stores -->
+  <text x="877" y="318" text-anchor="middle" font-weight="700">ข้อมูล (บนเครื่อง)</text>
+  <g font-size="12">
+    <rect x="770" y="330" width="214" height="50" rx="8" fill="#fff" stroke="#0f6e5c"/>
+    <text x="877" y="350" text-anchor="middle" font-weight="600">SQLite: catalogue.db</text>
+    <text x="877" y="368" text-anchor="middle">ประกาศงาน DEMO/MOCK + พิกัดเขต</text>
+    <rect x="770" y="388" width="214" height="50" rx="8" fill="#fff" stroke="#0f6e5c"/>
+    <text x="877" y="408" text-anchor="middle" font-weight="600">SQLite: bangkok-services.db</text>
+    <text x="877" y="426" text-anchor="middle">บริการ กทม. 25 รายการ (27 พ.ย. 69)</text>
+    <rect x="770" y="446" width="214" height="50" rx="8" fill="#fff" stroke="#0f6e5c"/>
+    <text x="877" y="466" text-anchor="middle" font-weight="600">JSON state ต่ออุปกรณ์</text>
+    <text x="877" y="484" text-anchor="middle">ความยินยอม แผน ข้อเท็จจริง</text>
+    <rect x="770" y="504" width="214" height="50" rx="8" fill="#fff" stroke="#0f6e5c"/>
+    <text x="877" y="524" text-anchor="middle" font-weight="600">fixtures/reference.json</text>
+    <text x="877" y="542" text-anchor="middle">กฎสิทธิ notice persona</text>
+  </g>
+  <line x1="728" y1="430" x2="768" y2="430" stroke="#4a5566" stroke-width="2" marker-end="url(#arr)"/>
+</svg>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="turn">2. เส้นทางของข้อความแชต 1 เทิร์น</h2>
+<p>ใช้ตอบคำถาม "AI คิดยังไง" หรือ "กันมั่วยังไง" ชี้ให้เห็นว่า LLM เป็นแค่ขั้นที่ 4 จากทั้งหมด 7 ขั้น</p>
+<div class="flow">
+  <div class="step guard"><b>1. ปิดบัง</b>OTP, PIN, รหัสผ่าน, เลขบัญชี/บัตร, เลข 13 หลัก → <code>[ซ่อน]</code> ก่อนเข้าระบบใด ๆ</div>
+  <div class="step guard"><b>2. จัดประเภท</b>นอกเรื่อง, ไม่ชัด, ขอรับประกัน, มิจฉาชีพ, injection, ข้อมูลอ่อนไหว</div>
+  <div class="step"><b>3. Backend แยกตัวกรอง</b>เขต (ข้อความ → บทสนทนา → โปรไฟล์), ทักษะ 22 แบบ, ช่วงเวลา, งานจากบ้าน · ถ้าเขตไม่ชัดจะถามก่อน ไม่ค้นเอง</div>
+  <div class="step ai"><b>4. LLM + tools</b>ค้นงาน / คำนวณสิทธิที่ควรตรวจ / ค้นบริการ กทม. สูงสุด 3 รอบ ภายใน 15 วิ</div>
+  <div class="step guard"><b>5. ตรวจคำตอบ</b>ลบยอดบาทที่ไม่มีในข้อมูล, ลบเปอร์เซ็นต์, ลบคำว่า "บันทึกให้แล้ว", เติมป้าย DEMO / MOCK</div>
+  <div class="step"><b>6. ลิงก์จากข้อมูลจริง</b>งานไม่เกิน 3 รายการ แต่ละรายการมีปุ่ม "บันทึกเข้าแผน"</div>
+  <div class="step"><b>7. ผู้ใช้กดยืนยัน</b>ระบบอ่านประกาศซ้ำ (ปิดแล้ว → 409) แล้วจึงบันทึก กดซ้ำได้ผลเดิม</div>
+</div>
+<p class="ref">โค้ด: <code>contracts/event/ai/chat.cjs</code> (runTurn, systemPrompt, rulesReply) · <code>text.cjs</code> (mask, readJobSearch, guardReply) · <code>provider.cjs</code></p>
+
+<!-- ============================================================ -->
+<h2 id="stack">3. Tech stack</h2>
+<table>
+  <tr><th style="width:22%">ส่วน</th><th>ใช้อะไร</th><th style="width:34%">เหตุผลสั้น ๆ</th></tr>
+  <tr><td>แอปมือถือ</td><td>Flutter 3.50 / Dart 3.14, Material 3, <code>path_provider</code>, <code>url_launcher</code>, <code>speech_to_text</code> (ปุ่มไมค์)</td><td>โค้ดชุดเดียวไปได้ทั้ง Android และ iOS ในอนาคต ทีมเขียนเร็ว</td></tr>
+  <tr><td>API</td><td>Node.js 24, <code>node:http</code> ล้วน, CommonJS</td><td>ไม่มี dependency ภายนอก ติดตั้งง่าย ลดความเสี่ยงวันแข่ง</td></tr>
+  <tr><td>สัญญา API</td><td><code>contracts/openapi.yaml</code> ใช้ร่วมกัน 3 ฝั่ง</td><td>P1/P2/P3 ทำงานขนานกันได้โดยไม่รอกัน</td></tr>
+  <tr><td>AI</td><td>OpenAI Responses API, <code>gpt-4o-mini</code>, function calling 3 tools, client เขียนเอง</td><td>เร็ว ถูก ภาษาไทยดีพอ เปลี่ยน provider ที่รองรับ OpenAI format ได้ด้วย <code>.env</code></td></tr>
+  <tr><td>ข้อมูล</td><td>SQLite (งาน, บริการ กทม.), JSON state ต่ออุปกรณ์, fixtures JSON</td><td>รันออฟไลน์ได้ ไม่ต้องมีเซิร์ฟเวอร์ฐานข้อมูล</td></tr>
+  <tr><td>ตัวตน</td><td>Device ID สุ่ม 128 บิต ส่งใน <code>X-Device-Id</code></td><td>เดโมไม่ต้องสมัครสมาชิก (ข้อจำกัด ดูข้อ 8)</td></tr>
+  <tr><td>หน่วยงานรัฐ</td><td>Adapter จำลอง ThaID, ทางรัฐ, ประกันสังคม, D-MyTax</td><td>ใช้ชื่อ field ตามของจริง สลับเป็น adapter จริงได้โดยไม่แก้แอป</td></tr>
+  <tr><td>เครื่องมือพัฒนา</td><td>Kiro IDE + AI-DLC, steering file ของทีม</td><td>ให้ AI ช่วยเขียนตาม requirement REQ-01..11</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="numbers">4. ตัวเลขที่ควรจำ</h2>
+<div class="grid2">
+<table>
+  <tr><th>เรื่อง</th><th>ค่า</th></tr>
+  <tr><td>Tools ที่ AI เรียกได้</td><td>3 (ค้นงาน, คำนวณสิทธิ, ค้นบริการ กทม.)</td></tr>
+  <tr><td>รอบ tool สูงสุดต่อเทิร์น</td><td>3</td></tr>
+  <tr><td>เวลารอ AI ต่อเทิร์น</td><td>15 วินาที แล้วตอบด้วยกฎ</td></tr>
+  <tr><td>เวลารอ API ฝั่งแอป</td><td>8 วินาที</td></tr>
+  <tr><td>ประวัติแชตที่ส่งให้ AI</td><td>6 เทิร์นล่าสุด</td></tr>
+  <tr><td>ความยาวข้อความสูงสุด</td><td>1,000 ตัวอักษร</td></tr>
+</table>
+<table>
+  <tr><th>เรื่อง</th><th>ค่า</th></tr>
+  <tr><td>ลิงก์งานต่อคำตอบ</td><td>ไม่เกิน 3</td></tr>
+  <tr><td>ขนาด request สูงสุด</td><td>32 KB</td></tr>
+  <tr><td>ทักษะที่ระบบรู้จัก</td><td>22 ชื่อ + คำพูดทั่วไป</td></tr>
+  <tr><td>บริการ กทม. ที่ตรวจแล้ว</td><td>25 รายการ (ค้น 27 พ.ย. 2569)</td></tr>
+  <tr><td>Requirement</td><td>REQ-01 ถึง REQ-11</td></tr>
+  <tr><td>Unit test AI ล่าสุด</td><td>27/27 ผ่าน <span class="tag honest">รันซ้ำก่อนขึ้นเวที</span></td></tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="q-arch">5. คำถาม: สถาปัตยกรรม</h2>
+
+<details><summary>Q: อธิบายสถาปัตยกรรมระบบหน่อย</summary><div class="ans">
+  <div class="say">มี 3 ชั้น ชั้นแรกคือแอป Flutter บน Android ชั้นที่สองคือ API Node.js ที่รวม business logic กับ AI module ไว้ด้วยกัน ชั้นที่สามคือข้อมูลใน SQLite และ adapter จำลองของหน่วยงานรัฐ AI เรียกข้อมูลผ่าน "ports" ซึ่งเป็นฟังก์ชันชุดเดียวกับที่ HTTP API ใช้ AI จึงเห็นข้อมูลเดียวกับที่ผู้ใช้เห็นในแอปทุกอย่าง</div>
+  <p class="more">ถ้าถามต่อ: ทั้ง 3 ฝั่งตกลงกันผ่าน <code>openapi.yaml</code> ก่อนเขียนโค้ด ทำให้ทีมแยกกันทำได้</p>
+</div></details>
+
+<details><summary>Q: ทำไมใช้ Flutter และทำไมทำแค่ Android</summary><div class="ans">
+  <div class="say">กลุ่มเป้าหมายเราคือคนที่รายได้ลดลง ส่วนใหญ่ใช้ Android ราคาประหยัด เราเลยเริ่มที่ Android Flutter ทำให้ขยายไป iOS ได้จากโค้ดชุดเดิมเมื่อพร้อม</div>
+</div></details>
+
+<details><summary>Q: ทำไม backend ไม่ใช้ framework อย่าง Express หรือ NestJS</summary><div class="ans">
+  <div class="say">ในวันแข่งเราต้องการให้ระบบติดตั้งง่ายที่สุดและพังยากที่สุด <code>node:http</code> ไม่มี dependency ภายนอกเลย รันได้ทันทีด้วย Node 24 ตอนขึ้น production เราย้ายไป framework หรือ serverless ได้ เพราะ logic แยกอยู่ใน <code>service.js</code> และ AI module ไม่ได้ผูกกับชั้น HTTP</div>
+</div></details>
+
+<details><summary>Q: ตอนนี้ระบบรันอยู่ที่ไหน ขึ้น cloud หรือยัง <span class="tag honest">ตอบตรง</span></summary><div class="ans">
+  <div class="say">ตอนนี้ยังไม่ขึ้น cloud ครับ เดโมรันบนโน้ตบุ๊ก มือถือต่อผ่าน USB ส่วนที่ออกอินเทอร์เน็ตมีแค่การเรียกโมเดล AI เราเลือกแบบนี้เพื่อให้เดโมไม่พังเพราะ Wi-Fi ในงาน ส่วนแผนขึ้น production อยู่ในคำถามข้อ 9</div>
+  <p class="more">อย่าพูดว่าใช้ AWS/Bedrock/Lambda เพราะใน repo ไม่มีโค้ดส่วนนี้เลย</p>
+</div></details>
+
+<details><summary>Q: ถ้าเน็ตหรือ API ล่ม แอปเป็นยังไง</summary><div class="ans">
+  <div class="say">ทุก request ฝั่งแอปมี timeout 8 วินาที และแสดงข้อความภาษาไทยว่าลองใหม่ได้ ทุก error มี <code>requestId</code> ไว้ตามหาใน log ถ้าส่วนที่ล่มคือ AI แชตยังตอบได้ด้วยกฎจากข้อมูลชุดเดียวกัน และบอกผู้ใช้ตรง ๆ ผ่านค่า <code>aiStatus</code> ว่าคำตอบนั้นมาจากกฎ ไม่ใช่จาก AI (REQ-09)</div>
+</div></details>
+
+<!-- ============================================================ -->
+<h2 id="q-ai">6. คำถาม: AI</h2>
+
+<details><summary>Q: AI ทำหน้าที่อะไรในระบบ ใช้โมเดลอะไร <span class="tag hot">ถามบ่อย</span></summary><div class="ans">
+  <div class="say">AI ทำหน้าที่เป็นผู้ช่วยแชตภาษาไทย รับเรื่องเล่าของผู้ใช้ เช่น "บ้านโดนน้ำท่วม อยากหางานครัวแถวมีนบุรี" แล้วเรียก 3 เครื่องมือ คือค้นงาน คำนวณสิทธิที่ควรตรวจต่อ และค้นบริการ กทม. จากนั้นสรุปเป็นภาษาง่าย ๆ 2–5 ประโยค เราใช้ <code>gpt-4o-mini</code> ผ่าน OpenAI Responses API เพราะตอบเร็ว ราคาถูก และเรียก function ได้ดี</div>
+  <p class="more">ถ้าถามต่อ: client เขียนเองตามมาตรฐาน OpenAI จึงสลับไปโมเดลอื่นที่รองรับ format เดียวกันได้ด้วยการแก้ <code>AI_BASE_URL</code> และ <code>AI_MODEL</code> โดยไม่แก้โค้ด</p>
+</div></details>
+
+<details><summary>Q: กัน AI มั่ว (hallucination) ยังไง โดยเฉพาะเรื่องเงิน <span class="tag hot">ถามบ่อย</span></summary><div class="ans">
+  <div class="say">เรากันไว้ 4 ชั้น ชั้นแรก AI ได้ข้อมูลจาก tool เท่านั้น และ prompt สั่งห้ามแต่งงาน สิทธิ ยอดเงิน หรือ URL ชั้นที่สอง หลัง AI ตอบ โค้ดจะลบยอดบาทที่ไม่ตรงกับตัวเลขใน tool ทิ้ง ลบเปอร์เซ็นต์ และลบคำว่า "บันทึกให้แล้ว" ชั้นที่สาม ลิงก์งานที่แสดงสร้างจากผลค้นจริง ไม่ได้สร้างจากข้อความของ AI ชั้นที่สี่ ถ้า AI บอกว่า "ไม่พบงาน" ทั้งที่ค้นเจอ ระบบจะแทนด้วยจำนวนจริงจาก backend</div>
+  <p class="ref">โค้ด: <code>T.guardReply</code> ใน <code>text.cjs</code>, post-processing ใน <code>chat.cjs</code></p>
+</div></details>
+
+<details><summary>Q: ทำไมไม่ใช้ RAG หรือ vector database</summary><div class="ans">
+  <div class="say">ข้อมูลของเรามีโครงสร้างชัด งานมีเขต ทักษะ ช่วงเวลา และค่าจ้าง ส่วนสิทธิเป็นกฎเงื่อนไข การค้นแบบ SQL กับกฎให้ผลที่ตรงและตรวจสอบได้กว่าการค้นด้วยความคล้ายของข้อความ เช่น ถ้าผู้ใช้ขอเขตมีนบุรี ระบบต้องไม่คืนงานเขตข้างเคียงมาเพราะข้อความคล้ายกัน ถ้าภายหลังเพิ่มเอกสารยาว ๆ อย่างระเบียบหน่วยงาน เราจะเพิ่ม RAG เป็น tool ตัวที่ 4 ได้</div>
+</div></details>
+
+<details><summary>Q: ทำไมให้ backend แยกเขตและทักษะเอง ไม่ให้ AI ทำ</summary><div class="ans">
+  <div class="say">เพื่อให้ผลค้นอธิบายได้และทดสอบได้ ถ้าให้ AI เลือกตัวกรอง บางครั้งมันจะขยายเขตเอง หรือเปลี่ยนทักษะโดยผู้ใช้ไม่รู้ ตอนนี้ระบบบอกผู้ใช้ทุกครั้งว่า "ตัวกรองที่ใช้" คืออะไร ถ้าค้นไม่เจอจะเสนอปุ่มขยายการค้นให้ผู้ใช้เลือกเอง เช่น "ค้นทั้งกรุงเทพฯ" และระบบไม่ขยายเงื่อนไขเอง</div>
+</div></details>
+
+<details><summary>Q: AI ตัดสินว่าผู้ใช้มีสิทธิได้เงินหรือไม่</summary><div class="ans">
+  <div class="say">ไม่ครับ ระบบคำนวณจากกฎว่าสิทธิไหน "ควรไปตรวจต่อ" แล้วแสดงสถานะ "รอตรวจ" ผู้ยืนยันสิทธิจริงคือหน่วยงาน prompt ห้าม AI พูดว่า "มีสิทธิได้รับ" หรือ "จะได้เงิน" และถ้าผู้ใช้ขอให้รับประกัน ระบบจะตอบว่ารับประกันไม่ได้</div>
+</div></details>
+
+<details><summary>Q: ถ้า AI ล่ม ช้า หรือหมดโควตา</summary><div class="ans">
+  <div class="say">ถ้า AI ไม่ตอบภายใน 15 วินาที ตอบ error หรือตอบว่างเปล่า ระบบจะสร้างคำตอบด้วยกฎจากผลค้นชุดเดียวกัน ผู้ใช้ยังเห็นงาน สิทธิ และปุ่มบันทึกครบ ค่า <code>aiStatus</code> จะเป็น <code>fallback_rules</code> เพื่อบอกตรง ๆ ว่าเทิร์นนี้ไม่ได้มาจาก AI</div>
+</div></details>
+
+<details><summary>Q: กัน prompt injection หรือ jailbreak ยังไง</summary><div class="ans">
+  <div class="say">ข้อความที่พยายามสั่งให้เปลี่ยนกฎจะถูกจับก่อนถึงโมเดล เทิร์นนั้นจะไม่มี tool ให้เรียก และมีคำสั่งให้ตอบสั้น ๆ ว่าเปลี่ยนกฎไม่ได้ ข้อมูลจากระบบถูกครอบด้วย <code>[ข้อมูลจากระบบ]</code> และ prompt บอกว่าเป็นข้อมูล ไม่ใช่คำสั่ง จุดที่สำคัญที่สุดคือ ต่อให้ AI ถูกหลอกได้ มันก็บันทึกหรือแก้ข้อมูลอะไรไม่ได้ เพราะการเขียนข้อมูลต้องผ่านปุ่มที่ผู้ใช้กดเองเท่านั้น</div>
+</div></details>
+
+<details><summary>Q: AI บันทึกงานหรือแก้ข้อมูลแทนผู้ใช้ได้ไหม</summary><div class="ans">
+  <div class="say">ไม่ได้ AI ทำได้แค่ "เสนอ" ระบบจะแสดงปุ่ม เช่น "บันทึกงานนี้เข้าแผนของฉัน" เมื่อผู้ใช้กด ระบบจะอ่านประกาศล่าสุดอีกครั้ง ถ้าประกาศปิดไปแล้วจะแจ้ง 409 ถ้าข้อมูลถูกแก้ไประหว่างนั้นก็แจ้ง 409 เช่นกัน การกดซ้ำได้ผลเดิมและไม่เกิดรายการซ้ำ (REQ-05)</div>
+</div></details>
+
+<!-- ============================================================ -->
+<h2 id="q-data">7. คำถาม: ข้อมูลและการเชื่อมหน่วยงานรัฐ</h2>
+
+<details><summary>Q: เชื่อม ThaID / ทางรัฐ / ประกันสังคม จริงไหม <span class="tag hot">ถามบ่อย</span> <span class="tag honest">ตอบตรง</span></summary><div class="ans">
+  <div class="say">ตอนนี้เป็นการจำลองทั้งหมด และแอปติดป้าย DEMO / MOCK ไว้ชัดเจน เราออกแบบ adapter ให้คืนชื่อ field เดียวกับ ThaID จริงซึ่งใช้มาตรฐาน OAuth2/OIDC เมื่อได้รับอนุญาต จะเปลี่ยนแค่ adapter ตัวเดียว แอปและ AI ไม่ต้องแก้ เลขบัตรในระบบจำลองเป็นเลขสังเคราะห์ที่ขึ้นต้นด้วย 0 ซึ่งไม่ตรงกับเลขของคนจริง และไม่ออกนอก adapter เลย ส่วนอื่นของระบบเห็นแค่เลขที่ปิดบังแล้วกับ hash</div>
+</div></details>
+
+<details><summary>Q: ถ้าจะเชื่อมจริงต้องทำอะไรบ้าง</summary><div class="ans">
+  <div class="say">ThaID ให้ข้อมูลตัวตนอย่างเดียว ไม่มีข้อมูลสวัสดิการ ถ้าจะเชื่อมจริงต้องมี 3 เรื่อง หนึ่ง ข้อตกลงกับกรมการปกครองสำหรับ ThaID สอง ข้อตกลงกับเจ้าของข้อมูลสวัสดิการแต่ละหน่วยงาน ซึ่งน่าจะผ่านศูนย์แลกเปลี่ยนข้อมูลภาครัฐ (GDX) สาม ทำ DPIA ตาม PDPA และยกระดับความปลอดภัยให้ถึงระดับ production ทางที่เร็วกว่าคือเริ่มจากส่งลิงก์ไปช่องทางทางการของแต่ละหน่วยงานก่อน ซึ่งระบบทำอยู่แล้ว</div>
+</div></details>
+
+<details><summary>Q: ข้อมูลงานมาจากไหน เป็นงานจริงไหม <span class="tag honest">ตอบตรง</span></summary><div class="ans">
+  <div class="say">ในเดโมเป็นประกาศงานจำลอง (DEMO / MOCK) ที่เก็บใน SQLite มีเขต พิกัด ทักษะ ช่วงเวลา และค่าจ้าง ทุกรายการมีป้ายบอกที่มาและสถานะข้อมูล ระบบซ่อนประกาศที่ลิงก์เสีย หมดอายุ หรือน่าสงสัยไว้แล้ว ถ้าจะใช้งานจริง ต่อเข้ากับแหล่งงานอย่างกรมการจัดหางานหรือพาร์ทเนอร์ผ่าน adapter เดิมได้</div>
+</div></details>
+
+<details><summary>Q: ข้อมูลบริการ กทม. มาจากไหน อัปเดตยังไง</summary><div class="ans">
+  <div class="say">ทีมค้นและตรวจจากหน้าเว็บทางการของ กทม. เมื่อวันที่ 27 พ.ย. 2569 ได้ 25 รายการ แต่ละรายการบันทึกแหล่งที่มาและวันที่ตรวจไว้ สถานะเป็น "ข้อมูลอ้างอิง" ไม่ใช่สิทธิรายบุคคล ตอนนี้ยังอัปเดตด้วยมือ ขั้นต่อไปคือตั้งรอบตรวจซ้ำและดึงจาก open data ของ กทม. เมื่อมี</div>
+</div></details>
+
+<!-- ============================================================ -->
+<h2 id="q-privacy">8. คำถาม: PDPA และความปลอดภัย</h2>
+
+<details><summary>Q: ทำอะไรบ้างเรื่อง PDPA <span class="tag hot">ถามบ่อย</span></summary><div class="ans">
+  <div class="say">ทำ 4 เรื่อง เรื่องแรกคือความยินยอมแยกตามวัตถุประสงค์ ถ้าไม่ยินยอมเรื่อง AI ระบบจะไม่เปิดแชต และถ้าถอนความยินยอมกลางทาง ระบบจะหยุดส่งข้อมูลให้โมเดลทันที เรื่องที่สองคือผู้ใช้ดูได้ว่าข้อมูลแต่ละข้อมาจากไหน ส่งออกข้อมูลได้ และลบทั้งหมดได้ (REQ-07, REQ-08) เรื่องที่สามคือเก็บข้อมูลเท่าที่จำเป็น ไม่ขอเลขบัตร เลขบัญชี หรือ OTP เลย และถ้าผู้ใช้พิมพ์มา ระบบจะซ่อนก่อนถึงโมเดลและก่อนเขียน log เรื่องที่สี่คือ log เก็บแค่ ID สถานะ และชื่อ tool ไม่เก็บข้อความของผู้ใช้</div>
+</div></details>
+
+<details><summary>Q: ส่งข้อมูลส่วนตัวให้ OpenAI ไหม</summary><div class="ans">
+  <div class="say">ส่งเฉพาะข้อความที่ปิดบังข้อมูลลับแล้ว ไม่ส่งชื่อในโปรไฟล์ เลขบัตร หรือเลขบัญชี เราตั้งค่า <code>store:false</code> เพื่อขอไม่ให้เก็บบทสนทนาฝั่ง provider ผู้ใช้ต้องยินยอมเรื่อง AI ก่อนแชต ถ้าหน่วยงานต้องการให้ข้อมูลอยู่ในประเทศ เราเปลี่ยนไปใช้โมเดลที่ host ในไทยได้ด้วยการแก้ค่า config</div>
+</div></details>
+
+<details><summary>Q: ระบบยืนยันตัวตนผู้ใช้ยังไง <span class="tag honest">ตอบตรง</span></summary><div class="ans">
+  <div class="say">เดโมใช้ device ID สุ่ม 128 บิต ผู้ใช้จึงไม่ต้องสมัครสมาชิก ซึ่งยังไม่ปลอดภัยพอสำหรับ production เพราะใครได้ ID นี้ไปก็ทำแทนเครื่องนั้นได้ ตอนใช้จริงเราจะใช้ ThaID เป็นตัวยืนยันตัวตน ออก token ฝั่งเซิร์ฟเวอร์ และบังคับใช้ HTTPS</div>
+</div></details>
+
+<details><summary>Q: เก็บข้อมูลไว้ที่ไหน เข้ารหัสไหม <span class="tag honest">ตอบตรง</span></summary><div class="ans">
+  <div class="say">เดโมเก็บเป็นไฟล์ JSON บนเครื่องเซิร์ฟเวอร์ แยกตามอุปกรณ์ ยังไม่เข้ารหัส และใช้ข้อมูลสมมติทั้งหมด เซิร์ฟเวอร์รับการเชื่อมต่อจาก localhost เท่านั้น สำหรับ production ต้องใช้ฐานข้อมูลที่เข้ารหัสทั้งตอนเก็บและตอนส่ง และกำหนดระยะเวลาเก็บข้อมูล</div>
+</div></details>
+
+<details><summary>Q: กันมิจฉาชีพหรือคนหลอกโอนเงินยังไง</summary><div class="ans">
+  <div class="say">ถ้าข้อความพูดถึงการโอนเงินก่อนหรือการกู้เงิน ระบบจะเตือนเรื่องมิจฉาชีพ และบอกว่าเงินกู้เป็นหนี้ ไม่ใช่รายได้ ระบบไม่ขอรหัสหรือ OTP และซ่อนให้ทันทีถ้าผู้ใช้พิมพ์มา ส่วนประกาศงานที่ระบบจัดว่าน่าสงสัยจะไม่ถูกแสดง</div>
+</div></details>
+
+<!-- ============================================================ -->
+<h2 id="q-scale">9. คำถาม: การขยายระบบและต้นทุน</h2>
+
+<details><summary>Q: รองรับผู้ใช้ได้กี่คน ขยายยังไง <span class="tag honest">ตอบตรง</span></summary><div class="ans">
+  <div class="say">ตอนนี้เป็นเซิร์ฟเวอร์ตัวเดียวสำหรับเดโม ยังไม่ได้ทำ load test จึงไม่ขอให้ตัวเลข แต่เราออกแบบให้ขยายได้ API เกือบทั้งหมดไม่เก็บ state ไว้ในตัว ส่วนที่ต้องย้ายคือ state ของอุปกรณ์กับประวัติแชต ซึ่งตอนนี้อยู่ในหน่วยความจำและไฟล์ ต้องย้ายไปฐานข้อมูลกลาง เมื่อย้ายแล้วจะเพิ่มจำนวนเซิร์ฟเวอร์ได้ตามโหลด ข้อมูลงานซึ่งอ่านอย่างเดียวย้ายไปฐานข้อมูลที่มี read replica ได้</div>
+</div></details>
+
+<details><summary>Q: ถ้าจะขึ้น production จะใช้โครงสร้างแบบไหน</summary><div class="ans">
+  <div class="say">นี่เป็นแผนครับ ยังไม่ได้ทำ เราจะวาง API ไว้หลัง API gateway ที่บังคับ HTTPS และ rate limit แล้วรันเป็น container หรือ serverless function ข้อมูลผู้ใช้ย้ายไปฐานข้อมูลที่เข้ารหัส ข้อมูลงานย้ายไป PostgreSQL ที่มี PostGIS สำหรับค้นตามพิกัด key ของ AI เก็บใน secret manager และมี monitoring ดูอัตรา <code>fallback_rules</code> กับเวลาตอบ ที่ทำได้เร็วเพราะ logic แยกจากชั้น HTTP อยู่แล้ว และ provider AI เปลี่ยนได้ด้วย config</div>
+  <p class="more">ถ้ากรรมการมาจาก AWS: เทียบได้กับ API Gateway + Lambda หรือ ECS Fargate, Aurora PostgreSQL/DynamoDB, Secrets Manager, CloudWatch และ Amazon Bedrock ถ้าต้องการให้ข้อมูลอยู่ใน region ที่กำหนด ต้องพูดชัดว่าเป็น "แผน"</p>
+</div></details>
+
+<details><summary>Q: ต้นทุน AI ต่อผู้ใช้เท่าไหร่</summary><div class="ans">
+  <div class="say">เราออกแบบให้ใช้ AI น้อยที่สุด การคำนวณสิทธิ การถามคำถามต่อ และการค้นงาน ใช้กฎกับ SQL ทั้งหมด AI ทำแค่เรียบเรียงคำตอบ และเราเลือก <code>gpt-4o-mini</code> ซึ่งเป็นรุ่นราคาถูก ระบบส่งประวัติแค่ 6 เทิร์นล่าสุดและข้อมูลงานแค่ 3 รายการต่อเทิร์น จำนวน token ต่อเทิร์นจึงต่ำ ถ้า AI ไม่พร้อม ระบบยังทำงานได้ด้วยกฎ</div>
+  <p class="more">ถ้าถูกกดดันให้บอกตัวเลข: สูตรคือ จำนวนเทิร์นต่อเคส × (token เข้า × ราคา input + token ออก × ราคา output) ให้คำนวณจากราคาปัจจุบันบนหน้า pricing ของ OpenAI ก่อนขึ้นเวที อย่าเดาตัวเลขสด ยังไม่มีการจำกัดโควตาต่อวันในโค้ด ถ้าถูกถาม ให้บอกว่าเป็นงานที่ต้องทำต่อ</p>
+</div></details>
+
+<!-- ============================================================ -->
+<h2 id="q-quality">10. คำถาม: การทดสอบและวิธีทำงาน</h2>
+
+<details><summary>Q: ทดสอบระบบยังไง</summary><div class="ans">
+  <div class="say">มี 3 ระดับ ระดับแรกคือ unit test ของ AI module ที่ใช้ provider ปลอม ครอบคลุมการปิดบังข้อมูล ความยินยอม ตัวกรอง การเปลี่ยนเขต ผลค้นว่าง การยืนยันหรือยกเลิกหรือกดซ้ำ ประกาศที่ปิดแล้ว ข้อมูลเก่า timeout และ injection ระบบที่สองคือ HTTP checker ที่ยิงสถานการณ์ตาม <code>qa-scenarios.json</code> ใส่ API จริง ระดับที่สามคือ widget test และการซ้อมบนมือถือจริง</div>
+  <p class="more">ตัวเลขล่าสุดที่บันทึกไว้: unit test 27/27 ผ่าน, HTTP checker 5/6 (เคสบางนาขาดข้อมูล) รันใหม่และอัปเดตก่อนขึ้นเวที</p>
+</div></details>
+
+<details><summary>Q: ใช้ AI ช่วยเขียนโค้ดไหม ใช้ยังไง</summary><div class="ans">
+  <div class="say">ใช้ Kiro IDE ร่วมกับ AI-DLC เราเขียน requirement REQ-01..11 กับสัญญา API ไว้ก่อน แล้วใส่กฎของทีมไว้ใน steering file เช่น ห้ามเก็บ key ใน Git ต้องติดป้ายข้อมูลจำลอง และต้องทำเส้นทาง AI เรียก tool กับปุ่มยืนยันให้เสร็จก่อน สมาชิกแต่ละคนดูแล branch ของตัวเอง โค้ดที่ AI ช่วยเขียนต้องผ่าน test และคนในทีมต้องตรวจก่อนรวม</div>
+</div></details>
+
+<details><summary>Q: ข้อจำกัดที่ใหญ่ที่สุดตอนนี้คืออะไร</summary><div class="ans">
+  <div class="say">ข้อจำกัดใหญ่มี 2 เรื่อง เรื่องแรกคือข้อมูลงานและหน่วยงานรัฐยังเป็นข้อมูลจำลอง เพราะการเชื่อมของจริงต้องมีข้อตกลงกับเจ้าของข้อมูล เรื่องที่สองคือระบบยืนยันตัวตนกับการเก็บข้อมูลยังเป็นระดับเดโม ส่วนที่พร้อมแล้วคือการออกแบบ ทั้ง adapter ที่สลับเป็นของจริงได้ AI ที่ตอบจากข้อมูลจริงเท่านั้น และการยินยอมกับการลบข้อมูลตาม PDPA</div>
+</div></details>
+
+<!-- ============================================================ -->
+<h2 id="avoid">11. คำที่ห้ามพูด / ข้อจำกัดที่ต้องยอมรับ</h2>
+<div class="card danger">
+<table>
+  <tr><th style="width:45%">ห้ามพูด</th><th>พูดแบบนี้แทน</th></tr>
+  <tr><td>"เชื่อม ThaID / ทางรัฐ แล้ว"</td><td>"จำลองตามรูปแบบข้อมูลของ ThaID จริง เปลี่ยนเป็นของจริงได้โดยแก้ adapter ตัวเดียว"</td></tr>
+  <tr><td>"ผู้ใช้จะได้เงิน X บาท" / "มีสิทธิแน่นอน"</td><td>"เป็นสิทธิที่ควรไปตรวจต่อ หน่วยงานเป็นผู้ยืนยัน"</td></tr>
+  <tr><td>"ใช้ AWS / Bedrock / Lambda"</td><td>"ตอนนี้รัน local และเรียก OpenAI ส่วน cloud เป็นแผนขั้นต่อไป"</td></tr>
+  <tr><td>"ใช้ RAG / vector DB"</td><td>"ใช้ function calling กับ SQL และกฎ เพราะข้อมูลมีโครงสร้าง"</td></tr>
+  <tr><td>"รองรับผู้ใช้หลักแสน / ล้านคน"</td><td>"ยังไม่ได้ทำ load test แต่ออกแบบให้ขยายได้ด้วยวิธี..."</td></tr>
+  <tr><td>"ประกาศงานเป็นงานจริง"</td><td>"เป็นข้อมูลจำลองที่ติดป้าย DEMO / MOCK"</td></tr>
+  <tr><td>"ปลอดภัย 100%" / "ไม่มีข้อมูลรั่ว"</td><td>"ปิดบังข้อมูลลับก่อนส่งให้โมเดล ไม่เก็บข้อความใน log และผู้ใช้ลบข้อมูลได้"</td></tr>
+  <tr><td>เรียกเทิร์นที่ตอบด้วยกฎว่าเป็น "คำตอบของ AI"</td><td>ดู <code>aiStatus</code> ก่อน ถ้าเป็น <code>fallback_rules</code> ให้บอกว่าเป็นโหมดสำรอง</td></tr>
+</table>
+</div>
+
+<div class="card note">
+<b>ถ้าโดนถามสิ่งที่ไม่รู้</b>
+<p>"ข้อนี้ผมยังไม่มีตัวเลขที่ยืนยันได้ ขอส่งให้หลังจบงานครับ" แล้วจดคำถามไว้ อย่าเดาตัวเลขบนเวที กรรมการมักถามเจาะต่อเพื่อดูว่าตอบตรงหรือเปล่า</p>
+<p><b>แบ่งคนตอบ:</b> เรื่องแอปและ UX ให้ P2 ตอบ เรื่อง API ข้อมูล และหน่วยงานรัฐให้ P3 ตอบ เรื่อง AI ความปลอดภัย และการทดสอบให้ P1 ตอบ เรื่องธุรกิจ ผู้ใช้ และพาร์ทเนอร์ให้ P4 ตอบ</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="check">12. เช็กลิสต์ก่อนขึ้นเวที</h2>
+<div class="card">
+<ul class="tight">
+  <li>☐ รัน <code>node --test contracts/event/ai/chat.test.cjs</code> แล้วอัปเดตตัวเลขในข้อ 4 และข้อ 10</li>
+  <li>☐ รัน HTTP checker <code>docs/competition/skillwar/check-event-api.cjs --require-live</code> แล้วจดผล</li>
+  <li>☐ เปิด <code>/v1/health</code> ดูว่า <code>ai.provider</code> กับ <code>ai.model</code> ขึ้นถูกต้อง ไม่ใช่ <code>rules</code></li>
+  <li>☐ ซ้อมเส้นทางแม่มีนบุรีบนมือถือจริง แล้วตรวจว่าแชตได้ <code>aiStatus: ok</code> ทุกเทิร์นที่จะโชว์</li>
+  <li>☐ ทดสอบปิดเน็ตหรือปิด key ดูว่าโหมดสำรองทำงาน เผื่อต้องโชว์ REQ-09</li>
+  <li>☐ ตรวจว่า key ไม่อยู่ในสไลด์ หน้าจอ หรือ terminal ที่แสดงบนเวที</li>
+  <li>☐ ตรวจว่าทุกหน้าจอที่มีข้อมูลจำลองเห็นป้าย DEMO / MOCK</li>
+  <li>☐ เปิดไฟล์นี้ค้างไว้ในเครื่องสำรองหรือพิมพ์ติดตัวไว้ (กด Ctrl+P ได้)</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>
