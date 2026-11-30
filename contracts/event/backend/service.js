@@ -187,7 +187,12 @@ function createService(deps) {
     }));
     for (const item of items) if (item.nextQuestion === undefined) delete item.nextQuestion;
     for (const item of items) if (item.alreadyReceiving === undefined) delete item.alreadyReceiving;
-    const next = listed.items.find(item => item.status === 'need' && item.nextQuestion);
+    // The next question stays on the topic the person is in: once a scenario fact (the Min Buri flood case) is
+    // known, its unanswered question comes before the program-order one (otherwise kidUnder6 is asked first).
+    const scenarioFacts = new Set(Object.keys(deps.pitch?.facts || {}));
+    const onScenario = [...scenarioFacts].some(key => facts[key] !== undefined);
+    const needing = listed.items.filter(item => item.status === 'need' && item.nextQuestion);
+    const next = (onScenario && needing.find(item => scenarioFacts.has(item.nextQuestion.fact))) || needing[0];
     return { items, nextQuestion: next ? { ...next.nextQuestion, moneyId: next.id } : undefined, invalid: errors, stored: false };
   }
 
