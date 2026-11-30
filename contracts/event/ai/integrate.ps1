@@ -12,10 +12,15 @@ param(
 $ErrorActionPreference = 'Continue'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 Set-Location $root
+$env:GIT_TERMINAL_PROMPT = '0'
+# Check before writing the report: the report itself is tracked, so writing it first would block the run.
+# Tracked changes only; untracked files do not block a merge.
+$dirty = git status --porcelain --untracked-files=no
 $name = if ($NoMerge) { 'checks' } else { $Branch }
 $report = Join-Path $root "contracts\event\ai\evidence\integrate-$name.txt"
 New-Item -ItemType Directory -Force (Split-Path $report) | Out-Null
 "P1 integration $(Get-Date -Format s)" | Set-Content $report -Encoding utf8
+if ($dirty) { "STOP: working tree has uncommitted changes. Commit or stash first.`n$($dirty -join "`n")" | Add-Content $report -Encoding utf8; exit 1 }
 function Log($text) { $text | Add-Content $report -Encoding utf8 }
 function Run($label, [scriptblock]$block) {
   Log "`n== $label"
@@ -24,10 +29,6 @@ function Run($label, [scriptblock]$block) {
   Log "exit=$LASTEXITCODE"
   return $LASTEXITCODE
 }
-
-$env:GIT_TERMINAL_PROMPT = '0'
-# Tracked changes only: untracked files (such as this report) do not block a merge.
-if ((git status --porcelain --untracked-files=no) -ne $null) { Log 'STOP: working tree has uncommitted changes. Commit or stash first.'; exit 1 }
 
 if (-not $NoMerge) {
   Run 'fetch' { git fetch origin } | Out-Null
