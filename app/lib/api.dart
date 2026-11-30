@@ -15,6 +15,13 @@ class ApiException implements Exception {
   final int status;
   final String code;
   final String message;
+
+  /// The request may or may not have reached the server (timeout, network
+  /// loss or a 5xx). Retrying with the same idempotent id is safe.
+  bool get outcomeUnknown => status == 0 || status >= 500;
+
+  @override
+  String toString() => 'ApiException($status, $code, $message)';
 }
 
 class Api {
@@ -60,6 +67,7 @@ class Api {
     String path, {
     Object? body,
     Map<String, String> headers = const {},
+    Duration? timeout,
   }) async {
     final target = baseUrl.resolve(path);
     if (target.scheme != baseUrl.scheme ||
@@ -113,8 +121,20 @@ class Api {
       return decoded;
     }
 
-    return perform().timeout(
-      _timeout,
+    Future<Map<String, dynamic>> guarded() async {
+      try {
+        return await perform();
+      } on SocketException {
+        throw const ApiException(0, 'NETWORK', 'เชื่อมต่อ API ไม่ได้');
+      } on HttpException {
+        throw const ApiException(0, 'NETWORK', 'เชื่อมต่อ API ไม่ได้');
+      } on HandshakeException {
+        throw const ApiException(0, 'NETWORK', 'เชื่อมต่อ API ไม่ได้');
+      }
+    }
+
+    return guarded().timeout(
+      timeout ?? _timeout,
       onTimeout: () {
         request?.abort();
         throw const ApiException(0, 'TIMEOUT', 'API ตอบช้าเกินไป');
