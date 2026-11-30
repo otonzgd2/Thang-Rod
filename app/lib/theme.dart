@@ -50,6 +50,8 @@ abstract final class Tr {
   ];
 
   static const logo = 'assets/thang-rot/app-logo-v2.png';
+  static const font = 'IBMPlexSansThai';
+  static const fontFallback = 'GoogleSans';
   static const thaidLogo = 'assets/thang-rot/thaid.png';
 }
 
@@ -62,7 +64,15 @@ ThemeData buildTheme() {
     error: Tr.bad,
   );
   const stadium = StadiumBorder();
-  final base = ThemeData(useMaterial3: true, colorScheme: scheme);
+  // Reference font stack: "IBM Plex Sans Thai", "Google Sans". Plex has static
+  // 400/500/600/700 faces, so every FontWeight in the app renders as drawn;
+  // Google Sans is the fallback for any glyph Plex does not cover.
+  final base = ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    fontFamily: Tr.font,
+    fontFamilyFallback: const [Tr.fontFallback],
+  );
   final text = base.textTheme.apply(bodyColor: Tr.ink, displayColor: Tr.ink);
   return base.copyWith(
     scaffoldBackgroundColor: Tr.bg,
