@@ -294,7 +294,11 @@ function createChat(ports, options = {}) {
     const emptyText = unavailable
       ? 'ตอนนี้ค้นงานใน' + areaText + 'ไม่ได้ ระบบค้นงานยังไม่พร้อม ลองอีกครั้งได้'
       : 'ยังไม่พบงานใน' + areaText + (filterText ? ' ที่ตรงตัวกรอง ' + filterText : '') + (excludeIds.length ? ' เพิ่มจากที่แสดงไปแล้ว' : '');
-    const candidates = items.slice(0, MODEL_CANDIDATES);
+    const phrases = T.skillPhrases(T.findDistricts(masked).rest);
+    const titled = phrases.length
+      ? [...items].sort((a, b) => Number(phrases.some(p => (b.title || '').includes(p))) - Number(phrases.some(p => (a.title || '').includes(p))))
+      : items;
+    const candidates = diversify(titled, filters.skills).slice(0, MODEL_CANDIDATES);
     return {
       candidates, jobSearch, areaText, filterText, empty, unavailable, emptyText, quickReplies,
       forModel: { summary: unavailable ? 'ค้นไม่ได้' : empty ? 'ไม่พบงาน' : 'พบงาน ' + items.length + ' รายการ แสดง ' + candidates.length + ' รายการ',
@@ -309,11 +313,13 @@ function createChat(ports, options = {}) {
     const facts = { ...(confirmed.facts || {}), ...c.provisional };
     const preview = await safe(() => ports.previewBenefits(deviceId, facts), null);
     const items = preview?.items || [];
+    // P3 returns items with moneyId and one top-level nextQuestion; MoneyItem uses id and item.nextQuestion. Accept both.
     turn.benefits = items.slice(0, 4).map(item => ({
-      moneyId: item.id, title: item.title, status: item.status,
+      moneyId: item.moneyId ?? item.id, title: item.title, status: item.status,
       amount: item.amount || { basis: 'none', note: 'รอตรวจยอด' }, dataStatus: item.dataStatus || 'mock'
     }));
-    let question = items.map(i => i.nextQuestion).find(q => q && q.fact && facts[q.fact] == null) || null;
+    let question = [preview?.nextQuestion, ...items.map(i => i.nextQuestion)]
+      .find(q => q && q.fact && facts[q.fact] == null) || null;
     const flood = PITCH.facts.pitchFloodHomeDamaged;
     if (!question && facts.pitchFloodHomeDamaged == null && (c.provisional.pitchFloodEquipmentDamaged != null
       || confirmed.facts?.pitchFloodEquipmentDamaged != null || c.floodTopic)) {
@@ -420,6 +426,16 @@ async function safe(fn, fallback) {
   } catch {
     return fallback;
   }
+}
+
+// With several requested skills, take rows in turn per skill so each skill appears in the first rows.
+function diversify(items, skills) {
+  if (!skills || skills.length < 2) return items;
+  const groups = skills.map(skill => items.filter(item => (item.skills || []).find(s => skills.includes(s)) === skill));
+  const rest = items.filter(item => !groups.some(g => g.includes(item)));
+  const out = [];
+  for (let i = 0; groups.some(g => i < g.length); i++) for (const g of groups) if (i < g.length) out.push(g[i]);
+  return [...out, ...rest];
 }
 
 const isHousekeeping = item => T.HOUSEKEEPING.test(item.title || '') || (item.skills || []).includes('ทำความสะอาด');

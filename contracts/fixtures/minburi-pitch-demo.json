@@ -64,7 +64,7 @@
   "demoPersonas": {
     "minburi-mother": {
       "label": "แม่มีนบุรี ประสบอุทกภัย (DEMO / MOCK)",
-      "profile": { "displayName": "แม่มีนบุรี (สมมติ)", "district": "มีนบุรี", "skills": ["ทำอาหาร", "ทำความสะอาด"], "hoursPerWeek": "20-40", "goals": ["ตรวจเงินที่ควรได้", "หางาน"] },
+      "profile": { "displayName": "แม่มีนบุรี (สมมติ)", "district": "มีนบุรี", "skills": ["ทำอาหาร", "ช่วยงานครัว", "ทำความสะอาด"], "hoursPerWeek": "20-40", "goals": ["ตรวจเงินที่ควรได้", "หางาน"] },
       "facts": { "ageBand": "ต่ำกว่า 60", "work": "ทำงานอิสระ", "pitchFloodEquipmentDamaged": true },
       "tasks": []
     }

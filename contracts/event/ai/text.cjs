@@ -56,7 +56,7 @@ const SHIFTS = [
 
 // Catalogue skill names (demo/catalogue.db) and the phrases people use for them.
 const SKILLS = [
-  ['ทำอาหาร', /ทำอาหาร|ทำกับข้าว|แม่ครัว|พ่อครัว|ข้าวแกง/u],
+  ['ทำอาหาร', /ทำอาหาร|ทำกับข้าว|แม่ครัว|พ่อครัว/u],
   ['ช่วยงานครัว', /ช่วยงานครัว|งานครัว|ผู้ช่วยครัว|ล้างจาน/u],
   ['ทำความสะอาด', /ทำความสะอาด|แม่บ้าน/u],
   ['ขับรถยนต์', /ขับรถ/u],
@@ -96,6 +96,8 @@ function findDistricts(text) {
 }
 
 const findSkills = text => SKILLS.filter(([, re]) => re.test(text)).map(([name]) => name);
+// The words the user actually typed for a skill (for example แม่บ้าน), used to rank matching titles first.
+const skillPhrases = text => [...new Set(SKILLS.map(([, re]) => String(text).match(re)?.[0]).filter(Boolean))];
 const findShift = text => SHIFTS.find(([, re]) => re.test(text))?.[0];
 
 // Build this turn's validated job filters from the message, the conversation and the profile.
@@ -155,17 +157,21 @@ function readJobSearch(text, context = {}, previous = {}) {
 }
 
 // House/equipment damage answers for the Min Buri pitch facts. Negative forms are checked first.
+// Each clause is read on its own, so "อุปกรณ์เสียหาย แต่บ้านไม่ท่วม" gives equipment=true and home=false.
 function readFloodFacts(text, awaitingFact) {
   const facts = {};
   const negative = /ไม่ได้รับผลกระทบ|ไม่เสียหาย|ไม่ท่วม|น้ำไม่เข้า|ไม่โดน/u;
   const positive = /ได้รับผลกระทบ|เสียหาย|ท่วม|น้ำเข้า|โดนน้ำ/u;
-  const home = /บ้าน|ที่อยู่/u.test(text);
-  const equipment = /อุปกรณ์|เครื่องมือ|ร้าน/u.test(text);
-  const value = negative.test(text) ? false : positive.test(text) ? true : undefined;
-  if (value === undefined) return facts;
-  if (home) facts.pitchFloodHomeDamaged = value;
-  if (equipment) facts.pitchFloodEquipmentDamaged = value;
-  if (!home && !equipment && awaitingFact) facts[awaitingFact] = value;
+  const clauses = String(text).split(/แต่|ส่วน|และ|,|;/u);
+  for (const clause of clauses) {
+    const value = negative.test(clause) ? false : positive.test(clause) ? true : undefined;
+    if (value === undefined) continue;
+    const home = /บ้าน|ที่อยู่/u.test(clause);
+    const equipment = /อุปกรณ์|เครื่องมือ|ร้าน/u.test(clause);
+    if (home) facts.pitchFloodHomeDamaged = value;
+    if (equipment && !home) facts.pitchFloodEquipmentDamaged = value;
+    if (!home && !equipment && awaitingFact && clauses.length === 1) facts[awaitingFact] = value;
+  }
   return facts;
 }
 
@@ -218,6 +224,6 @@ function guardReply(reply, { allowedAmounts = [], pendingTools = [] } = {}) {
 module.exports = {
   POLICY, DISTRICTS, MASK, SKILL_NAMES, KITCHEN_SKILLS, HOUSEKEEPING,
   JOB_INTENT, BENEFIT_INTENT, MORE_JOBS,
-  mask, classify, cannedReply, readJobSearch, readFloodFacts, findDistricts, findSkills, findShift,
+  mask, classify, cannedReply, readJobSearch, readFloodFacts, findDistricts, findSkills, skillPhrases, findShift,
   plainText, guardReply
 };

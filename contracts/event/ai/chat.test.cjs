@@ -194,6 +194,25 @@ test('job type follows the skills and is dropped when the user asks for other wo
   assert.equal(more.jobType, 'ธุรการ', 'follow-up keeps the job type');
 });
 
+test('flood facts are read per clause', () => {
+  assert.deepEqual(T.readFloodFacts('ร้านโดนน้ำท่วม อุปกรณ์เสียหาย แต่บ้านไม่ท่วมค่ะ'),
+    { pitchFloodEquipmentDamaged: true, pitchFloodHomeDamaged: false });
+  assert.deepEqual(T.readFloodFacts('บ้านโดนน้ำท่วมเสียหาย'), { pitchFloodHomeDamaged: true });
+  assert.deepEqual(T.readFloodFacts('ไม่ได้รับผลกระทบ', 'pitchFloodHomeDamaged'), { pitchFloodHomeDamaged: false });
+  assert.deepEqual(T.readFloodFacts('น้ำท่วมร้านข้าวแกง อุปกรณ์เสียหาย อยากเช็กสิทธิและหางานไปด้วย'), { pitchFloodEquipmentDamaged: true });
+  assert.deepEqual(T.findSkills('น้ำท่วมร้านข้าวแกง'), [], 'the shop type is not a job skill');
+});
+
+test('several requested skills each appear in the first rows', async () => {
+  const s = await setup({}, null);
+  // Put every kitchen row first so plain search order would hide housekeeping.
+  s.state.catalogue.sort((a, b) => Number(b.skills.includes('ช่วยงานครัว') || b.skills.includes('ทำอาหาร')) - Number(a.skills.includes('ช่วยงานครัว') || a.skills.includes('ทำอาหาร')));
+  const r = (await s.send('ขอดูงานแม่บ้านหรืองานครัวในมีนบุรี')).body;
+  const titles = r.opportunityLinks.map(l => l.title);
+  assert.ok(titles.some(t => /แม่บ้าน/.test(t)), 'housekeeping shown');
+  assert.ok(titles.some(t => /ครัว/.test(t)), 'kitchen shown');
+});
+
 test('model input carries the masked text and the backend filter line', async () => {
   const s = await setup();
   await s.send('ช่วยหางานขับรถแถวบางนาตอนเช้า');
@@ -336,6 +355,21 @@ test('flood facts: preview does not write, reject keeps facts, confirm writes on
   assert.equal(stale.status, 409, 'old action cannot overwrite newer facts');
   assert.equal(s.state.facts.pitchFloodHomeDamaged, false);
   assert.equal(s.state.version, versionAfter + 1);
+});
+
+test('P3 preview shape: moneyId on items and a top-level nextQuestion', async () => {
+  const { ports } = fakePorts();
+  ports.previewBenefits = async () => ({
+    items: [{ moneyId: 'demo_flood_equipment', title: 'ค่าเครื่องมือ (DEMO / MOCK)', status: 'check', amount: { basis: 'none', note: 'รอตรวจยอด' }, dataStatus: 'mock' }],
+    nextQuestion: { fact: 'ageBand', question: 'อายุช่วงไหนคะ', type: 'enum', options: ['ต่ำกว่า 60', '60 ขึ้นไป'], moneyId: 'old_age' },
+    stored: false
+  });
+  const chat = createChat(ports, { provider: null, log: () => {} });
+  const { body: { conversationId } } = await chat.open({ deviceId: 'dev-a', body: {} });
+  const r = (await chat.send({ deviceId: 'dev-a', conversationId, body: { text: 'อยากเช็กสิทธิที่ควรได้' } })).body;
+  assert.equal(r.benefitLinks[0].moneyId, 'demo_flood_equipment');
+  assert.equal(r.step.fact, 'ageBand');
+  assert.deepEqual(r.quickReplies.slice(0, 2), ['ต่ำกว่า 60', '60 ขึ้นไป']);
 });
 
 test('provider timeout falls back to rules that still use the catalogue', async () => {

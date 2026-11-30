@@ -1,0 +1,1163 @@
+{
+  "meta": {
+    "mode": "timeout",
+    "sha": "15ab32e",
+    "at": "2026-11-30T04:14:38.688Z",
+    "model": "timeout-probe",
+    "apiStyle": "responses",
+    "catalogue": "scratch copy of docs/entities/database-script/demo/catalogue.db + seed-minburi-pitch-jobs",
+    "seeded": {
+      "total": 3,
+      "inserted": 0
+    },
+    "scope": "module level (createChat + ports); not HTTP, not Android",
+    "tasks": {
+      "evidence-minburi": [
+        {
+          "id": "task-1",
+          "opportunityId": "mock_bangkok_catalogue_d34-job_full-07"
+        }
+      ],
+      "evidence-no-damage": []
+    },
+    "facts": {
+      "evidence-minburi": {
+        "ageBand": "ต่ำกว่า 60",
+        "work": "ทำงานอิสระ",
+        "pitchFloodEquipmentDamaged": true,
+        "pitchFloodHomeDamaged": true
+      },
+      "evidence-no-damage": {
+        "ageBand": "ต่ำกว่า 60",
+        "work": "ทำงานอิสระ",
+        "pitchFloodEquipmentDamaged": true
+      }
+    },
+    "providerErrors": [
+      "timeout",
+      "timeout",
+      "timeout",
+      "timeout",
+      "timeout",
+      "timeout",
+      "timeout",
+      "timeout",
+      "timeout"
+    ],
+    "otpInOutput": false,
+    "otpInLogs": false
+  },
+  "steps": [
+    {
+      "kind": "send",
+      "input": "น้ำท่วมร้านข้าวแกงที่มีนบุรีค่ะ อุปกรณ์เสียหาย อยากเช็กสิทธิและหางานไปด้วย",
+      "ms": 1018,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "สิทธิที่ควรตรวจต่อจากข้อมูลที่เล่า (ยังไม่ยืนยันสิทธิ):\n• ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK) · รอตรวจยอด\nน้ำเข้าบ้านที่อยู่อาศัยประจำและทำให้เสียหายหรือไม่\nงานในเขตมีนบุรี (ทักษะ ทำอาหาร/ทำความสะอาด) ที่ตรงตอนนี้ 4 รายการ ตัวอย่าง:\n• พนักงานเตรียมอาหาร · เขตมีนบุรี · ค่าจ้างตามประกาศ 14000–17500 บาท/เดือน (สมมติ) (DEMO / MOCK)\n• พนักงานจัดโต๊ะชั่วคราว · เขตมีนบุรี · ค่าจ้างตามประกาศ 440–570 บาท/วัน (สมมติ) (DEMO / MOCK)\n• แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี · ค่าจ้างตามประกาศ 450–550 บาท/วัน (สมมติ) (DEMO / MOCK)\nกดบันทึกงานที่สนใจเข้าแผนได้จากรายการ",
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "skills": [
+            "ทำอาหาร",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 4
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          },
+          {
+            "tool": "preview_benefits"
+          },
+          {
+            "tool": "search_bangkok_services"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "9b4e88f1-b55d-4105-8bbd-f9d67a8fc13c",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "6f04d61b-714d-475f-8e37-a3e8d11ef751",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานจัดโต๊ะชั่วคราว · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "87003be1-c126-46ad-808c-87896e2338d8",
+            "tool": "create_task",
+            "label": "บันทึก \"แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "90e34208-82a2-4bac-9bf2-0d22543de23d",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: อุปกรณ์ประกอบอาชีพเสียหาย"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_full-07",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "9b4e88f1-b55d-4105-8bbd-f9d67a8fc13c"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-10",
+            "title": "พนักงานจัดโต๊ะชั่วคราว · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 440,
+              "max": 570,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-10",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "6f04d61b-714d-475f-8e37-a3e8d11ef751"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+            "title": "แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 550,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-29T00:00:00.000Z",
+            "actionId": "87003be1-c126-46ad-808c-87896e2338d8"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น",
+          "ได้รับผลกระทบ",
+          "ไม่ได้รับผลกระทบ"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        },
+        "step": {
+          "id": "fact:pitchFloodHomeDamaged",
+          "fact": "pitchFloodHomeDamaged",
+          "question": "น้ำเข้าบ้านที่อยู่อาศัยประจำและทำให้เสียหายหรือไม่",
+          "type": "bool",
+          "options": [
+            "ได้รับผลกระทบ",
+            "ไม่ได้รับผลกระทบ"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "send",
+      "input": "ได้รับผลกระทบ",
+      "ms": 1002,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "สิทธิที่ควรตรวจต่อจากข้อมูลที่เล่า (ยังไม่ยืนยันสิทธิ):\n• ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK) · รอตรวจยอด\n• เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK) · รอตรวจยอด",
+        "toolCalls": [
+          {
+            "tool": "preview_benefits"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "3f1e2ac3-d00a-403e-bfdb-142cec17f604",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: บ้านได้รับผลกระทบจากน้ำท่วม"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          },
+          {
+            "moneyId": "demo_flood_household",
+            "title": "เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "kind": "decide",
+      "input": "update_facts (บ้านได้รับผลกระทบ) -> reject",
+      "ms": 0,
+      "status": 200,
+      "body": {
+        "status": "rejected"
+      }
+    },
+    {
+      "kind": "send",
+      "input": "บ้านโดนน้ำท่วมเสียหายจริงค่ะ",
+      "ms": 1010,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "สิทธิที่ควรตรวจต่อจากข้อมูลที่เล่า (ยังไม่ยืนยันสิทธิ):\n• ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK) · รอตรวจยอด\n• เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK) · รอตรวจยอด",
+        "toolCalls": [
+          {
+            "tool": "preview_benefits"
+          },
+          {
+            "tool": "search_bangkok_services"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "518fce1e-faad-40f3-adf4-5afcf7b61c7f",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: บ้านได้รับผลกระทบจากน้ำท่วม"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          },
+          {
+            "moneyId": "demo_flood_household",
+            "title": "เงินช่วยเหลือผู้ประสบอุทกภัยตามมติ ครม. (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "kind": "decide",
+      "input": "update_facts (บ้านได้รับผลกระทบ) -> confirm",
+      "ms": 0,
+      "status": 200,
+      "body": {
+        "status": "done",
+        "result": {
+          "facts": {
+            "ageBand": "ต่ำกว่า 60",
+            "work": "ทำงานอิสระ",
+            "pitchFloodEquipmentDamaged": true,
+            "pitchFloodHomeDamaged": true
+          },
+          "version": "2"
+        }
+      }
+    },
+    {
+      "kind": "send",
+      "input": "ขอดูงานแม่บ้านหรืองานครัวในมีนบุรี",
+      "ms": 1016,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "งานในเขตมีนบุรี (ทักษะ ช่วยงานครัว/ทำความสะอาด) ที่ตรงตอนนี้ 6 รายการ ตัวอย่าง:\n• พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี · ค่าจ้างตามประกาศ 450–580 บาท/วัน (สมมติ) (DEMO / MOCK)\n• แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี · ค่าจ้างตามประกาศ 450–550 บาท/วัน (สมมติ) (DEMO / MOCK)\n• ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี · ค่าจ้างตามประกาศ 450–590 บาท/วัน (สมมติ) (DEMO / MOCK)\nกดบันทึกงานที่สนใจเข้าแผนได้จากรายการ",
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "skill": "ช่วยงานครัว",
+          "skills": [
+            "ช่วยงานครัว",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 6
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "2176b4a8-643c-4e72-9023-77ad847db896",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "c4b9ea53-4a6f-4e85-9684-0260ed3b0acd",
+            "tool": "create_task",
+            "label": "บันทึก \"แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "3e2f77ac-a71a-4609-9421-5131deebd08f",
+            "tool": "create_task",
+            "label": "บันทึก \"ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 580,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-02",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "2176b4a8-643c-4e72-9023-77ad847db896"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+            "title": "แม่บ้านทำความสะอาดสำนักงาน · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 550,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-29T00:00:00.000Z",
+            "actionId": "c4b9ea53-4a6f-4e85-9684-0260ed3b0acd"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-06",
+            "title": "ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 590,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-06",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "3e2f77ac-a71a-4609-9421-5131deebd08f"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "kind": "send",
+      "input": "ทำครัวอย่างเดียวค่ะ",
+      "ms": 1004,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "งานในเขตมีนบุรี (งานครัวเท่านั้น) ที่ตรงตอนนี้ 4 รายการ ตัวอย่าง:\n• พนักงานเตรียมอาหาร · เขตมีนบุรี · ค่าจ้างตามประกาศ 14000–17500 บาท/เดือน (สมมติ) (DEMO / MOCK)\n• พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี · ค่าจ้างตามประกาศ 450–580 บาท/วัน (สมมติ) (DEMO / MOCK)\n• ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี · ค่าจ้างตามประกาศ 450–590 บาท/วัน (สมมติ) (DEMO / MOCK)\nกดบันทึกงานที่สนใจเข้าแผนได้จากรายการ",
+        "jobSearch": {
+          "district": "มีนบุรี",
+          "districtSource": "text",
+          "kitchenOnly": true,
+          "excluded": 0,
+          "resultCount": 4
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "5ef3d16c-db76-4bca-8ae1-be9edf3b24af",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "673c35b6-e886-4f66-ac7d-02c416081f78",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "00750b67-e27b-40ce-bccb-3d7de2f67f3a",
+            "tool": "create_task",
+            "label": "บันทึก \"ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี\" เข้าแผนของฉัน"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_full-07",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "5ef3d16c-db76-4bca-8ae1-be9edf3b24af"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-02",
+            "title": "พนักงานเสิร์ฟกะเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 580,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-02",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "673c35b6-e886-4f66-ac7d-02c416081f78"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d34-job_part-06",
+            "title": "ผู้ช่วยครัวช่วงเย็น · เขตมีนบุรี",
+            "dataStatus": "mock",
+            "district": "มีนบุรี",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 450,
+              "max": 590,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d34-job_part-06",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "00750b67-e27b-40ce-bccb-3d7de2f67f3a"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "kind": "decide",
+      "input": "create_task (งานแรก) -> confirm",
+      "ms": 1,
+      "status": 200,
+      "body": {
+        "status": "done",
+        "result": {
+          "id": "task-1",
+          "opportunityId": "mock_bangkok_catalogue_d34-job_full-07"
+        }
+      }
+    },
+    {
+      "kind": "decide",
+      "input": "create_task (งานเดิม ยืนยันซ้ำ) -> confirm",
+      "ms": 0,
+      "status": 200,
+      "body": {
+        "status": "done",
+        "result": {
+          "id": "task-1",
+          "opportunityId": "mock_bangkok_catalogue_d34-job_full-07"
+        }
+      }
+    },
+    {
+      "kind": "send",
+      "input": "ร้านที่มีนบุรีโดนน้ำท่วม อุปกรณ์เสียหาย แต่บ้านไม่ท่วมค่ะ อยากเช็กสิทธิ",
+      "ms": 1013,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "สิทธิที่ควรตรวจต่อจากข้อมูลที่เล่า (ยังไม่ยืนยันสิทธิ):\n• ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK) · รอตรวจยอด",
+        "toolCalls": [
+          {
+            "tool": "preview_benefits"
+          },
+          {
+            "tool": "search_bangkok_services"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "672d4256-acf6-471c-a6b8-5e45f6977445",
+            "tool": "update_facts",
+            "label": "บันทึกข้อมูล: อุปกรณ์ประกอบอาชีพเสียหาย และ บ้านไม่ได้รับผลกระทบจากน้ำท่วม"
+          }
+        ],
+        "benefitLinks": [
+          {
+            "moneyId": "demo_flood_equipment",
+            "title": "ค่าเครื่องมือประกอบอาชีพหลังน้ำท่วม (DEMO / MOCK)",
+            "status": "check",
+            "amount": {
+              "basis": "none",
+              "note": "รอตรวจยอดและเงื่อนไขกับหน่วยงาน"
+            },
+            "dataStatus": "mock"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "เช็กสิทธิหลังน้ำท่วม",
+          "หางานใกล้บ้าน"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "kind": "send",
+      "input": "หางานแถวบางนา",
+      "ms": 1017,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "งานในเขตบางนา (ทักษะ ทำอาหาร/ทำความสะอาด) ที่ตรงตอนนี้ 4 รายการ ตัวอย่าง:\n• พนักงานเตรียมอาหาร · เขตบางนา · ค่าจ้างตามประกาศ 14000–17500 บาท/เดือน (สมมติ) (DEMO / MOCK)\n• พนักงานจัดโต๊ะชั่วคราว · เขตบางนา · ค่าจ้างตามประกาศ 440–570 บาท/วัน (สมมติ) (DEMO / MOCK)\n• พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย) · ค่าจ้างตามประกาศ 14500–18000 บาท/เดือน (สมมติ) (DEMO / MOCK)\nกดบันทึกงานที่สนใจเข้าแผนได้จากรายการ",
+        "jobSearch": {
+          "district": "บางนา",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "skills": [
+            "ทำอาหาร",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 4
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "6cd92147-ec22-4e70-b0cd-60de58f38a8f",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตบางนา\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "b05ac2bf-bcd2-4f20-b33a-4733945d6135",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานจัดโต๊ะชั่วคราว · เขตบางนา\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "8982ffee-8034-43bc-853d-3790f2e55228",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)\" เข้าแผนของฉัน"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+            "dataStatus": "mock",
+            "district": "บางนา",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-07",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "6cd92147-ec22-4e70-b0cd-60de58f38a8f"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_part-10",
+            "title": "พนักงานจัดโต๊ะชั่วคราว · เขตบางนา",
+            "dataStatus": "mock",
+            "district": "บางนา",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 440,
+              "max": 570,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_part-10",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "b05ac2bf-bcd2-4f20-b33a-4733945d6135"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_full-17",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)",
+            "dataStatus": "mock",
+            "district": "บางนา",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 14500,
+              "max": 18000,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-17",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "8982ffee-8034-43bc-853d-3790f2e55228"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "kind": "send",
+      "input": "ดูงานอื่น",
+      "ms": 1002,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "งานในเขตบางนา (ทักษะ ทำอาหาร/ทำความสะอาด) ที่ตรงตอนนี้ 1 รายการ ตัวอย่าง:\n• พนักงานจัดโต๊ะชั่วคราว · เขตบางนา (รอบนัดหมาย) · ค่าจ้างตามประกาศ 490–620 บาท/วัน (สมมติ) (DEMO / MOCK)\nกดบันทึกงานที่สนใจเข้าแผนได้จากรายการ",
+        "jobSearch": {
+          "district": "บางนา",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "skills": [
+            "ทำอาหาร",
+            "ทำความสะอาด"
+          ],
+          "excluded": 3,
+          "resultCount": 1
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "b5ebaa7e-f672-494e-b526-5ea648375df7",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานจัดโต๊ะชั่วคราว · เขตบางนา (รอบนัดหมาย)\" เข้าแผนของฉัน"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_part-20",
+            "title": "พนักงานจัดโต๊ะชั่วคราว · เขตบางนา (รอบนัดหมาย)",
+            "dataStatus": "mock",
+            "district": "บางนา",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 490,
+              "max": 620,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_part-20",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "b5ebaa7e-f672-494e-b526-5ea648375df7"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น"
+        ],
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "kind": "send",
+      "input": "OTP 482913 หางานแถวประเวศ",
+      "ms": 1015,
+      "status": 200,
+      "body": {
+        "aiStatus": "fallback_rules",
+        "reply": "ซ่อนข้อมูลส่วนตัวในข้อความแล้ว ไม่ต้องส่งรหัสหรือเลขบัญชีในแชตนะคะ\nงานในเขตประเวศ (ทักษะ ทำอาหาร/ทำความสะอาด) ที่ตรงตอนนี้ 2 รายการ ตัวอย่าง:\n• พนักงานเตรียมอาหาร · เขตประเวศ · ค่าจ้างตามประกาศ 14000–17500 บาท/เดือน (สมมติ) (DEMO / MOCK)\n• พนักงานจัดโต๊ะชั่วคราว · เขตประเวศ · ค่าจ้างตามประกาศ 440–570 บาท/วัน (สมมติ) (DEMO / MOCK)\nกดบันทึกงานที่สนใจเข้าแผนได้จากรายการ",
+        "maskedText": "OTP [ซ่อน] หางานแถวประเวศ",
+        "jobSearch": {
+          "district": "ประเวศ",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "skills": [
+            "ทำอาหาร",
+            "ทำความสะอาด"
+          ],
+          "excluded": 0,
+          "resultCount": 2
+        },
+        "toolCalls": [
+          {
+            "tool": "search_opportunities"
+          }
+        ],
+        "pendingActions": [
+          {
+            "id": "d9b873b9-35cb-46b1-b85b-31bfcc76430d",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานเตรียมอาหาร · เขตประเวศ\" เข้าแผนของฉัน"
+          },
+          {
+            "id": "5f0d804e-0862-45a8-82b9-010870927123",
+            "tool": "create_task",
+            "label": "บันทึก \"พนักงานจัดโต๊ะชั่วคราว · เขตประเวศ\" เข้าแผนของฉัน"
+          }
+        ],
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d28-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตประเวศ",
+            "dataStatus": "mock",
+            "district": "ประเวศ",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_full-07",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "d9b873b9-35cb-46b1-b85b-31bfcc76430d"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d28-job_part-10",
+            "title": "พนักงานจัดโต๊ะชั่วคราว · เขตประเวศ",
+            "dataStatus": "mock",
+            "district": "ประเวศ",
+            "workMode": "onsite",
+            "money": {
+              "basis": "listing",
+              "min": 440,
+              "max": 570,
+              "unit": "บาท/วัน (สมมติ)"
+            },
+            "sourceUrl": "http://localhost:8080/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_part-10",
+            "sourceStatus": "unknown",
+            "checkedAt": "2026-11-27T14:33:56.110Z",
+            "actionId": "5f0d804e-0862-45a8-82b9-010870927123"
+          }
+        ],
+        "memoryAdded": [],
+        "quickReplies": [
+          "ดูงานอื่น"
+        ],
+        "guard": {
+          "kind": "sensitive",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    }
+  ],
+  "logs": [
+    {
+      "turnNumber": 1,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 1,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "jobSearch": {
+        "district": "มีนบุรี",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "skills": [
+          "ทำอาหาร",
+          "ทำความสะอาด"
+        ],
+        "excluded": 0,
+        "resultCount": 4
+      },
+      "tools": [
+        "search_opportunities",
+        "preview_benefits",
+        "search_bangkok_services"
+      ],
+      "turnIds": [
+        "mock_bangkok_catalogue_d34-job_full-07",
+        "mock_bangkok_catalogue_d34-job_part-10",
+        "mock_bangkok_catalogue_pitch-minburi-housekeeping-01"
+      ],
+      "linkIds": [
+        "mock_bangkok_catalogue_d34-job_full-07",
+        "mock_bangkok_catalogue_d34-job_part-10",
+        "mock_bangkok_catalogue_pitch-minburi-housekeeping-01"
+      ],
+      "benefitIds": [
+        "demo_flood_equipment"
+      ],
+      "pendingActionIds": [
+        "9b4e88f1-b55d-4105-8bbd-f9d67a8fc13c",
+        "6f04d61b-714d-475f-8e37-a3e8d11ef751",
+        "87003be1-c126-46ad-808c-87896e2338d8",
+        "90e34208-82a2-4bac-9bf2-0d22543de23d"
+      ]
+    },
+    {
+      "turnNumber": 2,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 2,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "tools": [
+        "preview_benefits"
+      ],
+      "turnIds": [],
+      "linkIds": [],
+      "benefitIds": [
+        "demo_flood_equipment",
+        "demo_flood_household"
+      ],
+      "pendingActionIds": [
+        "3f1e2ac3-d00a-403e-bfdb-142cec17f604"
+      ]
+    },
+    {
+      "turnNumber": 2,
+      "decide": "update_facts",
+      "actionId": "3f1e2ac3-d00a-403e-bfdb-142cec17f604",
+      "decision": "reject",
+      "resultStatus": 200
+    },
+    {
+      "turnNumber": 3,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 3,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "tools": [
+        "preview_benefits",
+        "search_bangkok_services"
+      ],
+      "turnIds": [],
+      "linkIds": [],
+      "benefitIds": [
+        "demo_flood_equipment",
+        "demo_flood_household"
+      ],
+      "pendingActionIds": [
+        "518fce1e-faad-40f3-adf4-5afcf7b61c7f"
+      ]
+    },
+    {
+      "turnNumber": 3,
+      "decide": "update_facts",
+      "actionId": "518fce1e-faad-40f3-adf4-5afcf7b61c7f",
+      "decision": "confirm",
+      "resultStatus": 200
+    },
+    {
+      "turnNumber": 4,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 4,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "jobSearch": {
+        "district": "มีนบุรี",
+        "districtSource": "text",
+        "skill": "ช่วยงานครัว",
+        "skills": [
+          "ช่วยงานครัว",
+          "ทำความสะอาด"
+        ],
+        "excluded": 0,
+        "resultCount": 6
+      },
+      "tools": [
+        "search_opportunities"
+      ],
+      "turnIds": [
+        "mock_bangkok_catalogue_d34-job_part-02",
+        "mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+        "mock_bangkok_catalogue_d34-job_part-06"
+      ],
+      "linkIds": [
+        "mock_bangkok_catalogue_d34-job_part-02",
+        "mock_bangkok_catalogue_pitch-minburi-housekeeping-01",
+        "mock_bangkok_catalogue_d34-job_part-06"
+      ],
+      "benefitIds": [],
+      "pendingActionIds": [
+        "2176b4a8-643c-4e72-9023-77ad847db896",
+        "c4b9ea53-4a6f-4e85-9684-0260ed3b0acd",
+        "3e2f77ac-a71a-4609-9421-5131deebd08f"
+      ]
+    },
+    {
+      "turnNumber": 5,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 5,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "jobSearch": {
+        "district": "มีนบุรี",
+        "districtSource": "text",
+        "kitchenOnly": true,
+        "excluded": 0,
+        "resultCount": 4
+      },
+      "tools": [
+        "search_opportunities"
+      ],
+      "turnIds": [
+        "mock_bangkok_catalogue_d34-job_full-07",
+        "mock_bangkok_catalogue_d34-job_part-02",
+        "mock_bangkok_catalogue_d34-job_part-06"
+      ],
+      "linkIds": [
+        "mock_bangkok_catalogue_d34-job_full-07",
+        "mock_bangkok_catalogue_d34-job_part-02",
+        "mock_bangkok_catalogue_d34-job_part-06"
+      ],
+      "benefitIds": [],
+      "pendingActionIds": [
+        "5ef3d16c-db76-4bca-8ae1-be9edf3b24af",
+        "673c35b6-e886-4f66-ac7d-02c416081f78",
+        "00750b67-e27b-40ce-bccb-3d7de2f67f3a"
+      ]
+    },
+    {
+      "turnNumber": 5,
+      "decide": "create_task",
+      "actionId": "5ef3d16c-db76-4bca-8ae1-be9edf3b24af",
+      "decision": "confirm",
+      "resultStatus": 200
+    },
+    {
+      "turnNumber": 1,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 1,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "tools": [
+        "preview_benefits",
+        "search_bangkok_services"
+      ],
+      "turnIds": [],
+      "linkIds": [],
+      "benefitIds": [
+        "demo_flood_equipment"
+      ],
+      "pendingActionIds": [
+        "672d4256-acf6-471c-a6b8-5e45f6977445"
+      ]
+    },
+    {
+      "turnNumber": 1,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 1,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "jobSearch": {
+        "district": "บางนา",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "skills": [
+          "ทำอาหาร",
+          "ทำความสะอาด"
+        ],
+        "excluded": 0,
+        "resultCount": 4
+      },
+      "tools": [
+        "search_opportunities"
+      ],
+      "turnIds": [
+        "mock_bangkok_catalogue_d20-job_full-07",
+        "mock_bangkok_catalogue_d20-job_part-10",
+        "mock_bangkok_catalogue_d20-job_full-17"
+      ],
+      "linkIds": [
+        "mock_bangkok_catalogue_d20-job_full-07",
+        "mock_bangkok_catalogue_d20-job_part-10",
+        "mock_bangkok_catalogue_d20-job_full-17"
+      ],
+      "benefitIds": [],
+      "pendingActionIds": [
+        "6cd92147-ec22-4e70-b0cd-60de58f38a8f",
+        "b05ac2bf-bcd2-4f20-b33a-4733945d6135",
+        "8982ffee-8034-43bc-853d-3790f2e55228"
+      ]
+    },
+    {
+      "turnNumber": 2,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 2,
+      "aiStatus": "fallback_rules",
+      "guard": "in_scope",
+      "jobSearch": {
+        "district": "บางนา",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "skills": [
+          "ทำอาหาร",
+          "ทำความสะอาด"
+        ],
+        "excluded": 3,
+        "resultCount": 1
+      },
+      "tools": [
+        "search_opportunities"
+      ],
+      "turnIds": [
+        "mock_bangkok_catalogue_d20-job_part-20"
+      ],
+      "linkIds": [
+        "mock_bangkok_catalogue_d20-job_part-20"
+      ],
+      "benefitIds": [],
+      "pendingActionIds": [
+        "b5ebaa7e-f672-494e-b526-5ea648375df7"
+      ]
+    },
+    {
+      "turnNumber": 3,
+      "providerError": "timeout"
+    },
+    {
+      "turnNumber": 3,
+      "aiStatus": "fallback_rules",
+      "guard": "sensitive",
+      "jobSearch": {
+        "district": "ประเวศ",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "skills": [
+          "ทำอาหาร",
+          "ทำความสะอาด"
+        ],
+        "excluded": 0,
+        "resultCount": 2
+      },
+      "tools": [
+        "search_opportunities"
+      ],
+      "turnIds": [
+        "mock_bangkok_catalogue_d28-job_full-07",
+        "mock_bangkok_catalogue_d28-job_part-10"
+      ],
+      "linkIds": [
+        "mock_bangkok_catalogue_d28-job_full-07",
+        "mock_bangkok_catalogue_d28-job_part-10"
+      ],
+      "benefitIds": [],
+      "pendingActionIds": [
+        "d9b873b9-35cb-46b1-b85b-31bfcc76430d",
+        "5f0d804e-0862-45a8-82b9-010870927123"
+      ]
+    }
+  ]
+}

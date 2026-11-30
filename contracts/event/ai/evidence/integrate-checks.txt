@@ -1,0 +1,85 @@
+﻿P1 integration 2026-11-30T12:21:27
+
+HEAD 503aace on main
+
+== preflight
+node : FAIL Starter files changed or missing: 
+contracts/fixtures/minburi-pitch-demo.json, 
+contracts/starter-server.cjs, START-HERE.md, 
+event-brief.md, Money-Anywhere-Event-Prompts.md
+At D:\Kiro\Thang-Rod\contracts\event\ai\integrat
+e.ps1:41 char:19
++ Run 'preflight' { node preflight-event.cjs } 
+| Out-Null
++                   ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FA 
+   IL Starter fi...vent-Prompts.md:String) [],  
+   RemoteException
+    + FullyQualifiedErrorId : NativeCommandErro 
+   r
+ 
+PASS Node 24.22.1 (24+)
+PASS git --version
+git version 2.56.0.windows.3
+PASS flutter --version
+Flutter 3.50.1 ΓÇó channel stable ΓÇó https://github.com/flutter/flutter.git
+Framework ΓÇó revision ae9b586f34 (11 days ago) ΓÇó 2026-11-18 17:01:07 -0800
+Engine ΓÇó hash 51379e6df48ea8ee7205623b90fe66491cad8df3 (revision 4d35714800) (11 days ago) ΓÇó 2026-11-18 01:50:07.000Z
+Tools ΓÇó Dart 3.14.0 ΓÇó DevTools 2.61.0
+PASS kiro-cli --version
+kiro-cli 3.5.0
+PASS aidlc --version
+aidlc 2.11.4 (runtime 2.11.4)
+PASS aidlc doctor --offline --quiet
+64 passed, 3 warnings, 0 failed
+PASS adb devices
+List of devices attached
+CHECK Attach a USB device or start an emulator and retry before rehearsal.
+exit=1
+
+== AI unit tests
+
+# tests 28
+# pass 28
+# fail 0
+exit=0
+
+API http://127.0.0.1:8080 up=True pid=54896
+
+== checker --starter
+PASS Health and core consent
+PASS P06 HTTP catalogue, mock label and source
+HTTP checks: 2/2 (starter).
+Remaining after starter: run post-build HTTP checks and the device scenarios in qa-scenarios.json.
+exit=0
+
+== checker post-build
+PASS Health and core consent
+PASS P06 HTTP catalogue, mock label and source
+  AI statuses: ok, ok, ok
+PASS P04/P05 HTTP grounded search and changed district
+PASS P07 HTTP consent, duplicate save and idempotent task event
+  AI statuses: ok, ok, ok
+PASS P12 HTTP soft guard, client redaction and no writes
+  AI status: ok
+PASS P13 HTTP reject and confirmed-action replay
+HTTP checks: 6/6 (post-build).
+Still verify separately: Android, actual provider requests and logs, provider timeout, API restart, closed-listing HTTP 409, and lost-response injection.
+For the live demo gate, rerun with --require-live after configuring the event provider.
+exit=0
+
+== checker --require-live
+PASS Health and core consent
+PASS P06 HTTP catalogue, mock label and source
+  AI statuses: ok, ok, ok
+PASS P04/P05 HTTP grounded search and changed district
+PASS P07 HTTP consent, duplicate save and idempotent task event
+  AI statuses: ok, ok, ok
+PASS P12 HTTP soft guard, client redaction and no writes
+  AI status: ok
+PASS P13 HTTP reject and confirmed-action replay
+HTTP checks: 6/6 (require live AI status).
+Still verify separately: Android, actual provider requests and logs, provider timeout, API restart, closed-listing HTTP 409, and lost-response injection.
+exit=0
+
+Not pushed. Review the report, then push main yourself or ask P1's Kiro to push.
